@@ -321,7 +321,7 @@ if('serviceWorker' in navigator){
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v84</div>
+    <div class="app-ver">v83</div>
   </footer>
 
 </div>
@@ -1810,7 +1810,7 @@ async function renderPerfil(){
    comprueba tambien en las reglas de Firestore (request.resource.data.adminKey
    / resource.data.adminKey) para poder escribir/editar/borrar campeonatos.
    Se guarda en localStorage para no volver a teclearla en este dispositivo. */
-var ADMIN_KEY='34462793';   /* 2-dic-2026 (Roberto): clave Admin nueva; la misma debe estar en las reglas de Firestore (hub_apps y hub_campeonatos) */
+var ADMIN_KEY='RDS-ADMIN-2026';
 var ADMIN_LS='suiterds_admin_key';
 function isAdmin(){ try{ return localStorage.getItem(ADMIN_LS)===ADMIN_KEY; }catch(e){ return false; } }
 function renderAdminBar(){
