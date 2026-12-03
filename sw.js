@@ -1,5 +1,5 @@
 /* SuiteRDS - Service Worker */
-var CACHE = 'suiterds-v83';
+var CACHE = 'suiterds-v84';
 var ASSETS = [
   './',
   './index.html',
@@ -17,6 +17,7 @@ var ASSETS = [
   './icons/rds-perception-test.png',
   './icons/rds-perception2-test.png',
   './icons/rds-schulte-test.png',
+  './icons/rds-pointtopoint-test.png',
   './icons/rds-ballcoordination-test.png',
   './icons/rds-900coordination-test.png',
   './icons/rds-lightsreaction-test.png',
