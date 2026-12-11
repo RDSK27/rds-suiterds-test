@@ -251,6 +251,138 @@ if('serviceWorker' in navigator){
   #accessGate h2{color:#fff;font-size:1rem;letter-spacing:0.08em;text-transform:uppercase;margin:0;font-family:Arial,sans-serif;}
   #accessGate .gate-err{color:#e0a030;font-size:0.8rem;min-height:1em;font-family:Arial,sans-serif;}
   #accessGate .gate-note{color:#888;font-size:0.7rem;text-align:center;max-width:260px;font-family:Arial,sans-serif;}
+  /* ===== LAB (2026-12-11): investigacion -- protocolos, editor y preparar sesion. Todo bajo :is(#panel-lab,#rptBody) para no chocar con el resto ===== */
+  :is(#panel-lab,#rptBody) .lab-sub{font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:#888;margin:18px 0 8px;}
+  :is(#panel-lab,#rptBody) .lab-red{width:100%;background:var(--rojo);color:#fff;border:0;border-radius:8px;padding:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:13px;cursor:pointer;}
+  :is(#panel-lab,#rptBody) .lab-red:disabled{background:#bbb;}
+  :is(#panel-lab,#rptBody) .lab-note{font-size:11.5px;color:#666;line-height:1.45;margin:6px 0;}
+  :is(#panel-lab,#rptBody) .lab-warn{font-size:11.5px;color:#8a4b00;background:#fff4e0;border:1px solid #f0c27a;border-radius:6px;padding:7px 9px;margin:8px 0;line-height:1.4;}
+  :is(#panel-lab,#rptBody) .lab-pcard{border:2px solid var(--borde);border-radius:10px;padding:11px 12px;margin-bottom:10px;}
+  :is(#panel-lab,#rptBody) .lab-pcard h3{font-size:14px;font-weight:900;margin-bottom:3px;}
+  :is(#panel-lab,#rptBody) .lab-pcard .meta{font-size:11.5px;color:#666;margin-bottom:4px;}
+  :is(#panel-lab,#rptBody) .lab-pcard ol{font-size:12px;margin:6px 0 8px 18px;line-height:1.5;}
+  :is(#panel-lab,#rptBody) .lab-pcard .acts{display:flex;gap:6px;}
+  :is(#panel-lab,#rptBody) .lab-pcard .acts button{flex:1;border:1px solid #bbb;background:#fff;border-radius:6px;padding:7px 4px;font-weight:800;font-size:11px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;color:var(--negro);}
+  :is(#panel-lab,#rptBody) .lab-pcard .acts button.use{background:var(--rojo);border-color:var(--rojo);color:#fff;flex:1.6;}
+  :is(#panel-lab,#rptBody) .lab-empty{text-align:center;color:#999;font-size:13px;padding:18px 0;}
+  :is(#panel-lab,#rptBody) .lab-form{border:2px solid var(--rojo);border-radius:10px;padding:12px;background:#fff8f7;}
+  :is(#panel-lab,#rptBody) .lab-form label.lb{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:12px 0 5px;}
+  :is(#panel-lab,#rptBody) .lab-form label.lb:first-child{margin-top:0;}
+  :is(#panel-lab,#rptBody) .lab-form input[type=text],:is(#panel-lab,#rptBody) .lab-form input[type=date],:is(#panel-lab,#rptBody) .lab-form textarea,:is(#panel-lab,#rptBody) .lab-form select{width:100%;padding:9px 10px;border:2px solid var(--borde);border-radius:6px;font-size:14px;font-family:inherit;background:#fff;color:var(--negro);-webkit-user-select:text;user-select:text;}
+  :is(#panel-lab,#rptBody) .lab-form textarea{min-height:64px;resize:vertical;}
+  :is(#panel-lab,#rptBody) .lab-chips{display:flex;flex-wrap:wrap;gap:5px;}
+  :is(#panel-lab,#rptBody) .lab-chips button{padding:7px 10px;border:1px solid #bbb;background:#fff;color:var(--negro);border-radius:6px;font-weight:800;font-size:11px;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;min-width:44px;}
+  :is(#panel-lab,#rptBody) .lab-chips button.on{background:var(--rojo);color:#fff;border-color:var(--rojo);}
+  :is(#panel-lab,#rptBody) .lab-chips button:disabled{opacity:.35;}
+  :is(#panel-lab,#rptBody) .lab-slot{background:#fff;border:2px solid var(--borde);border-radius:9px;padding:9px 10px 10px;margin-bottom:9px;}
+  :is(#panel-lab,#rptBody) .lab-slot-h{display:flex;align-items:center;gap:6px;margin-bottom:7px;}
+  :is(#panel-lab,#rptBody) .lab-slot-h .n{width:26px;height:26px;border-radius:50%;background:#111;color:#fff;font:900 13px Arial;display:flex;align-items:center;justify-content:center;flex:none;}
+  :is(#panel-lab,#rptBody) .lab-slot-h select{flex:1;min-width:0;padding:6px 8px;font-size:13.5px;font-weight:700;}
+  :is(#panel-lab,#rptBody) .lab-slot-sum{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#333;padding:2px 2px 0 34px;cursor:pointer;}
+  :is(#panel-lab,#rptBody) .lab-slot-sum span{flex:none;font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--rojo);}
+  :is(#panel-lab,#rptBody) .lab-ib{width:32px;height:32px;flex:none;border:1px solid #bbb;background:#fff;border-radius:6px;font-size:15px;font-weight:900;cursor:pointer;line-height:1;color:var(--negro);}
+  :is(#panel-lab,#rptBody) .lab-ib:disabled{opacity:.3;}
+  :is(#panel-lab,#rptBody) .lab-ib.del{color:var(--rojo);}
+  :is(#panel-lab,#rptBody) .lab-opt-l{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#999;margin:6px 0 3px;}
+  :is(#panel-lab,#rptBody) .lab-add{width:100%;border:2px dashed #bbb;background:#fff;border-radius:9px;padding:10px;font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#555;cursor:pointer;}
+  :is(#panel-lab,#rptBody) .lab-acts{display:flex;gap:8px;margin-top:16px;}
+  :is(#panel-lab,#rptBody) .lab-acts button{flex:1;padding:12px;border:0;border-radius:6px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:12px;cursor:pointer;}
+  :is(#panel-lab,#rptBody) .lab-acts .save{background:var(--rojo);color:#fff;}
+  :is(#panel-lab,#rptBody) .lab-acts .save:disabled{background:#bbb;}
+  :is(#panel-lab,#rptBody) .lab-acts .cancel{background:#eee;color:#555;}
+  :is(#panel-lab,#rptBody) table.lab-ord{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px;background:#fff;}
+  :is(#panel-lab,#rptBody) table.lab-ord th,:is(#panel-lab,#rptBody) table.lab-ord td{border:1px solid #ddd;padding:5px 3px;text-align:center;}
+  :is(#panel-lab,#rptBody) table.lab-ord th{background:#111;color:#fff;font-size:10px;letter-spacing:.05em;text-transform:uppercase;}
+  :is(#panel-lab,#rptBody) table.lab-ord td.s{font-weight:900;background:#f3f3f3;}
+  :is(#panel-lab,#rptBody) table.lab-ord td.tr{color:#888;font-style:italic;}
+  :is(#panel-lab,#rptBody) .lab-e{display:inline-block;min-width:24px;padding:2px 5px;border-radius:4px;font-weight:900;color:#fff;}
+  :is(#panel-lab,#rptBody) .lab-seg2{display:flex;border:2px solid var(--rojo);border-radius:7px;overflow:hidden;}
+  :is(#panel-lab,#rptBody) .lab-seg2 button{flex:1;border:0;background:#fff;color:var(--rojo);font-weight:900;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;padding:9px 4px;cursor:pointer;}
+  :is(#panel-lab,#rptBody) .lab-seg2 button.on{background:var(--rojo);color:#fff;}
+  :is(#panel-lab,#rptBody) .lab-row2{display:flex;gap:8px;}
+  :is(#panel-lab,#rptBody) .lab-row2>*{flex:1;min-width:0;}
+  :is(#panel-lab,#rptBody) .lab-chk{font-size:12.5px;padding:4px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  :is(#panel-lab,#rptBody) .lab-chk .ok{color:#1d7a33;font-weight:900;}
+  :is(#panel-lab,#rptBody) .lab-chk .no{color:var(--rojo);font-weight:900;}
+  :is(#panel-lab,#rptBody) .lab-chk button{border:1px solid var(--rojo);background:#fff;color:var(--rojo);border-radius:5px;padding:4px 8px;font-weight:900;font-size:10.5px;text-transform:uppercase;cursor:pointer;}
+  /* Lab: pantalla de ejecucion de la sesion (ocupa toda la pantalla; el ejercicio va en un iframe) */
+  #labRun{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:5000;background:#000;}
+  #labRun .lr-col{max-width:560px;height:100%;margin:0 auto;background:#fff;display:flex;flex-direction:column;}
+  #labRun .lr-top{flex:none;background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));border-bottom:4px solid #b03020;}
+  #labRun .lr-tt{font:900 12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;}
+  #labRun .lr-top button{flex:none;background:#333;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:900;font-size:11px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;}
+  #labRun .lr-body{flex:1;min-height:0;position:relative;overflow:auto;-webkit-overflow-scrolling:touch;}
+  #labRun .lr-body iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#fff;}
+  #labRun .lr-bar{display:none;flex:none;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #ddd;background:#f4f4f4;}
+  #labRun .lr-bar.on{display:block;}
+  #labRun .lr-st{font-weight:900;font-size:13.5px;margin-bottom:9px;text-align:center;}
+  #labRun .lr-st.ok{color:#1d7a33;} #labRun .lr-st.ko,#labRun .ko{color:var(--rojo);}
+  #labRun .lr-btns{display:flex;gap:8px;}
+  #labRun .lr-btns+.lr-btns{margin-top:8px;}
+  #labRun .lr-btns button{flex:1;padding:14px 6px;border:0;border-radius:8px;font-weight:900;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;background:#111;color:#fff;cursor:pointer;}
+  #labRun .lr-btns button.red{background:var(--rojo);}
+  #labRun .lr-btns button.light{background:#e4e4e4;color:#333;}
+  #labRun .lr-btns button:disabled{opacity:.35;}
+  #labRun .lr-wait{padding:26px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:100%;}
+  #labRun .lr-phase{font:900 12px Arial,sans-serif;letter-spacing:.14em;color:var(--rojo);text-transform:uppercase;}
+  #labRun .lr-exn{font:900 26px Arial,sans-serif;}
+  #labRun .lr-app{font:900 21px Arial,sans-serif;margin-top:12px;}
+  #labRun .lr-mode{font-size:15px;color:#444;font-weight:700;}
+  #labRun .lr-att{font-size:13px;color:#8a4b00;font-weight:800;}
+  #labRun .lr-who{font-size:12px;color:#888;margin-top:4px;}
+  #labRun .lr-go{margin-top:22px;background:var(--rojo);color:#fff;border:0;border-radius:12px;padding:18px 54px;font:900 20px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;}
+  #labRun .lr-msg{font-size:12.5px;color:#8a4b00;background:#fff4e0;border:1px solid #f0c27a;border-radius:6px;padding:8px 10px;max-width:420px;line-height:1.4;}
+  #labRun .lab-note{font-size:11.5px;color:#666;line-height:1.45;}
+  #labRun table.lr-tab{border-collapse:collapse;margin-top:10px;font-size:12px;width:100%;max-width:460px;}
+  #labRun table.lr-tab th,#labRun table.lr-tab td{border:1px solid #ddd;padding:6px 5px;text-align:center;}
+  #labRun table.lr-tab th{background:#111;color:#fff;font-size:10px;letter-spacing:.05em;text-transform:uppercase;}
+  :is(#panel-lab,#rptBody) .lab-head h2{margin:0 0 10px;font-size:20px;font-weight:900;}
+  :is(#panel-lab,#rptBody) .lab-sec{margin:18px 0 6px;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--rojo);border-bottom:2px solid var(--rojo);padding-bottom:3px;}
+  :is(#panel-lab,#rptBody) .lab-cc{font-size:13px;line-height:1.45;padding:7px 9px;margin:5px 0;border-left:3px solid #ccc;background:#fafafa;color:#444;}
+  :is(#panel-lab,#rptBody) .lab-cc.sig{border-left-color:var(--rojo);background:#fff5f3;color:#111;font-weight:600;}
+  :is(#panel-lab,#rptBody) .lab-cc small{display:block;font-weight:400;color:#777;font-size:11.5px;margin-top:2px;}
+  :is(#panel-lab,#rptBody) table.lab-rt{border-collapse:collapse;font-size:12px;width:100%;}
+  :is(#panel-lab,#rptBody) table.lab-rt th,:is(#panel-lab,#rptBody) table.lab-rt td{border:1px solid #ddd;padding:5px 4px;text-align:center;}
+  :is(#panel-lab,#rptBody) table.lab-rt th{background:#111;color:#fff;font-size:10px;letter-spacing:.04em;text-transform:uppercase;}
+  :is(#panel-lab,#rptBody) .ko{color:var(--rojo);font-weight:700;}
+  :is(#panel-lab,#rptBody) .lab-charts{margin:4px 0 10px;}
+  :is(#panel-lab,#rptBody) .lab-cht{font-size:13px;font-weight:800;color:#191919;margin:12px 0 0;}
+  :is(#panel-lab,#rptBody) .lab-chs{font-size:11px;color:#666;margin:2px 0 4px;display:flex;flex-wrap:wrap;gap:4px 12px;}
+  :is(#panel-lab,#rptBody) .lab-lg{display:inline-flex;align-items:center;gap:5px;}
+  :is(#panel-lab,#rptBody) .lab-lg i{display:inline-block;width:10px;height:10px;border-radius:50%;box-sizing:border-box;}
+  :is(#panel-lab,#rptBody) svg.lab-ch{width:100%;height:auto;display:block;font-family:inherit;touch-action:manipulation;}
+  #labTip{display:none;position:fixed;z-index:6000;max-width:260px;background:#191919;color:#fff;font-size:12px;line-height:1.35;padding:6px 8px;border-radius:6px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+  :is(#panel-lab,#rptBody) .lab-back{border:0;background:none;color:var(--rojo);font-weight:900;font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;cursor:pointer;}
+
+  /* ---- Lab: informe PDF (paso 8), mismo esquema que los informes de RDS Activacion ---- */
+  html.lab-rpt,body.lab-rpt{height:auto!important;min-height:100%;overflow:visible!important;overscroll-behavior:auto;background:#fff!important;}
+  body.lab-rpt{padding:0;}
+  body.lab-rpt::before,body.lab-rpt::after{display:none!important;}   /* fondo negro + columna blanca de la app: fuera en el informe */
+  body.lab-rpt>*:not(#rptBody):not(#labRptBar){display:none!important;}
+  #labRptBar{position:fixed;top:0;left:0;right:0;z-index:9500;display:flex;gap:8px;justify-content:center;padding:8px 12px;background:#111;}
+  #labRptBar button{border:0;border-radius:6px;background:var(--rojo);color:#fff;font:800 12px Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:9px 14px;cursor:pointer;}
+  #labRptBar button.ghost{background:transparent;border:1.5px solid #fff;}
+  #rptBody{max-width:760px;margin:0 auto;padding:52px 14px 28px;box-sizing:border-box;color:#191919;font-family:Arial,Helvetica,sans-serif;}
+  #rptBody .rpt-t{width:100%;border-collapse:collapse;} #rptBody .rpt-t>tbody>tr>td,#rptBody .rpt-t>thead>tr>td{padding:0;vertical-align:top;border:0;}
+  #labRptHead{text-align:center;padding:6px 0 4px;}
+  #labRptHead .lg{display:flex;justify-content:center;margin-bottom:8px;} #labRptHead .lg img{height:56px;max-width:100%;object-fit:contain;}
+  #labRptHead .t1{font-weight:900;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rojo);}
+  #labRptHead .t2{font-weight:900;font-size:21px;margin-top:2px;}
+  #labRptHead .t3{font-size:15px;font-weight:700;margin-top:6px;}
+  #labRptHead .t4{font-size:12px;color:#777;margin-top:2px;}
+  #labRptHead hr{border:0;border-top:2px solid var(--rojo);margin:8px 0 4px;}
+  #rptBody .lab-pcard{border:1px solid #ddd;border-radius:8px;padding:8px 10px;margin:8px 0;} #rptBody .lab-pcard h3{display:none;} #rptBody .lab-pcard .meta{font-size:12px;color:#555;line-height:1.45;}
+  @media print{
+    body.lab-rpt #labRptBar{display:none!important;}
+    body.lab-rpt *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    #rptBody{padding:0;max-width:none;}
+    #labRptHead .lg{position:fixed;top:0;left:0;right:0;height:14mm;margin:0;align-items:center;} #labRptHead .lg img{height:14mm;}
+    #rptBody .rpt-sp{height:17mm;}
+    #rptBody .lab-cc,#rptBody .lab-note,#rptBody table.lab-rt,#rptBody svg.lab-ch,#rptBody .lab-pcard{break-inside:avoid;page-break-inside:avoid;}
+    #rptBody .lab-cht,#rptBody .lab-sec{break-after:avoid;page-break-after:avoid;}
+    #rptBody .lab-sec.ex{break-before:page;page-break-before:always;}
+    #rptBody .lab-cc{font-size:11.5px;padding:5px 8px;margin:3px 0;}
+  }
 </style>
 </head>
 <body>
@@ -276,6 +408,7 @@ if('serviceWorker' in navigator){
     <button data-tab="clasificacion">Ranking</button>
     <button data-tab="campeonatos">Campeonato</button>
     <button data-tab="perfil">Perfil</button>
+    <button data-tab="lab">Lab</button>
   </div>
 
   <div id="meBar"></div>
@@ -317,11 +450,14 @@ if('serviceWorker' in navigator){
       <div class="admin-bar" id="adminBar"></div>
     </section>
 
+    <!-- ================= LAB (2026-12-11) ================= -->
+    <section class="panel" id="panel-lab"></section>
+
   </main>
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v84</div>
+    <div class="app-ver">v85</div>
   </footer>
 
 </div>
@@ -629,7 +765,7 @@ $('tabs').addEventListener('click', function(e){
   var b=e.target.closest('button'); if(!b) return;
   var id=b.getAttribute('data-tab');
   showTab(id);
-  if(id==='clasificacion') renderClasificacion(); if(id==='campeonatos') loadChamps(); if(id==='perfil') renderPerfil();
+  if(id==='clasificacion') renderClasificacion(); if(id==='campeonatos') loadChamps(); if(id==='perfil') renderPerfil(); if(id==='lab' && window.LAB) LAB.home();
 });
 
 /* ---------- Rankings: rejilla de botones ---------- */
@@ -711,6 +847,7 @@ async function warmAllApps(){
   if(!navigator.onLine) return;
   if(location.hostname!=='rdsk27.github.io' || !('serviceWorker' in navigator)) return;
   for(var i=0;i<APPS.length;i++){
+    while(window.LAB_BUSY) await new Promise(function(r){ setTimeout(r,3000); });   /* 2026-12-11: en pausa mientras hay una sesion de Lab en marcha (no quitar potencia al ejercicio) */
     if(await appAlreadySaved(APPS[i].slug)) continue;
     if(document.visibilityState==='hidden') await new Promise(function(r){ function v(){ if(document.visibilityState==='visible'){ document.removeEventListener('visibilitychange',v); setTimeout(r,3000); } } document.addEventListener('visibilitychange',v); });   /* 2026-11-19: en pausa mientras SuiteRDS no se ve */
     if(!navigator.onLine) return;
@@ -2227,6 +2364,936 @@ $('btnNewChamp').addEventListener('click', function(){ openChampForm(null); });
 
 renderAdminBar();
 loadChamps();
+</script>
+<!-- RDS LAB STATS (generado desde _parches-inc/lab-stats.js; no editar aqui) -->
+<script>
+/* ================= RDS LAB · ANALISIS ESTADISTICO (v1, 2026-12-11) =================
+   Paso 6 del BRIEF-rds-lab.md. Todo en el cliente, sin servidor ni librerias.
+   Diseno intra-sujeto (un deportista, pocas series): pruebas NO parametricas + tamanos del efecto.
+   - Friedman entre series (bloques = k-esima respuesta valida del ejercicio) + W de Kendall.
+   - Wilcoxon de rangos con signo (pareado por k): primera vs ultima serie, ultimo entrenamiento vs serie 1. r biserial de rangos.
+   - U de Mann-Whitney (no pareado): tercios, posicion, fallidos vs completados, entrenamiento vs test. r biserial de rangos.
+   - Kruskal-Wallis entre los tres tercios. Regresion lineal (pendiente + t) y rho de Spearman para el paso del tiempo.
+   - Fisher exacta 2x2 para la tasa de fallos entrenamiento vs test.
+   Unidad de analisis: cada ENSAYO con tiempo de reaccion valido (acierto en un estimulo de respuesta).
+   Se usa desde SuiteRDS (window.LABSTATS) y desde Node para las pruebas (module.exports). */
+(function(root){
+'use strict';
+/* ---------- basicos ---------- */
+function num(a){ return a.filter(function(v){ return typeof v==='number' && isFinite(v); }); }
+function sum(a){ var s=0; for(var i=0;i<a.length;i++) s+=a[i]; return s; }
+function mean(a){ return a.length?sum(a)/a.length:NaN; }
+function sorted(a){ return a.slice().sort(function(x,y){ return x-y; }); }
+function quantile(a,q){ if(!a.length) return NaN; var s=sorted(a), p=(s.length-1)*q, i=Math.floor(p), f=p-i; return s[i]+(i+1<s.length?f*(s[i+1]-s[i]):0); }
+function median(a){ return quantile(a,0.5); }
+function sd(a){ if(a.length<2) return NaN; var m=mean(a), s=0; for(var i=0;i<a.length;i++) s+=(a[i]-m)*(a[i]-m); return Math.sqrt(s/(a.length-1)); }
+function desc(a){
+  a=num(a); var n=a.length; if(!n) return {n:0};
+  var m=mean(a), d=sd(a), q1=quantile(a,0.25), q3=quantile(a,0.75), iqr=q3-q1;
+  return { n:n, mean:m, median:median(a), sd:d, min:Math.min.apply(null,a), max:Math.max.apply(null,a), q1:q1, q3:q3,
+    cv:(n>1&&m)?d/m:NaN, outliers:a.filter(function(v){ return v<q1-1.5*iqr || v>q3+1.5*iqr; }).length };
+}
+/* rangos medios con empates; devuelve tambien la suma de (t^3-t) de los grupos empatados */
+function rank(a){
+  var idx=a.map(function(v,i){ return [v,i]; }).sort(function(x,y){ return x[0]-y[0]; }), r=new Array(a.length), ties=0, i=0;
+  while(i<idx.length){ var j=i; while(j+1<idx.length && idx[j+1][0]===idx[i][0]) j++;
+    var avg=(i+j)/2+1; for(var k=i;k<=j;k++) r[idx[k][1]]=avg; var t=j-i+1; if(t>1) ties+=t*t*t-t; i=j+1; }
+  return {r:r, ties:ties};
+}
+/* ---------- distribuciones ---------- */
+function erf(x){ /* Abramowitz-Stegun 7.1.26 mejorada con serie para |x| pequeno */
+  var s=x<0?-1:1; x=Math.abs(x);
+  if(x<0.5){ var t=x, s2=x, n=0; do{ n++; t*=-x*x/n; var add=t/(2*n+1); s2+=add; }while(Math.abs(add)>1e-16); return s*2/Math.sqrt(Math.PI)*s2; }
+  return s*(1-erfcCF(x));
+}
+function erfcCF(x){ /* fraccion continua de Lentz para erfc, x>=0.5 */
+  var tiny=1e-300, f=x, C=x, D=0, i, a, delta;
+  for(i=1;i<300;i++){ a=i/2; D=x+a*D; if(Math.abs(D)<tiny) D=tiny; C=x+a/C; if(Math.abs(C)<tiny) C=tiny; D=1/D; delta=C*D; f*=delta; if(Math.abs(delta-1)<1e-15) break; }
+  return Math.exp(-x*x)/Math.sqrt(Math.PI)/f;
+}
+function normSf(z){ return z<0 ? 1-0.5*erfcPos(-z) : 0.5*erfcPos(z); }   /* P(Z>z) */
+function erfcPos(x){ x=x/Math.SQRT2; return x<0.5?1-erf(x):erfcCF(x); }
+function lgamma(x){ var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];
+  var y=x, t=x+5.5; t-=(x+0.5)*Math.log(t); var s=1.000000000190015; for(var j=0;j<6;j++) s+=c[j]/++y; return -t+Math.log(2.5066282746310005*s/x); }
+function gammaP(a,x){ /* regularizada inferior */
+  if(x<=0) return 0;
+  if(x<a+1){ var ap=a, s=1/a, d=s; for(var n=0;n<500;n++){ ap++; d*=x/ap; s+=d; if(Math.abs(d)<Math.abs(s)*1e-15) break; } return s*Math.exp(-x+a*Math.log(x)-lgamma(a)); }
+  return 1-gammaQcf(a,x);
+}
+function gammaQcf(a,x){ var b=x+1-a, c=1/1e-300, d=1/b, h=d;
+  for(var i=1;i<500;i++){ var an=-i*(i-a); b+=2; d=an*d+b; if(Math.abs(d)<1e-300) d=1e-300; c=b+an/c; if(Math.abs(c)<1e-300) c=1e-300; d=1/d; var del=d*c; h*=del; if(Math.abs(del-1)<1e-15) break; }
+  return Math.exp(-x+a*Math.log(x)-lgamma(a))*h; }
+function chi2Sf(x,k){ return x<=0?1:1-gammaP(k/2,x/2); }
+function betacf(a,b,x){ var qab=a+b, qap=a+1, qam=a-1, c=1, d=1-qab*x/qap; if(Math.abs(d)<1e-300) d=1e-300; d=1/d; var h=d;
+  for(var m=1;m<500;m++){ var m2=2*m, aa=m*(b-m)*x/((qam+m2)*(a+m2)); d=1+aa*d; if(Math.abs(d)<1e-300) d=1e-300; c=1+aa/c; if(Math.abs(c)<1e-300) c=1e-300; d=1/d; h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2)); d=1+aa*d; if(Math.abs(d)<1e-300) d=1e-300; c=1+aa/c; if(Math.abs(c)<1e-300) c=1e-300; d=1/d; var del=d*c; h*=del; if(Math.abs(del-1)<1e-15) break; }
+  return h; }
+function betaI(a,b,x){ if(x<=0) return 0; if(x>=1) return 1;
+  var bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));
+  return x<(a+1)/(a+b+2) ? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b; }
+function tSf2(t,df){ return betaI(df/2,0.5,df/(df+t*t)); }   /* p bilateral de la t de Student */
+
+/* ---------- pruebas ---------- */
+/* Friedman: rows = bloques (array de k valores, sin huecos) */
+function friedman(rows){
+  rows=rows.filter(function(r){ return r.every(function(v){ return typeof v==='number' && isFinite(v); }); });
+  var n=rows.length, k=n?rows[0].length:0; if(n<2||k<2) return null;
+  var R=new Array(k).fill(0), T=0;
+  rows.forEach(function(r){ var rk=rank(r); T+=rk.ties; rk.r.forEach(function(v,j){ R[j]+=v; }); });
+  var chi=12/(n*k*(k+1))*sum(R.map(function(x){ return x*x; }))-3*n*(k+1), corr=1-T/(n*k*(k*k-1));
+  if(corr<=0) return {n:n, k:k, chi2:0, df:k-1, p:1, W:0, meanRanks:R.map(function(x){ return x/n; })};
+  chi/=corr;
+  return {n:n, k:k, chi2:chi, df:k-1, p:chi2Sf(chi,k-1), W:chi/(n*(k-1)), meanRanks:R.map(function(x){ return x/n; })};
+}
+/* Wilcoxon de rangos con signo para pares (x[i],y[i]); d = y - x */
+function wilcoxon(x,y){
+  var d=[]; for(var i=0;i<x.length;i++){ if(isFinite(x[i])&&isFinite(y[i])){ var v=y[i]-x[i]; if(v!==0) d.push(v); } }
+  var nAll=x.length, n=d.length; if(n<2) return null;
+  var rk=rank(d.map(Math.abs)), Wp=0; for(i=0;i<n;i++) if(d[i]>0) Wp+=rk.r[i];
+  var tot=n*(n+1)/2, Wm=tot-Wp, p, z=null, exact=false;
+  if(!rk.ties && n<=30){   /* exacta: distribucion de la suma de rangos positivos */
+    var c=new Array(tot+1).fill(0); c[0]=1;
+    for(var r=1;r<=n;r++) for(var s=tot;s>=r;s--) c[s]+=c[s-r];
+    var all=Math.pow(2,n), w=Math.min(Wp,Wm), le=0; for(s=0;s<=w;s++) le+=c[s];
+    p=Math.min(1,2*le/all); exact=true;
+  } else {
+    var mu=tot/2, v2=n*(n+1)*(2*n+1)/24-rk.ties/48, dd=Wp-mu;
+    z=(Math.abs(dd)-0.5)/Math.sqrt(v2); if(z<0) z=0; p=Math.min(1,2*normSf(z)); if(dd<0) z=-z;
+  }
+  var dif=[]; for(i=0;i<x.length;i++) if(isFinite(x[i])&&isFinite(y[i])) dif.push(y[i]-x[i]);
+  return { n:n, nPairs:nAll, Wplus:Wp, Wminus:Wm, z:z, p:p, exact:exact, r:(Wp-Wm)/tot, meanDiff:mean(dif), medianDiff:median(dif) };
+}
+/* U de Mann-Whitney; r > 0 = los valores de y tienden a ser MAYORES que los de x */
+function mannWhitney(x,y){
+  x=num(x); y=num(y); var n1=x.length, n2=y.length; if(n1<2||n2<2) return null;
+  var rk=rank(x.concat(y)), R1=0; for(var i=0;i<n1;i++) R1+=rk.r[i];
+  var U1=R1-n1*(n1+1)/2, U2=n1*n2-U1, p, z=null, exact=false, N=n1+n2;
+  if(!rk.ties && n1<=25 && n2<=25){   /* exacta por recurrencia */
+    var maxU=n1*n2, f=[]; for(var a=0;a<=n1;a++){ f[a]=[]; for(var b=0;b<=n2;b++){ f[a][b]=new Array(maxU+1).fill(0); } }
+    for(a=0;a<=n1;a++) for(b=0;b<=n2;b++){ if(a===0||b===0){ f[a][b][0]=1; continue; }
+      for(var u=0;u<=a*b;u++){ f[a][b][u]=(u-b>=0?f[a-1][b][u-b]:0)+f[a][b-1][u]; } }
+    var tot=0, le=0, um=Math.min(U1,U2); for(u=0;u<=maxU;u++){ tot+=f[n1][n2][u]; if(u<=um) le+=f[n1][n2][u]; }
+    p=Math.min(1,2*le/tot); exact=true;
+  } else {
+    var mu=n1*n2/2, v2=n1*n2/12*((N+1)-rk.ties/(N*(N-1))), dd=U1-mu;
+    z=(Math.abs(dd)-0.5)/Math.sqrt(v2); if(z<0) z=0; p=Math.min(1,2*normSf(z)); if(dd<0) z=-z;
+  }
+  return { n1:n1, n2:n2, U:U1, z:z, p:p, exact:exact, r:(U2-U1)/(n1*n2), meanDiff:mean(y)-mean(x), medianDiff:median(y)-median(x) };
+}
+function kruskal(groups){
+  groups=groups.map(num).filter(function(g){ return g.length; }); var k=groups.length; if(k<2) return null;
+  var all=[], gi=[]; groups.forEach(function(g,j){ g.forEach(function(v){ all.push(v); gi.push(j); }); });
+  var N=all.length; if(N<k+1) return null;
+  var rk=rank(all), R=new Array(k).fill(0); rk.r.forEach(function(r,i){ R[gi[i]]+=r; });
+  var H=12/(N*(N+1))*sum(R.map(function(r,j){ return r*r/groups[j].length; }))-3*(N+1), c=1-rk.ties/(N*N*N-N);
+  if(c>0) H/=c;
+  return { H:H, df:k-1, p:chi2Sf(H,k-1), eps2:H*(N+1)/(N*N-1), N:N };
+}
+function linreg(x,y){
+  var px=[], py=[]; for(var i=0;i<x.length;i++) if(isFinite(x[i])&&isFinite(y[i])){ px.push(x[i]); py.push(y[i]); }
+  var n=px.length; if(n<3) return null;
+  var mx=mean(px), my=mean(py), sxx=0, sxy=0, syy=0;
+  for(i=0;i<n;i++){ sxx+=(px[i]-mx)*(px[i]-mx); sxy+=(px[i]-mx)*(py[i]-my); syy+=(py[i]-my)*(py[i]-my); }
+  if(!sxx) return null;
+  var b=sxy/sxx, a=my-b*mx, sse=Math.max(0,syy-b*sxy), df=n-2, se=Math.sqrt(sse/df/sxx), t=se?b/se:Infinity;
+  return { n:n, slope:b, intercept:a, r2:syy?b*sxy/syy:0, t:t, df:df, p:se?tSf2(Math.abs(t),df):0, se:se };
+}
+function spearman(x,y){
+  var px=[], py=[]; for(var i=0;i<x.length;i++) if(isFinite(x[i])&&isFinite(y[i])){ px.push(x[i]); py.push(y[i]); }
+  var n=px.length; if(n<4) return null;
+  var rx=rank(px).r, ry=rank(py).r, mx=mean(rx), my=mean(ry), sxy=0, sxx=0, syy=0;
+  for(i=0;i<n;i++){ sxy+=(rx[i]-mx)*(ry[i]-my); sxx+=(rx[i]-mx)*(rx[i]-mx); syy+=(ry[i]-my)*(ry[i]-my); }
+  if(!sxx||!syy) return null;
+  var rho=sxy/Math.sqrt(sxx*syy), t=rho*Math.sqrt((n-2)/Math.max(1e-12,1-rho*rho));
+  return { n:n, rho:rho, p:Math.abs(rho)>=1?0:tSf2(Math.abs(t),n-2) };
+}
+/* Fisher exacta bilateral para [[a,b],[c,d]] */
+function fisher(a,b,c,d){
+  var r1=a+b, r2=c+d, c1=a+c, n=r1+r2; if(!n) return null;
+  function lf(k){ return lgamma(k+1); }
+  function pr(x){ return Math.exp(lf(r1)+lf(r2)+lf(c1)+lf(n-c1)-lf(n)-lf(x)-lf(r1-x)-lf(c1-x)-lf(r2-c1+x)); }
+  var lo=Math.max(0,c1-r2), hi=Math.min(r1,c1), p0=pr(a), p=0;
+  for(var x=lo;x<=hi;x++){ var px=pr(x); if(px<=p0*(1+1e-7)) p+=px; }
+  return { p:Math.min(1,p) };
+}
+function effLabel(r){ r=Math.abs(r); return r<0.1?'despreciable':r<0.3?'pequeño':r<0.5?'moderado':'grande'; }
+function pTxt(p){ return p<0.001?'p < 0,001':'p = '+(p<0.01?p.toFixed(3):p.toFixed(2)).replace('.',','); }
+function ms(v){ return Math.round(v)+' ms'; }
+function sgn(v){ return (v>0?'+':'')+Math.round(v); }
+
+/* ---------- analisis de una sesion ----------
+   ses: la sesion guardada por Lab; atts: sus intentos; label(exIdx) -> texto del ejercicio */
+function analyze(ses, atts, label){
+  var S=ses.proto.series, K=ses.proto.ex.length, rot=ses.proto.order==='rot', ALPHA=0.05;
+  label=label||function(i){ return 'E'+(i+1); };
+  atts=atts.filter(function(a){ return a.status!=='interrupted'; }).concat([]).sort(function(a,b){ return (a.tStart||0)-(b.tStart||0); });
+  /* numero de ensayo acumulado en la sesion (todos los ensayos, en orden) */
+  var nCum=0;
+  atts.forEach(function(a){ (a.trials||[]).forEach(function(t){ nCum++; t._nSes=nCum; }); });
+  function lenOf(a){   /* longitud del intento para los tercios: la prevista (total) o, si hubo mas ensayos (fallos que no cortan), los reales; total:null = sin numero fijo (Limite) */
+    var n=(a.trials||[]).length, sm=a.summary||{};
+    if(sm.total) return Math.max(+sm.total, n);
+    if('total' in sm) return n;
+    return (a.cfg&&+a.cfg.n) || n;
+  }
+  function rts(a){   /* ensayos con tiempo de reaccion valido */
+    var N=lenOf(a), k=0, out=[];
+    (a.trials||[]).forEach(function(t){
+      if(!t.ok || t.rt==null || t.kind==='nogo') return; k++;
+      out.push({ rt:t.rt, i:t.i, k:k, third:Math.min(3,Math.floor((t.i-1)*3/N)+1), tMin:(a.tSession!=null&&t.tRel!=null)?(a.tSession+t.tRel)/60000:NaN, nSes:t._nSes });
+    });
+    return out;
+  }
+  var C=[], R={ exercises:[], global:{}, conclusions:[], limits:[] };
+  function add(kind, prio, p, text, detail){ C.push({kind:kind, prio:prio, p:p, sig:p!=null&&p<ALPHA, text:text, detail:detail||''}); }
+
+  var allTestZ={t:[], n:[], z:[]};
+  for(var e=0;e<K;e++){
+    var L=label(e), X={ exIdx:e, label:L, series:[] };
+    var mine=atts.filter(function(a){ return a.exIdx===e; });
+    var test=mine.filter(function(a){ return a.phase==='test'; }), train=mine.filter(function(a){ return a.phase==='train'; });
+    var bySerie=[];
+    for(var s=1;s<=S;s++){
+      var at=test.filter(function(a){ return a.serie===s; }), ok=at.filter(function(a){ return a.status==='completed'; })[0];
+      var tr=ok?rts(ok):[];
+      bySerie.push(tr);
+      X.series.push({ serie:s, pos:ok?ok.pos:(at[0]&&at[0].pos), attempts:at.length, fails:at.filter(function(a){ return a.status==='failed'; }).length, desc:desc(tr.map(function(t){ return t.rt; })) });
+    }
+    /* entre series (Friedman, bloques = k-esima respuesta) */
+    var kmax=Math.min.apply(null, bySerie.map(function(t){ return t.length; }));
+    if(S>=3 && kmax>=2){
+      var rows=[]; for(var k=0;k<kmax;k++) rows.push(bySerie.map(function(t){ return t[k].rt; }));
+      X.friedman=friedman(rows);
+      if(X.friedman){ var mr=X.series.map(function(z){ return z.desc.mean; });
+        add('series',2,X.friedman.p, X.friedman.p<ALPHA ? 'Hay diferencias significativas entre series en '+L+' ('+pTxt(X.friedman.p)+'; W = '+X.friedman.W.toFixed(2).replace('.',',')+', efecto '+effLabel(X.friedman.W)+').'
+          : 'No hay diferencias significativas entre series en '+L+' ('+pTxt(X.friedman.p)+').', 'Medias por serie: '+mr.map(function(m,j){ return 'S'+(j+1)+' '+(isFinite(m)?ms(m):'–'); }).join(' · ')); }
+    }
+    /* primera vs ultima serie (Wilcoxon pareado por k) */
+    var f1=bySerie[0], fL=bySerie[S-1], kk=Math.min(f1.length,fL.length);
+    if(kk>=5){
+      X.firstLast=wilcoxon(f1.slice(0,kk).map(function(t){ return t.rt; }), fL.slice(0,kk).map(function(t){ return t.rt; }));
+      var w=X.firstLast;
+      if(w) add('firstlast',3,w.p, (w.p<ALPHA?'Hay diferencias significativas entre la serie 1 y la serie '+S+' en '+L+': ':'Serie 1 frente a serie '+S+' en '+L+', sin diferencia significativa: ')
+        +(w.medianDiff>0?'más lento':'más rápido')+' al final ('+sgn(w.medianDiff)+' ms de mediana; '+pTxt(w.p)+'; efecto '+effLabel(w.r)+').');
+    }
+    /* tendencia a lo largo de las series */
+    var xs=[], ys=[]; bySerie.forEach(function(t,j){ t.forEach(function(q){ xs.push(j+1); ys.push(q.rt); }); });
+    X.trendSeries=linreg(xs,ys);
+    /* tercios (test, intentos completados) */
+    function thirds(list){
+      var g=[[],[],[]]; list.forEach(function(a){ rts(a).forEach(function(t){ g[t.third-1].push(t.rt); }); });
+      return { desc:g.map(desc), kw:kruskal(g), ifin:mannWhitney(g[0],g[2]) };
+    }
+    X.thirdsTest=thirds(test.filter(function(a){ return a.status==='completed'; }));
+    var th=X.thirdsTest.ifin;
+    if(th) add('thirds',3,th.p, 'En '+L+', los últimos ensayos de cada intento son '+(th.p<ALPHA?'':'algo ')+(th.medianDiff>0?'más lentos':'más rápidos')+' que los primeros'+(th.p<ALPHA?'':', sin diferencia significativa')+' ('+sgn(th.medianDiff)+' ms de mediana; '+pTxt(th.p)+'; efecto '+effLabel(th.r)+').',
+      'Medianas por tercio: '+X.thirdsTest.desc.map(function(d,j){ return ['inicial','medio','final'][j]+' '+(d.n?ms(d.median):'–'); }).join(' · '));
+    /* posicion (solo orden rotado): primera vs ultima posicion */
+    if(rot && K>1){
+      var p1=[], pL=[], byPos=[]; for(var j=0;j<K;j++) byPos.push([]);
+      test.filter(function(a){ return a.status==='completed'; }).forEach(function(a){ var v=rts(a).map(function(t){ return t.rt; }); byPos[a.pos-1]=byPos[a.pos-1].concat(v); if(a.pos===1) p1=p1.concat(v); if(a.pos===K) pL=pL.concat(v); });
+      X.position={ byPos:byPos.map(desc), firstLast:mannWhitney(p1,pL) };
+      var pp=X.position.firstLast;
+      if(pp) add('position',4,pp.p, 'Efecto de la posición en '+L+': cuando va último es '+(pp.p<ALPHA?'':'algo ')+(pp.medianDiff>0?'más lento':'más rápido')+' que cuando va primero'+(pp.p<ALPHA?'':', sin diferencia significativa')+' ('+sgn(pp.medianDiff)+' ms de mediana; '+pTxt(pp.p)+'; efecto '+effLabel(pp.r)+').');
+    }
+    /* paso del tiempo (test): RT frente a minutos de sesion y frente al numero de ensayo acumulado */
+    var tt=[], tn=[], ty=[]; test.filter(function(a){ return a.status==='completed'; }).forEach(function(a){ rts(a).forEach(function(t){ tt.push(t.tMin); tn.push(t.nSes); ty.push(t.rt); }); });
+    X.time={ byTime:linreg(tt,ty), byN:linreg(tn,ty), rho:spearman(tt,ty) };
+    var dz=desc(ty); if(dz.n>2 && dz.sd>0) ty.forEach(function(v,i){ allTestZ.t.push(tt[i]); allTestZ.n.push(tn[i]); allTestZ.z.push((v-dz.mean)/dz.sd); });
+    var bt=X.time.byTime;
+    if(bt) add('time',1,bt.p, (bt.p<ALPHA?'En '+L+', el tiempo de reacción '+(bt.slope>0?'empeora':'mejora')+' con el paso del tiempo en la sesión':'En '+L+', el tiempo de reacción no cambia de forma significativa con el paso del tiempo')
+      +' ('+sgn(bt.slope*10)+' ms cada 10 min; '+pTxt(bt.p)+(X.time.rho?'; rho = '+X.time.rho.rho.toFixed(2).replace('.',','):'')+').');
+    /* fallidos frente a completados (test): a igualdad de posicion y por tercios 1 y 2 */
+    var failA=test.filter(function(a){ return a.status==='failed'; }), okA=test.filter(function(a){ return a.status==='completed'; });
+    X.failVsOk={ nFailed:failA.length, nOk:okA.length };
+    if(failA.length){
+      var fr=[], idx={}; failA.forEach(function(a){ rts(a).forEach(function(t){ fr.push(t); idx[t.i]=1; }); });
+      var orr=[]; okA.forEach(function(a){ rts(a).forEach(function(t){ orr.push(t); }); });
+      X.failVsOk.equalPos=mannWhitney(orr.filter(function(t){ return idx[t.i]; }).map(function(t){ return t.rt; }), fr.map(function(t){ return t.rt; }));
+      X.failVsOk.t1=mannWhitney(orr.filter(function(t){ return t.third===1; }).map(function(t){ return t.rt; }), fr.filter(function(t){ return t.third===1; }).map(function(t){ return t.rt; }));
+      X.failVsOk.t2=mannWhitney(orr.filter(function(t){ return t.third===2; }).map(function(t){ return t.rt; }), fr.filter(function(t){ return t.third===2; }).map(function(t){ return t.rt; }));
+      var fe=X.failVsOk.equalPos;
+      if(fe) add('fails',3,fe.p, 'En '+L+', en los intentos fallidos las respuestas '+(fe.p<ALPHA?'son ':'no son significativamente ')+Math.abs(Math.round(fe.meanDiff))+' ms '+(fe.meanDiff<0?'más rápidas':'más lentas')+' que en los completados a igualdad de posición ('+pTxt(fe.p)+'; efecto '+effLabel(fe.r)+')'+(fe.p<ALPHA&&fe.meanDiff<0?': posible precipitación.':'.'));
+    }
+    /* entrenamiento frente a test */
+    var trOk=train.filter(function(a){ return a.status==='completed'; });
+    if(train.length){
+      var trR=[], teR=[]; trOk.forEach(function(a){ rts(a).forEach(function(t){ trR.push(t.rt); }); }); okA.forEach(function(a){ rts(a).forEach(function(t){ teR.push(t.rt); }); });
+      var trF=train.filter(function(a){ return a.status==='failed'; }).length, teF=failA.length;
+      X.trainVsTest={ reps:train.length, repsOk:trOk.length, train:desc(trR), test:desc(teR), mw:mannWhitney(trR,teR),
+        failRate:{ train:train.length?trF/train.length:NaN, test:test.length?teF/test.length:NaN, fisher:fisher(trF,train.length-trF,teF,test.length-teF) },
+        thirds:thirds(trOk) };
+      var lastTr=trOk[trOk.length-1], s1=bySerie[0];
+      if(lastTr && s1.length){ var lt=rts(lastTr), m=Math.min(lt.length,s1.length); if(m>=5) X.trainVsTest.lastVsS1=wilcoxon(lt.slice(0,m).map(function(t){ return t.rt; }), s1.slice(0,m).map(function(t){ return t.rt; })); }
+      var mw=X.trainVsTest.mw;
+      if(mw) add('train',1,mw.p, 'En '+L+', el tiempo medio en el test es '+Math.abs(Math.round(mw.meanDiff))+' ms '+(mw.meanDiff>0?'más lento':'más rápido')+' que en el entrenamiento ('+pTxt(mw.p)+'; efecto '+effLabel(mw.r)+(mw.p<ALPHA?'':'; diferencia no significativa')+').',
+        'Entrenamiento: '+X.trainVsTest.reps+(X.trainVsTest.reps===1?' repetición (':' repeticiones (')+trF+(trF===1?' fallida)':' fallidas)')+'; media '+(isFinite(X.trainVsTest.train.mean)?ms(X.trainVsTest.train.mean):'–')+'. Test: media '+(isFinite(X.trainVsTest.test.mean)?ms(X.trainVsTest.test.mean):'–')+'.');
+      var lv=X.trainVsTest.lastVsS1;
+      if(lv) add('train',1,lv.p, 'En '+L+', del último entrenamiento a la serie 1 del test: '+(lv.medianDiff>0?'más lento':'más rápido')+' en el test ('+sgn(lv.medianDiff)+' ms de mediana; '+pTxt(lv.p)+'; efecto '+effLabel(lv.r)+'). Separa la presión del aprendizaje.');
+      var fr2=X.trainVsTest.failRate;
+      if(fr2.fisher && (trF||teF)) add('train',1,fr2.fisher.p, 'Tasa de fallo en '+L+': entrenamiento '+Math.round(fr2.train*100)+'%, test '+Math.round(fr2.test*100)+'% ('+pTxt(fr2.fisher.p)+').');
+    }
+    /* puntos para las graficas: cada respuesta valida con su minuto de sesion */
+    X.points=[]; mine.forEach(function(a){ rts(a).forEach(function(t){ X.points.push({ rt:t.rt, tMin:t.tMin, phase:a.phase, serie:a.serie, status:a.status, i:t.i }); }); });
+    X.variability={ outliers:desc(test.filter(function(a){ return a.status==='completed'; }).reduce(function(o,a){ return o.concat(rts(a).map(function(t){ return t.rt; })); },[])).outliers };
+    R.exercises.push(X);
+  }
+  /* global: paso del tiempo con los tiempos tipificados por ejercicio (z) para poder juntar ejercicios distintos */
+  R.global.time={ byTime:linreg(allTestZ.t,allTestZ.z), byN:linreg(allTestZ.n,allTestZ.z) };
+  var g=R.global.time.byTime;
+  if(g && K>1) add('time',0,g.p, (g.p<ALPHA?'El tiempo de reacción '+(g.slope>0?'empeora':'mejora')+' con el paso del tiempo en la sesión (todos los ejercicios juntos; ':'Con todos los ejercicios juntos, el tiempo de reacción no cambia de forma significativa a lo largo de la sesión (')+pTxt(g.p)+').');
+  /* fallos e intentos por serie y por posicion */
+  var fs=[], fp=[];
+  for(var s2=1;s2<=S;s2++){ var a2=atts.filter(function(a){ return a.phase==='test'&&a.serie===s2; }); fs.push({serie:s2, attempts:a2.length, fails:a2.filter(function(a){ return a.status==='failed'; }).length}); }
+  for(var p2=1;p2<=K;p2++){ var a3=atts.filter(function(a){ return a.phase==='test'&&a.pos===p2; }); fp.push({pos:p2, attempts:a3.length, fails:a3.filter(function(a){ return a.status==='failed'; }).length}); }
+  R.global.failsBySerie=fs; R.global.failsByPos=fp;
+  /* conclusiones: primero los analisis prioritarios (entrenamiento/test y paso del tiempo), luego lo significativo, luego el resto */
+  C.sort(function(a,b){ var pa=a.prio<=1?0:1, pb=b.prio<=1?0:1; if(pa!==pb) return pa-pb; if(a.sig!==b.sig) return a.sig?-1:1; if(a.prio!==b.prio) return a.prio-b.prio; return (a.p||1)-(b.p||1); });
+  R.conclusions=C;
+  R.limits=[ 'Un solo deportista y pocas series: los resultados describen a esta persona en esta sesión, no se pueden generalizar.',
+    'Los ensayos de un mismo ejercicio no son del todo independientes entre sí; los valores de p son orientativos.',
+    'Se hacen muchas comparaciones: alguna puede salir significativa por azar. Hay que fijarse sobre todo en el tamaño del efecto y en que el patrón se repita.' ];
+  return R;
+}
+var API={ desc:desc, rank:rank, mean:mean, median:median, sd:sd, quantile:quantile, normSf:normSf, chi2Sf:chi2Sf, tSf2:tSf2, betaI:betaI, gammaP:gammaP,
+  friedman:friedman, wilcoxon:wilcoxon, mannWhitney:mannWhitney, kruskal:kruskal, linreg:linreg, spearman:spearman, fisher:fisher, effLabel:effLabel, pTxt:pTxt, analyze:analyze };
+if(typeof module!=='undefined' && module.exports) module.exports=API; else root.LABSTATS=API;
+})(typeof window!=='undefined'?window:this);
+</script>
+<!-- /RDS LAB STATS -->
+<script>
+/* ===================== LAB (2026-12-11, paso 3 del BRIEF-rds-lab.md) =====================
+   Pestana de investigacion: protocolos (huecos app + modo, series, orden fijo/rotado, entrenamiento) y preparar sesion.
+   Todo se guarda en este dispositivo (localStorage rds_lab_*); nada va a Firestore. El motor de la sesion es el paso 4.
+   LAB_APPS: apps con adaptador Lab y sus opciones de modo. DEBEN coincidir con _parches-inc/lab-ad-<app>.js de cada app. */
+(function(){
+var LAB_APPS=[
+  { slug:'rds-reaction-test', name:'Reaction', ready:true,
+    opts:[ {k:'mo',label:'Juego',def:'normal',items:[['normal','Normal'],['gonogo','Go/NoGo'],['distractor','Distractor'],['limite','Límite']]},
+           {k:'n',label:'Rondas',def:'10',items:[['10','10'],['15','15'],['30','30'],['50','50']]},
+           {k:'p',label:'Pulsado',def:'press',items:[['press','Bajar'],['press2','Bajar 2'],['press2i','Bajar 2*'],['release','Subir'],['release2','Subir 2'],['release2i','Subir 2*']]},
+           {k:'snd',label:'Sonido',def:'0',items:[['0','Sin sonido'],['1','Con sonido']]} ],
+    fix:function(c){ if(c.mo==='distractor'&&c.p!=='press'&&c.p!=='release') c.p='press'; if(c.mo==='distractor'||c.mo==='gonogo') c.snd='0'; return c; },
+    blocked:function(c,k,v){ if(k==='snd'&&v==='1'&&(c.mo==='distractor'||c.mo==='gonogo')) return true; if(k==='p'&&c.mo==='distractor'&&v!=='press'&&v!=='release') return true; return false; } },
+  { slug:'rds-processing3-test', name:'Processing 3', ready:true,
+    opts:[ {k:'mo',label:'Modo',def:'normal',items:[['normal','Normal'],['extremo','Extremo'],['limite','Límite']]},
+           {k:'n',label:'Ensayos',def:'15',items:[['15','15 ensayos'],['25','25 ensayos'],['50','50 ensayos']]} ],
+    fix:function(c){ if(c.mo==='limite') c.n='15'; return c; },
+    blocked:function(c,k,v){ return k==='n' && c.mo==='limite' && v!=='15'; } },
+  { slug:'rds-ballcoordination-test', name:'Ball Coordination', ready:true,
+    opts:[ {k:'mo',label:'Modo',def:'normal',items:[['normal','Normal'],['extremo','Extremo'],['limite','Límite']]},
+           {k:'n',label:'Bolas',def:'15',items:[['15','15 bolas'],['30','30 bolas'],['50','50 bolas']]} ],
+    fix:function(c){ if(c.mo==='limite') c.n='30'; return c; },
+    blocked:function(c,k,v){ return k==='n' && c.mo==='limite' && v!=='30'; } },
+  { slug:'rds-pointtopoint-test', name:'Point to Point', ready:true,
+    opts:[ {k:'mo',label:'Modo',def:'normal',items:[['normal','Normal (15 recorridos, 4x4)'],['extremo','Extremo (15 recorridos, 5x5)'],['limite','Límite (30 s, 10x10)']]} ] },
+  { slug:'rds-schulte-test', name:'Schulte Perception', ready:true,
+    opts:[ {k:'mo',label:'Modo',def:'normal',items:[['normal','Normal'],['extremo','Extremo'],['limite','Límite']]},
+           {k:'ord',label:'Orden',def:'sec',items:[['sec','Secuencia'],['ran','Random']]},
+           {k:'g',label:'Rejilla',def:'5x5',items:[['3x3','3x3'],['4x4','4x4'],['5x5','5x5'],['10x10','10x10']]} ],
+    fix:function(c){ if(c.mo==='limite'){ c.ord='sec'; c.g='10x10'; } return c; },
+    blocked:function(c,k,v){ return c.mo==='limite' && ((k==='ord'&&v!=='sec')||(k==='g'&&v!=='10x10')); } }
+];
+/* el resto de apps de la suite salen en la lista, apagadas, hasta que tengan su adaptador (paso 9) */
+APPS.forEach(function(a){ if(!LAB_APPS.some(function(x){ return x.slug===a.slug; })) LAB_APPS.push({slug:a.slug, name:a.name, ready:false, opts:[]}); });
+var COLORS=['#A23A29','#1f5fa8','#2e7d32','#8e44ad','#d07a00','#00838f','#5d4037','#c2185b'];
+var KEY='rds_lab_protocols';
+function appBy(slug){ return LAB_APPS.filter(function(a){ return a.slug===slug; })[0]; }
+function defCfg(app){ var c={}; app.opts.forEach(function(o){ c[o.k]=o.def; }); return app.fix?app.fix(c):c; }
+function modeTxt(ex){ var a=appBy(ex.app); if(!a) return '?'; return a.opts.map(function(o){ var it=o.items.filter(function(x){ return x[0]===ex.cfg[o.k]; })[0]; return it?it[1]:''; }).join(' · '); }
+function exTxt(ex){ var a=appBy(ex.app); return (a?a.name:ex.app)+' · '+modeTxt(ex); }
+function q(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function load(){ try{ var l=JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(l)?l:[]; }catch(e){ return []; } }
+function store(){ try{ localStorage.setItem(KEY, JSON.stringify(PROTOS)); }catch(e){ alert('No se ha podido guardar en este dispositivo.'); } }
+/* Orden de cada serie: fijo = el definido; rotado = cuadrado latino ciclico (la serie s empieza por el ejercicio s+1) */
+function seriesOrder(k, s, rot){ var out=[], j, i; for(j=0;j<s;j++){ var r=[]; for(i=0;i<k;i++) r.push(rot?((i+j)%k):i); out.push(r); } return out; }
+function meta(p){ return p.ex.length+' ejercicios · '+p.series+' series · '+(p.order==='rot'?'orden rotado':'orden fijo')+' · '+(p.training?'con entrenamiento':'sin entrenamiento'); }
+var PROTOS=load(), EDIT=null, SES=null;
+function P(){ return document.getElementById('panel-lab'); }
+function scroller(){ return document.querySelector('main'); }
+function paint(h, keep){ var sc=scroller(), st=sc?sc.scrollTop:0; P().innerHTML=h; if(sc) sc.scrollTop=keep?st:0; }
+
+/* ---------- Inicio de Lab ---------- */
+function home(){
+  PROTOS=load();
+  var h='<div class="section-title">Lab · Investigación</div><div id="labPend"></div><button class="btn-new-champ" onclick="LAB.edit(-1)">+ Nuevo protocolo</button>';
+  h+='<div class="lab-sub">Protocolos guardados</div>';
+  if(!PROTOS.length) h+='<div class="lab-empty">Todavía no hay protocolos.</div>';
+  PROTOS.forEach(function(p,i){
+    h+='<div class="lab-pcard"><h3>'+q(p.name)+'</h3><div class="meta">'+meta(p)+'</div><ol>'+p.ex.map(function(e){ return '<li>'+q(exTxt(e))+'</li>'; }).join('')+'</ol>'
+      +'<div class="acts"><button class="use" onclick="LAB.session('+i+')">Usar</button><button onclick="LAB.edit('+i+')">Editar</button><button onclick="LAB.dup('+i+')">Duplicar</button><button onclick="LAB.del('+i+')">Borrar</button></div></div>';
+  });
+  h+='<div class="lab-sub">Sesiones en este dispositivo</div><div id="labSes"><div class="lab-empty">…</div></div>';
+  paint(h); fillSessions();
+}
+function dup(i){ var c=JSON.parse(JSON.stringify(PROTOS[i])); c.id='p'+Date.now(); c.name+=' (copia)'; c.created=Date.now(); PROTOS.splice(i+1,0,c); store(); home(); }
+function del(i){ if(!confirm('¿Borrar el protocolo «'+PROTOS[i].name+'»? Las sesiones ya hechas con él no se borran.')) return; PROTOS.splice(i,1); store(); home(); }
+
+/* ---------- Editor de protocolo ---------- */
+function edit(i){
+  EDIT = (i<0) ? { idx:-1, open:0, p:{ id:'p'+Date.now(), created:Date.now(), name:'', series:4, order:'fix', training:true, ex:[{app:'rds-reaction-test', cfg:defCfg(appBy('rds-reaction-test'))}] } }
+               : { idx:i, open:-1, p:JSON.parse(JSON.stringify(PROTOS[i])) };
+  rEdit(false);
+}
+function rEdit(keep){
+  if(keep===undefined) keep=true;
+  var p=EDIT.p, k=p.ex.length, h='<button class="lab-back" onclick="LAB.home()">‹ Lab</button>';
+  h+='<div class="section-title">'+(EDIT.idx<0?'Nuevo protocolo':'Editar protocolo')+'</div><div class="lab-form">';
+  h+='<label class="lb">Nombre</label><input type="text" value="'+q(p.name)+'" placeholder="p. ej. Reacción pretemporada" oninput="LAB.setName(this.value)">';
+  h+='<label class="lb">Ejercicios · en el orden de lanzamiento</label>';
+  p.ex.forEach(function(e,j){
+    var a=appBy(e.app)||LAB_APPS[0];
+    h+='<div class="lab-slot"><div class="lab-slot-h"><div class="n">'+(j+1)+'</div><select onchange="LAB.setApp('+j+',this.value)">'
+      +LAB_APPS.map(function(x){ return '<option value="'+q(x.slug)+'"'+(x.slug===e.app?' selected':'')+(x.ready?'':' disabled')+'>'+q(x.name)+(x.ready?'':' (sin adaptador)')+'</option>'; }).join('')+'</select>'
+      +'<button class="lab-ib" title="Subir" onclick="LAB.mv('+j+',-1)"'+(j===0?' disabled':'')+'>&#8593;</button>'
+      +'<button class="lab-ib" title="Bajar" onclick="LAB.mv('+j+',1)"'+(j===k-1?' disabled':'')+'>&#8595;</button>'
+      +'<button class="lab-ib del" title="Quitar" onclick="LAB.rm('+j+')"'+(k===1?' disabled':'')+'>&#10005;</button></div>';
+    if(EDIT.open!==j){ h+='<div class="lab-slot-sum" onclick="LAB.open('+j+')">'+q(modeTxt(e))+'<span>Cambiar modo</span></div></div>'; return; }
+    a.opts.forEach(function(o){
+      h+='<div class="lab-opt-l">'+o.label+'</div><div class="lab-chips">'+o.items.map(function(it){ var dis=a.blocked&&a.blocked(e.cfg,o.k,it[0]); return '<button'+(e.cfg[o.k]===it[0]?' class="on"':'')+(dis?' disabled':'')+' onclick="LAB.setOpt('+j+',\''+o.k+'\',\''+it[0]+'\')">'+it[1]+'</button>'; }).join('')+'</div>';
+    });
+    h+='</div>';
+  });
+  h+='<button class="lab-add" onclick="LAB.add()">+ Añadir ejercicio</button>';
+  h+='<label class="lb">Número de series</label><div class="lab-chips">'+[3,4,5].map(function(n){ return '<button'+(p.series===n?' class="on"':'')+' onclick="LAB.set(\'series\','+n+')">'+n+' series</button>'; }).join('')+'</div>';
+  h+='<label class="lb">Orden entre series</label><div class="lab-seg2"><button'+(p.order==='fix'?' class="on"':'')+' onclick="LAB.set(\'order\',\'fix\')">Fijo</button><button'+(p.order==='rot'?' class="on"':'')+' onclick="LAB.set(\'order\',\'rot\')">Rotado</button></div>';
+  h+='<div class="lab-note">'+(p.order==='rot'?'Rotado: cada serie empieza por un ejercicio distinto (cuadrado latino), para poder ver el efecto de la posición.':'Fijo: todas las series siguen el orden de arriba.')+'</div>';
+  if(p.order==='rot' && p.series<k) h+='<div class="lab-warn">Con '+p.series+' series y '+k+' ejercicios, no todos los ejercicios pasan por todas las posiciones. Para que cada uno vaya una vez en cada puesto hacen falta tantas series como ejercicios.</div>';
+  h+='<label class="lb">Fase de entrenamiento al inicio</label><div class="lab-seg2"><button'+(p.training?' class="on"':'')+' onclick="LAB.set(\'training\',true)">Sí</button><button'+(!p.training?' class="on"':'')+' onclick="LAB.set(\'training\',false)">No</button></div>';
+  h+='<div class="lab-note">'+(p.training?'Bloque libre antes del test (Anterior / Repetir / Siguiente). Se pasa al test con «Empezar test».':'La sesión empieza directamente por la serie 1 del test.')+'</div>';
+  var ord=seriesOrder(k,p.series,p.order==='rot');
+  h+='<label class="lb">Así se lanzará</label><table class="lab-ord"><tr><th></th>'+p.ex.map(function(e,j){ return '<th>'+(j+1)+'º</th>'; }).join('')+'</tr>';
+  if(p.training) h+='<tr><td class="s">Entr.</td><td class="tr" colspan="'+k+'">libre, ejercicios 1 a '+k+'</td></tr>';
+  ord.forEach(function(r,j){ h+='<tr><td class="s">S'+(j+1)+'</td>'+r.map(function(x){ return '<td><span class="lab-e" style="background:'+COLORS[x%COLORS.length]+'">E'+(x+1)+'</span></td>'; }).join('')+'</tr>'; });
+  h+='</table><div class="lab-acts"><button class="cancel" onclick="LAB.home()">Cancelar</button><button class="save" id="labSaveP" onclick="LAB.save()">Guardar protocolo</button></div></div>';
+  paint(h, keep); chkSave();
+}
+function chkSave(){ var b=document.getElementById('labSaveP'); if(b) b.disabled=!EDIT.p.name.trim(); }
+
+/* ---------- Preparar sesion ---------- */
+function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function session(i){
+  var me=(typeof getMe==='function'?getMe():'')||'', parts=me?me.split('-'):[];
+  SES={ p:PROTOS[i], ini:parts[0]||'', dep:parts.slice(1).join('-')||'OTR', show:'code', nombre:'', apellidos:'', fecha:today(), obs:'' };
+  rSession(false);
+}
+function rSession(keep){
+  if(keep===undefined) keep=true;
+  var s=SES, p=s.p, h='<button class="lab-back" onclick="LAB.home()">‹ Lab</button><div class="section-title">Preparar sesión</div>';
+  h+='<div class="lab-pcard"><h3>'+q(p.name)+'</h3><div class="meta">'+meta(p)+'</div></div><div class="lab-form">';
+  h+='<label class="lb">Deportista · código de la suite (ranking)</label><div class="lab-row2"><input type="text" maxlength="3" placeholder="INI" value="'+q(s.ini)+'" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" style="text-transform:uppercase;text-align:center" oninput="this.value=this.value.replace(/[^A-Za-z]/g,\'\').toUpperCase();LAB.ses(\'ini\',this.value)">'
+    +'<select onchange="LAB.ses(\'dep\',this.value)">'+SPORT_OPTIONS.map(function(o){ return '<option value="'+q(o[0])+'"'+(o[0]===s.dep?' selected':'')+'>'+q(o[1])+'</option>'; }).join('')+'</select></div>';
+  h+='<div class="lab-note">Las marcas que vayan al ranking de cada app se guardan siempre con este código.</div>';
+  h+='<label class="lb">En pantalla, exportación e informe PDF</label><div class="lab-seg2"><button'+(s.show==='code'?' class="on"':'')+' onclick="LAB.ses(\'show\',\'code\',1)">Código</button><button'+(s.show==='name'?' class="on"':'')+' onclick="LAB.ses(\'show\',\'name\',1)">Nombre y apellidos</button></div>';
+  if(s.show==='name') h+='<div class="lab-row2" style="margin-top:8px"><input type="text" placeholder="Nombre" value="'+q(s.nombre)+'" autocomplete="off" oninput="LAB.ses(\'nombre\',this.value)"><input type="text" placeholder="Apellidos" value="'+q(s.apellidos)+'" autocomplete="off" oninput="LAB.ses(\'apellidos\',this.value)"></div>'
+    +'<div class="lab-note">El nombre y apellidos solo se guardan en este dispositivo. Nunca se suben a internet.</div>';
+  h+='<label class="lb">Fecha</label><input type="date" value="'+q(s.fecha)+'" onchange="LAB.ses(\'fecha\',this.value)">';
+  h+='<label class="lb">Observaciones</label><textarea placeholder="Estado del deportista, condiciones, incidencias..." oninput="LAB.ses(\'obs\',this.value)">'+q(s.obs)+'</textarea>';
+  var slugs=[]; p.ex.forEach(function(e){ if(slugs.indexOf(e.app)<0) slugs.push(e.app); });
+  h+='<label class="lb">Listo para usar sin conexión</label><div id="labOffline">'+slugs.map(function(sl){ var a=appBy(sl); return '<div class="lab-chk" data-slug="'+q(sl)+'">… '+q(a?a.name:sl)+'</div>'; }).join('')+'</div>';
+  h+='<div style="height:14px"></div><button class="lab-red" id="labStart" onclick="LAB.start()">Empezar sesión</button></div>';
+  paint(h, keep); chkStart(); checkOffline();
+}
+function chkStart(){ var b=document.getElementById('labStart'); if(!b) return; var s=SES; b.disabled=!(s.ini.length>=2 && s.dep && (s.show==='code' || (s.nombre.trim() && s.apellidos.trim()))); }
+/* Cada app tiene su propio Service Worker: si en este dispositivo (dentro de SuiteRDS instalada) ya esta registrado, la app abre sin red */
+function checkOffline(){
+  [].forEach.call(document.querySelectorAll('#labOffline .lab-chk'), function(row){
+    var sl=row.getAttribute('data-slug'), a=appBy(sl), nm=q(a?a.name:sl);
+    appAlreadySaved(sl).then(function(ok){
+      if(!row.isConnected) return;
+      if(ok){ row.innerHTML='<span class="ok">&#10003;</span> '+nm+' guardada en este dispositivo'; return; }
+      row.innerHTML='<span class="no">&#10007;</span> '+nm+' aún no está guardada'+(navigator.onLine?' <button onclick="LAB.warm(\''+q(sl)+'\',this)">Guardar ahora</button>':' — conéctate a internet para guardarla');
+    });
+  });
+}
+function warm(sl, btn){ if(btn){ btn.disabled=true; btn.textContent='Guardando…'; } warmApp(sl).then(function(){ checkOffline(); }); }
+/* ==================== MOTOR DE LA SESION (paso 4, 2026-12-11) ====================
+   Almacen en ESTE dispositivo (IndexedDB 'rds_lab'): sessions (estado de cada sesion) y attempts (un registro por intento,
+   con todos sus ensayos). Se guarda al empezar cada intento, tras cada ensayo y al terminar: si se cierra la app o se
+   acaba la bateria no se pierde nada; el intento que quedo a medias se marca 'interrupted' y se repite al continuar.
+   Cada ejercicio se abre en un iframe del mismo origen (app?lab=1...) y habla con Lab por postMessage (_parches-inc/lab-core.js). */
+var DBP=null;
+function db(){
+  if(DBP) return DBP;
+  DBP=new Promise(function(res,rej){
+    var r=indexedDB.open('rds_lab',1);
+    r.onupgradeneeded=function(){ var d=r.result;
+      if(!d.objectStoreNames.contains('sessions')) d.createObjectStore('sessions',{keyPath:'id'});
+      if(!d.objectStoreNames.contains('attempts')){ var s=d.createObjectStore('attempts',{keyPath:'id',autoIncrement:true}); s.createIndex('sid','sid'); } };
+    r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ DBP=null; rej(r.error); };
+  });
+  return DBP;
+}
+function tx(store, mode, fn){ return db().then(function(d){ return new Promise(function(res,rej){
+  var t=d.transaction(store,mode), out, rq=fn(t.objectStore(store));
+  if(rq) rq.onsuccess=function(){ out=rq.result; };
+  t.oncomplete=function(){ res(out); }; t.onerror=t.onabort=function(){ rej(t.error); };
+}); }); }
+function putSes(s){ s.updatedAt=Date.now(); return tx('sessions','readwrite',function(st){ return st.put(JSON.parse(JSON.stringify(s))); }).catch(dbErr); }
+function getSes(id){ return tx('sessions','readonly',function(st){ return st.get(id); }); }
+function allSes(){ return tx('sessions','readonly',function(st){ return st.getAll(); }); }
+function putAtt(a){ return tx('attempts','readwrite',function(st){ return st.put(JSON.parse(JSON.stringify(a))); }).then(function(id){ a.id=id; return a; }).catch(dbErr); }
+function attsOf(sid){ return tx('attempts','readonly',function(st){ return st.index('sid').getAll(sid); }); }
+var dbErrShown=0;
+function dbErr(e){ console.error('[LAB] IndexedDB',e); if(!dbErrShown){ dbErrShown=1; alert('Atención: no se ha podido guardar en este dispositivo ('+(e&&e.name||e)+'). Exporta lo que tengas cuanto antes.'); } }
+function devId(){ var k='rds_lab_device', v=''; try{ v=localStorage.getItem(k)||''; if(!v){ v='D'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); localStorage.setItem(k,v); } }catch(e){} return v; }
+function who(s){ var a=s.athlete||{}; return (a.show==='name' && (a.nombre||a.apellidos)) ? ((a.nombre||'')+' '+(a.apellidos||'')).trim() : (a.ini||'?')+'-'+(a.dep||''); }
+function where(s){ if(s.phase==='train') return 'Entrenamiento, ejercicio '+(s.train.idx+1); if(s.phase==='done') return 'Terminada'; return 'Serie '+(s.test.s+1)+', ejercicio '+(s.test.pos+1); }
+function fdate(t){ var d=new Date(t); return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+var FAIL_TXT={early:'pulsó antes de la señal', nogo:'pulsó en un No-Go', lucky:'respuesta demasiado rápida', guess:'respuesta demasiado rápida', wrong:'respuesta equivocada',
+  slow:'no respondió a tiempo', fails:'demasiados fallos (sin vidas)', metralleta:'toques demasiado seguidos', anulado:'ejercicio anulado'};
+/* fin de un intento de tipo Limite (completado): por que acabo y cual es la marca */
+var LIM_TXT={limit:'límite en el ensayo', time:'tiempo agotado', wrong:'respuesta equivocada', floor:'bola al suelo', fails:'sin vidas'};
+
+/* Inicio de Lab: sesion sin terminar arriba + lista de sesiones */
+function fillSessions(){
+  allSes().then(function(list){
+    list=(list||[]).sort(function(a,b){ return (b.updatedAt||0)-(a.updatedAt||0); });
+    var pend=list.filter(function(s){ return s.status==='running'||s.status==='paused'; }), hp='', hs='';
+    pend.forEach(function(s){
+      hp+='<div class="lab-pcard" style="border-color:var(--rojo);background:#fff8f7"><h3>Sesión sin terminar</h3><div class="meta">'+q(who(s))+' · '+q(s.proto.name)+'<br>'+q(where(s))+' · última actividad '+fdate(s.updatedAt)+'</div>'
+        +'<div class="acts"><button class="use" onclick="LAB.resume(\''+q(s.id)+'\')">Continuar</button><button onclick="LAB.restart(\''+q(s.id)+'\')">Empezar de cero</button></div></div>';
+    });
+    var done=list.filter(function(s){ return s.status==='done'||s.status==='incomplete'; });
+    if(!done.length) hs='<div class="lab-note">Todavía no hay sesiones terminadas en este dispositivo.</div>';
+    var noExp=list.filter(function(s){ return s.status==='done' && !s.exportedAt; }).length;
+    if(noExp) hs+='<div class="lab-warn">'+noExp+(noExp===1?' sesión terminada sin exportar':' sesiones terminadas sin exportar')+'. Los datos solo están en este dispositivo: expórtalos para no perderlos.</div>';
+    done.forEach(function(s){ hs+='<div class="lab-pcard"><h3>'+q(who(s))+'</h3><div class="meta">'+q(s.proto.name)+' · '+fdate(s.createdAt)+' · '+(s.status==='done'?'terminada':'incompleta')
+      +' · '+(s.exportedAt?'exportada '+fdate(s.exportedAt):'<b style="color:var(--rojo)">sin exportar</b>')+'</div>'
+      +'<div class="acts"><button class="use" onclick="LAB.results(\''+q(s.id)+'\')">Resultados</button><button onclick="LAB.exp(\''+q(s.id)+'\',\'csv\')">CSV</button><button onclick="LAB.exp(\''+q(s.id)+'\',\'json\')">JSON</button></div></div>'; });
+    if(list.length) hs+='<div class="lab-pcard"><h3>Todas las sesiones de este dispositivo</h3><div class="meta">Un solo archivo con todo (también las sin terminar), para copia de seguridad o para juntar con otros iPads.</div>'
+      +'<div class="acts"><button onclick="LAB.expAll(\'csv\')">CSV de todo</button><button onclick="LAB.expAll(\'json\')">JSON de todo</button></div></div>';
+    var a=document.getElementById('labPend'), b=document.getElementById('labSes');
+    if(a) a.innerHTML=hp; if(b) b.innerHTML=hs;
+  }).catch(function(e){ var b=document.getElementById('labSes'); if(b) b.innerHTML='<div class="lab-warn">No se puede leer el almacén de este dispositivo: '+q(e&&e.message||e)+'</div>'; });
+}
+
+/* Empezar sesion (desde Preparar sesion) */
+function start(){
+  var s=SES, p=JSON.parse(JSON.stringify(s.p)), now=Date.now();
+  var ses={ id:'L'+now.toString(36)+Math.random().toString(36).slice(2,6), v:1, protoId:p.id, proto:p,
+    athlete:{ ini:s.ini, dep:s.dep, show:s.show, nombre:s.show==='name'?s.nombre.trim():'', apellidos:s.show==='name'?s.apellidos.trim():'' },
+    fecha:s.fecha, obs:s.obs, device:devId(), ua:navigator.userAgent, t0:now, createdAt:now, status:'running',
+    phase:p.training?'train':'test', train:{idx:0}, test:{s:0,pos:0}, testStartAt:p.training?null:now,
+    orders:seriesOrder(p.ex.length,p.series,p.order==='rot'), attemptSeq:0, interruptions:[], current:null, lastEndAt:null };
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  putSes(ses).then(function(){ openRun(ses,[]); });
+}
+
+/* ---------- Pantalla de ejecucion ---------- */
+var R=null;
+function el(id){ return document.getElementById(id); }
+function openRun(ses, atts){
+  R={ ses:ses, atts:atts||[], cur:null, ended:null, frame:null, hiddenAt:0, note:'' };
+  window.LAB_BUSY=true;
+  var o=el('labRun'); if(!o){ o=document.createElement('div'); o.id='labRun'; document.body.appendChild(o); }
+  o.innerHTML='<div class="lr-col"><div class="lr-top"><div class="lr-tt" id="lrTitle"></div><button id="lrExit" onclick="LAB.exit()">Salir</button></div><div class="lr-body" id="lrBody"></div><div class="lr-bar" id="lrBar"></div></div>';
+  o.style.display='block';
+  if(ses.phase==='done') vDone(); else vWait();
+}
+function closeRun(){ var o=el('labRun'); if(o){ o.style.display='none'; o.innerHTML=''; } R=null; window.LAB_BUSY=false; home(); }
+function K(){ return R.ses.proto.ex.length; }
+function pos(){ var s=R.ses; if(s.phase==='train') return { phase:'train', exIdx:s.train.idx, serie:null, pos:null };
+  return { phase:'test', exIdx:s.orders[s.test.s][s.test.pos], serie:s.test.s+1, pos:s.test.pos+1 }; }
+function attemptN(p){ return R.atts.filter(function(a){ return a.phase===p.phase && a.exIdx===p.exIdx && a.serie===p.serie && a.status!=='interrupted'; }).length+1; }
+function title(){ var s=R.ses, p=pos();
+  el('lrTitle').textContent = s.phase==='train' ? 'Entrenamiento · ejercicio '+(p.exIdx+1)+' de '+K() : 'Serie '+p.serie+' de '+s.proto.series+' · ejercicio '+p.pos+' de '+K(); }
+function bar(html){ var b=el('lrBar'); b.innerHTML=html||''; b.className='lr-bar'+(html?' on':''); }
+function dropFrame(){ if(R.frame){ try{ R.frame.remove(); }catch(e){} R.frame=null; } }
+
+function vWait(){
+  dropFrame(); R.cur=null; R.ended=null; title();
+  var s=R.ses, p=pos(), ex=s.proto.ex[p.exIdx], a=appBy(ex.app), n=attemptN(p);
+  var h='<div class="lr-wait">'+(R.note?'<div class="lr-msg">'+q(R.note)+'</div>':'')
+    +'<div class="lr-phase">'+(s.phase==='train'?'Entrenamiento':'Serie '+p.serie+' de '+s.proto.series)+'</div>'
+    +'<div class="lr-exn">Ejercicio '+(s.phase==='train'?(p.exIdx+1):p.pos)+' de '+K()+'</div>'
+    +'<div class="lr-app">'+q(a?a.name:ex.app)+'</div><div class="lr-mode">'+q(modeTxt(ex))+'</div>'
+    +(n>1?'<div class="lr-att">Intento '+n+'</div>':'')
+    +'<div class="lr-who">'+q(who(s))+'</div>'
+    +'<button class="lr-go" onclick="LAB.go()">Empezar</button></div>';
+  R.note='';
+  el('lrBody').innerHTML=h;
+  if(s.phase==='train') bar('<div class="lr-btns"><button class="light" onclick="LAB.nav(-1)"'+(p.exIdx===0?' disabled':'')+'>‹ Anterior</button><button class="light" onclick="LAB.nav(1)"'+(p.exIdx===K()-1?' disabled':'')+'>Siguiente ›</button></div>'
+    +'<div class="lr-btns"><button onclick="LAB.toTest()">Empezar test</button></div>');
+  else bar('');
+}
+function go(){
+  var s=R.ses, p=pos(), ex=s.proto.ex[p.exIdx];
+  s.attemptSeq=(s.attemptSeq||0)+1;
+  var aid=s.id+'-'+s.attemptSeq;
+  R.ended=null;   /* Repetir desde el resultado: el intento anterior ya esta guardado */
+  R.cur={ aid:aid, phase:p.phase, exIdx:p.exIdx, serie:p.serie, pos:p.pos, app:ex.app, cfg:ex.cfg, attemptN:attemptN(p), loadAt:Date.now(), started:false, trials:[] };
+  putSes(s);
+  var u=new URLSearchParams({lab:'1', session:s.id, att:aid, ini:s.athlete.ini, dep:s.athlete.dep}), k;
+  for(k in ex.cfg) u.set(k, ex.cfg[k]);
+  dropFrame();
+  var f=document.createElement('iframe'); f.setAttribute('allow','autoplay'); f.src=location.origin+'/'+ex.app+'/?'+u.toString();
+  R.frame=f; el('lrBody').innerHTML=''; el('lrBody').appendChild(f); bar('');
+  f.addEventListener('load', function(){ try{ if(LAB._onFrame) LAB._onFrame(f.contentWindow); }catch(e){} });
+}
+window.addEventListener('message', function(e){
+  if(!R || !R.frame || e.origin!==location.origin || e.source!==R.frame.contentWindow) return;
+  var m=e.data; if(!m || m.src!=='rds-lab' || !R.cur || m.aid!==R.cur.aid) return;
+  var s=R.ses;
+  if(m.type==='start'){ R.cur.started=true; R.cur.tStart=m.t; R.cur.trials=[]; s.current=R.cur; putSes(s); }
+  else if(m.type==='trial'){ if(!R.cur.started) return; R.cur.trials.push(m.trial); s.current=R.cur; putSes(s); }
+  else if(m.type==='end'){ if(!R.cur.started || R.ended) return; endAttempt(m); }
+  else if(m.type==='saved' && R.saveWait){ R.saveWait(m); }
+});
+function record(c, status, reason, extra){
+  var s=R.ses, t=extra&&extra.t||Date.now();
+  var a={ sid:s.id, aid:c.aid, phase:c.phase, serie:c.serie, pos:c.pos, exIdx:c.exIdx, app:c.app, cfg:c.cfg, attemptN:c.attemptN,
+    status:status, reason:reason||null, summary:(extra&&extra.summary)||null, trials:(extra&&extra.trials)||c.trials||[],
+    tStart:c.tStart||null, tEnd:t, dur:(extra&&extra.dur)||(c.tStart?t-c.tStart:null),
+    tSession:c.tStart?c.tStart-s.t0:null, pauseBefore:(c.tStart&&s.lastEndAt)?c.tStart-s.lastEndAt:null, rank:null };
+  return a;
+}
+function endAttempt(m){
+  var s=R.ses, a=record(R.cur, m.status, m.reason, {t:m.t, summary:m.summary, trials:m.trials, dur:m.dur});
+  R.atts.push(a); R.ended=a; s.current=null; s.lastEndAt=m.t;
+  putAtt(a); putSes(s);
+  vResult();
+}
+function vResult(){
+  var s=R.ses, a=R.ended, ok=a.status==='completed', sm=a.summary||{};
+  var st= ok ? 'Completado'+(sm.avg!=null?' · media '+sm.avg+' ms':'')+(a.reason==='limit'?' · límite en el ensayo '+(sm.completedR||'?'):(a.reason?' · '+(LIM_TXT[a.reason]||a.reason)+(sm.completedR!=null?' · marca '+sm.completedR:''):''))
+             : 'Fallido · '+(FAIL_TXT[a.reason]||a.reason||'');
+  var h='<div class="lr-st '+(ok?'ok':'ko')+'">'+q(st)+'</div>';
+  if(s.phase==='train'){
+    var p=pos();
+    h+='<div class="lr-btns"><button class="light" onclick="LAB.nav(-1)"'+(p.exIdx===0?' disabled':'')+'>‹ Anterior</button><button class="red" onclick="LAB.again()">Repetir</button><button class="light" onclick="LAB.nav(1)"'+(p.exIdx===K()-1?' disabled':'')+'>Siguiente ›</button></div>'
+      +'<div class="lr-btns"><button onclick="LAB.toTest()">Empezar test</button></div>';
+  } else if(!ok){
+    h+='<div class="lr-btns"><button class="red" onclick="LAB.again()">Repetir ejercicio</button></div>';
+  } else {
+    var lastPos=s.test.pos===K()-1, lastSer=s.test.s===s.proto.series-1;
+    h+='<div class="lr-btns"><button class="red" onclick="LAB.next()">'+(lastPos?(lastSer?'Terminar sesión':'Terminar serie'):'Siguiente ejercicio ›')+'</button></div>';
+  }
+  bar(h);
+}
+/* Al salir de un intento COMPLETADO (test o entrenamiento) su resultado va al ranking de la app (mismo guardado que su boton
+   Guardar; sin conexion queda en la cola de la app). Los fallidos no van al ranking. */
+function leave(){
+  var a=R.ended;
+  if(!a || a.status!=='completed' || a.rank) return Promise.resolve();
+  if(LAB._noRank){ a.rank='omitido (pruebas)'; return putAtt(a); }
+  var f=R.frame; if(!f || !f.contentWindow){ a.rank='sin app'; return putAtt(a); }
+  bar('<div class="lr-st">Guardando en el ranking…</div>');
+  return new Promise(function(res){
+    var t=setTimeout(function(){ R.saveWait=null; a.rank='sin respuesta'; res(); }, 4000);
+    R.saveWait=function(m){ clearTimeout(t); R.saveWait=null; a.rank=m.ok?'guardado':('no: '+(m.why||'')); res(); };
+    try{ f.contentWindow.postMessage({src:'rds-lab-host', cmd:'save'}, location.origin); }catch(e){ clearTimeout(t); R.saveWait=null; a.rank='error'; res(); }
+  }).then(function(){ return putAtt(a); });
+}
+var busy=false;
+function step(fn){ if(busy) return; busy=true; leave().then(function(){ busy=false; fn(); }, function(){ busy=false; fn(); }); }
+function again(){ step(function(){ go(); }); }
+function nav(d){ step(function(){ var s=R.ses, i=s.train.idx+d; if(i<0||i>=K()) return; s.train.idx=i; putSes(s); vWait(); }); }
+function toTest(){
+  if(!confirm('¿Empezar el test? Ya no se podrá volver al entrenamiento.')) return;
+  step(function(){ var s=R.ses; s.phase='test'; s.test={s:0,pos:0}; s.testStartAt=Date.now(); putSes(s); vWait(); });
+}
+function next(){ step(function(){
+  var s=R.ses;
+  if(s.test.pos<K()-1){ s.test.pos++; putSes(s); vWait(); return; }
+  var done=s.test.s+1;   /* numero de serie terminada, desde 1 */
+  if(s.test.s<s.proto.series-1){ s.test={s:s.test.s+1,pos:0}; putSes(s); vSeriesEnd(done); return; }
+  s.phase='done'; s.status='done'; s.endedAt=Date.now(); putSes(s); vDone();
+}); }
+function rowsFor(serie){   /* resumen por ejercicio de una serie: intentos, fallos y media del completado */
+  var s=R.ses, out=[];
+  s.orders[serie-1].forEach(function(exIdx,j){
+    var at=R.atts.filter(function(a){ return a.phase==='test' && a.serie===serie && a.exIdx===exIdx && a.status!=='interrupted'; });
+    var okA=at.filter(function(a){ return a.status==='completed'; })[0];
+    out.push({ j:j+1, exIdx:exIdx, n:at.length, fails:at.filter(function(a){ return a.status==='failed'; }).length, avg:okA&&okA.summary?okA.summary.avg:null });
+  });
+  return out;
+}
+function vSeriesEnd(serie){
+  dropFrame(); R.ended=null; var s=R.ses;
+  el('lrTitle').textContent='Serie '+serie+' terminada';
+  var h='<div class="lr-wait"><div class="lr-phase">Serie '+serie+' de '+s.proto.series+'</div><div class="lr-exn">Serie terminada</div><table class="lr-tab"><tr><th>#</th><th>Ejercicio</th><th>Intentos</th><th>Media</th></tr>'
+    +rowsFor(serie).map(function(r){ var ex=s.proto.ex[r.exIdx]; return '<tr><td>'+r.j+'</td><td style="text-align:left">E'+(r.exIdx+1)+' · '+q(modeTxt(ex))+'</td><td>'+r.n+(r.fails?' <span class="ko">('+r.fails+' fallo'+(r.fails>1?'s':'')+')</span>':'')+'</td><td>'+(r.avg!=null?r.avg+' ms':'–')+'</td></tr>'; }).join('')
+    +'</table><button class="lr-go" onclick="LAB.cont()">Serie '+(serie+1)+'</button></div>';
+  el('lrBody').innerHTML=h; bar('');
+}
+function vDone(){
+  dropFrame(); R.ended=null; var s=R.ses;
+  el('lrTitle').textContent='Sesión terminada';
+  var h='<div class="lr-wait"><div class="lr-exn">Sesión terminada</div><div class="lr-who">'+q(who(s))+' · '+q(s.proto.name)+'</div><table class="lr-tab"><tr><th>Ejercicio</th>';
+  for(var j=1;j<=s.proto.series;j++) h+='<th>S'+j+'</th>';
+  h+='</tr>';
+  s.proto.ex.forEach(function(ex,i){
+    h+='<tr><td style="text-align:left">E'+(i+1)+' · '+q(modeTxt(ex))+'</td>';
+    for(var j=1;j<=s.proto.series;j++){ var r=rowsFor(j).filter(function(x){ return x.exIdx===i; })[0]; h+='<td>'+(r&&r.avg!=null?r.avg:'–')+(r&&r.fails?'<span class="ko">*</span>':'')+'</td>'; }
+    h+='</tr>';
+  });
+  h+='</table><div class="lab-note" style="max-width:420px">Media en ms del intento completado. <span class="ko">*</span> = hubo fallos antes de completarlo.</div>'
+    +'<button class="lr-go" style="margin-top:14px" onclick="LAB.closeRun();LAB.results(\''+q(s.id)+'\')">Ver resultados</button>'
+    +'<div class="lr-msg" style="margin-top:12px">Los datos están solo en este dispositivo. Expórtalos ahora para tener copia.</div>'
+    +'<div class="lr-btns" style="width:100%;max-width:420px;margin-top:6px"><button onclick="LAB.exp(\''+q(s.id)+'\',\'csv\')">Exportar CSV</button><button onclick="LAB.exp(\''+q(s.id)+'\',\'json\')">Exportar JSON</button></div>'
+    +'<button class="lr-go" onclick="LAB.closeRun()">Volver a Lab</button></div>';
+  el('lrBody').innerHTML=h; bar('');
+  el('lrExit').style.display='none';
+}
+/* Intento a medias -> se guarda como 'interrupted' (no cuenta como fallo ni como completado) y se repite desde el inicio */
+function interruptCurrent(kind, at){
+  var c=R.cur; if(!c || !c.started || R.ended) return null;
+  var a=record(c, 'interrupted', kind, {t:at||Date.now(), trials:c.trials}); R.atts.push(a); R.cur=null; R.ses.current=null;
+  return putAtt(a);
+}
+function exit(){
+  if(!confirm('¿Salir de la sesión? Queda guardada y se puede continuar después desde Lab.'+(R.cur&&R.cur.started&&!R.ended?' El ejercicio en curso se repetirá desde el principio.':''))) return;
+  var s=R.ses;
+  Promise.resolve(interruptCurrent('salir')).then(function(){ return leave(); }).then(function(){
+    s.status='paused'; s.interruptions.push({at:Date.now(), kind:'salir'}); return putSes(s);
+  }).then(closeRun, closeRun);
+}
+/* Si el iPad se bloquea o la app pasa a segundo plano con un ejercicio en marcha, ese intento ya no es valido: se repite */
+document.addEventListener('visibilitychange', function(){
+  if(!R) return;
+  if(document.visibilityState==='hidden'){ R.hiddenAt=Date.now(); return; }
+  var h=R.hiddenAt; R.hiddenAt=0;
+  if(h && R.cur && R.cur.started && !R.ended && Date.now()-h>1500){
+    var s=R.ses; interruptCurrent('segundo plano', h);
+    s.interruptions.push({at:h, resumedAt:Date.now(), dur:Date.now()-h, kind:'segundo plano'}); putSes(s);
+    R.note='El ejercicio se interrumpió (la app pasó a segundo plano). Se repite desde el principio.'; vWait();
+  }
+});
+function resume(id){
+  Promise.all([getSes(id), attsOf(id)]).then(function(r){
+    var s=r[0], atts=r[1]||[]; if(!s) return;
+    var now=Date.now(), p=Promise.resolve();
+    if(s.current && s.current.started){   /* se corto la app con un ejercicio a medias */
+      R={ses:s, atts:atts, cur:s.current, ended:null};
+      var a=record(s.current, 'interrupted', 'cierre', {t:s.updatedAt, trials:s.current.trials}); atts.push(a); p=putAtt(a);
+      s.interruptions.push({at:s.updatedAt, kind:'cierre'});
+    }
+    s.current=null;
+    var last=s.interruptions[s.interruptions.length-1];
+    if(last && !last.resumedAt){ last.resumedAt=now; last.dur=now-last.at; }
+    else s.interruptions.push({at:s.updatedAt, resumedAt:now, dur:now-s.updatedAt, kind:'cierre'});
+    s.status='running';
+    p.then(function(){ return putSes(s); }).then(function(){ openRun(s, atts); });
+  });
+}
+/* ==================== EXPORTACION (paso 5, 2026-12-11) ====================
+   Mismo formato siempre (deportista, dispositivo y sesion en cada fila) para poder juntar datos de varios iPads.
+   CSV: UNA FILA POR ENSAYO (los intentos sin ensayos salen en una fila con las columnas de ensayo vacias). Separador ';'
+   y BOM UTF-8 para que Excel en espanol lo abra bien. JSON: las sesiones completas con todos sus intentos y ensayos. */
+var CSV_COLS=['sesion','dispositivo','protocolo_id','protocolo','fecha','inicio_sesion','deportista_codigo','deportista_nombre',
+  'fase','serie','posicion','ejercicio','app','modo','modo_cfg','intento_id','intento_n','intento_estado','motivo','intento_inicio_s',
+  'intento_dur_ms','pausa_previa_ms','intento_media_ms','intento_mejor_ms','intento_peor_ms','rondas_limite','ranking',
+  'ensayo','ensayo_n_serie','ensayo_n_sesion','ensayo_tipo','ensayo_ok','ensayo_error','ensayo_tr_ms','ensayo_limite_ms','ensayo_pasado',
+  'ensayo_t_intento_ms','ensayo_t_sesion_ms'];
+var EST={completed:'completado', failed:'fallido', interrupted:'interrumpido'};
+function iso(t){ return t?new Date(t).toISOString():''; }
+function csvCell(v){ if(v==null) return ''; var s=String(v); return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
+function csvRows(s, atts){
+  var A=s.athlete||{}, rows=[], nSes=0, nSer={};
+  atts=atts.slice().sort(function(a,b){ return (a.tStart||a.tEnd||0)-(b.tStart||b.tEnd||0); });
+  atts.forEach(function(a){
+    var ex=s.proto.ex[a.exIdx]||{app:a.app,cfg:a.cfg}, ap=appBy(a.app), sm=a.summary||{}, sk=a.phase==='train'?'E':'S'+a.serie;
+    var base=[s.id, s.device, s.protoId, s.proto.name, s.fecha, iso(s.t0), (A.ini||'')+'-'+(A.dep||''), (A.show==='name'?((A.nombre||'')+' '+(A.apellidos||'')).trim():''),
+      a.phase==='train'?'entrenamiento':'test', a.serie, a.pos, 'E'+(a.exIdx+1), ap?ap.name:a.app, modeTxt({app:a.app,cfg:a.cfg||ex.cfg}),
+      Object.keys(a.cfg||{}).map(function(k){ return k+'='+a.cfg[k]; }).join('|'), a.aid, a.attemptN, EST[a.status]||a.status, a.reason,
+      a.tSession!=null?(a.tSession/1000).toFixed(1):'', a.dur, a.pauseBefore, sm.avg, sm.best, sm.worst, sm.completedR, a.rank];
+    var tr=a.trials||[];
+    if(!tr.length){ rows.push(base.concat(new Array(11).join(',').split(','))); return; }
+    tr.forEach(function(t){
+      nSes++; nSer[sk]=(nSer[sk]||0)+1;
+      rows.push(base.concat([t.i, nSer[sk], nSes, t.kind, t.ok?1:0, t.err, t.rt, t.lim, t.overLimit?1:'', t.tRel,
+        (a.tSession!=null && t.tRel!=null)?a.tSession+t.tRel:'']));
+    });
+  });
+  return rows;
+}
+function toCSV(rows){ return '﻿'+[CSV_COLS].concat(rows).map(function(r){ return r.map(csvCell).join(';'); }).join('\r\n')+'\r\n'; }
+function fileBase(s){ var A=s.athlete||{}, w=(A.show==='name'&&(A.apellidos||A.nombre))?(A.apellidos||A.nombre):(A.ini+'-'+A.dep);
+  return 'rds-lab_'+String(w).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9-]+/g,'_')+'_'+(s.fecha||'')+'_'+s.id; }
+function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1); }
+/* En iPad/iPhone se usa el menu Compartir (Guardar en Archivos, AirDrop, correo...); en el ordenador, descarga normal */
+function saveFile(name, text, mime){
+  var blob=new Blob([text],{type:mime});
+  function download(){ var u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); },4000); return true; }
+  if(isIOS() && navigator.share && navigator.canShare){
+    var f=null; try{ f=new File([blob],name,{type:mime}); }catch(e){}
+    if(f && navigator.canShare({files:[f]})) return navigator.share({files:[f], title:name}).then(function(){ return true; }, function(e){ return (e&&e.name==='AbortError')?false:download(); });
+  }
+  return Promise.resolve(download());
+}
+function exportSessions(list, kind, name){
+  return Promise.all(list.map(function(s){ return attsOf(s.id).then(function(a){ return {s:s, a:a||[]}; }); })).then(function(data){
+    var text, mime;
+    if(kind==='csv'){ var rows=[]; data.forEach(function(d){ rows=rows.concat(csvRows(d.s,d.a)); }); text=toCSV(rows); mime='text/csv'; }
+    else { text=JSON.stringify({ formato:'rds-lab', v:1, exportado:iso(Date.now()), dispositivo:devId(),
+      sesiones:data.map(function(d){ var c=JSON.parse(JSON.stringify(d.s)); c.intentos=d.a.sort(function(x,y){ return (x.tStart||x.tEnd||0)-(y.tStart||y.tEnd||0); }); return c; }) }, null, 1); mime='application/json'; }
+    return saveFile(name+'.'+kind, text, mime);
+  }).then(function(ok){
+    if(!ok) return;
+    var now=Date.now();
+    return Promise.all(list.map(function(s){ return getSes(s.id).then(function(x){ if(x){ x.exportedAt=now; return tx('sessions','readwrite',function(st){ return st.put(x); }); } }); }));
+  }).then(function(){ if(!R) fillSessions(); }, function(e){ alert('No se ha podido exportar: '+(e&&e.message||e)); });
+}
+/* ==================== RESULTADOS (paso 6, 2026-12-11): conclusiones en texto + tablas. Graficas = paso 7 ==================== */
+function f0(v){ return (v==null||!isFinite(v))?'–':String(Math.round(v)); }
+function f2(v){ return (v==null||!isFinite(v))?'–':v.toFixed(2).replace('.',','); }
+/* ---- Graficas (paso 7): SVG a mano, sin librerias (offline + impresion). Rojo = test, gris = entrenamiento (contexto). ---- */
+var CH={ red:'#A23A29', gray:'#9a9a9a', ink:'#191919', ink2:'#666', grid:'#e6e6e6', W:520 };
+function niceTicks(lo,hi,n){ var span=hi-lo||1, step=Math.pow(10,Math.floor(Math.log10(span/n))), e=span/n/step; step*=e>=5?10:e>=2?5:e>=1?2:1;
+  var a=Math.floor(lo/step)*step, t=[]; for(var v=a; v<=hi+step*0.001; v+=step) t.push(Math.round(v*1e6)/1e6); if(t[0]>lo) t.unshift(t[0]-step); if(t[t.length-1]<hi) t.push(t[t.length-1]+step); return t; }
+function tipAttr(txt){ return ' data-tip="'+q(txt)+'"'; }
+function svgOpen(h, label){ return '<svg class="lab-ch" viewBox="0 0 '+CH.W+' '+h+'" role="img" aria-label="'+q(label)+'">'; }
+function yAxis(ticks, y, x0, x1){ return ticks.map(function(v){ var yy=y(v); return '<line x1="'+x0+'" x2="'+x1+'" y1="'+yy+'" y2="'+yy+'" stroke="'+CH.grid+'" stroke-width="1"/><text x="'+(x0-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="'+CH.ink2+'">'+v+'</text>'; }).join(''); }
+/* 1) mediana y rango intercuartilico por serie (+ entrenamiento) */
+function chartSeries(X){
+  var cols=[]; if(X.trainVsTest && X.trainVsTest.train.n) cols.push({lab:'Entren.', d:X.trainVsTest.train, tr:1});
+  X.series.forEach(function(z){ cols.push({lab:'S'+z.serie, d:z.desc, fails:z.fails, pos:z.pos}); });
+  var have=cols.filter(function(c){ return c.d.n; }); if(have.length<2) return '';
+  var lo=Math.min.apply(null,have.map(function(c){ return c.d.q1; })), hi=Math.max.apply(null,have.map(function(c){ return c.d.q3; }));
+  var tk=niceTicks(lo,hi,4), H=222, L=46, Rm=12, T=14, B=46, y=function(v){ return T+(H-T-B)*(1-(v-tk[0])/(tk[tk.length-1]-tk[0])); };
+  var bw=(CH.W-L-Rm)/cols.length, s=svgOpen(H,'Mediana y rango intercuartílico del tiempo de reacción por serie, '+X.label)+yAxis(tk,y,L,CH.W-Rm);
+  var line=[], dots='';
+  cols.forEach(function(c,j){ var cx=L+bw*(j+0.5), col=c.tr?CH.gray:CH.red;
+    if(c.tr) s+='<line x1="'+(L+bw)+'" x2="'+(L+bw)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#bbb" stroke-dasharray="3 3"/>';
+    s+='<text x="'+cx+'" y="'+(H-B+16)+'" text-anchor="middle" font-size="11" fill="'+CH.ink2+'">'+c.lab+'</text>';
+    if(c.pos) s+='<text x="'+cx+'" y="'+(H-B+29)+'" text-anchor="middle" font-size="10" fill="#888">pos. '+c.pos+'</text>';
+    if(c.fails) s+='<text x="'+cx+'" y="'+(H-B+41)+'" text-anchor="middle" font-size="10" font-weight="700" fill="'+CH.red+'">'+c.fails+' fallo'+(c.fails>1?'s':'')+'</text>';
+    if(!c.d.n) return;
+    var tip=c.lab+(c.tr?'':' (posición '+c.pos+')')+': mediana '+Math.round(c.d.median)+' ms · Q1 '+Math.round(c.d.q1)+' – Q3 '+Math.round(c.d.q3)+' · media '+Math.round(c.d.mean)+' · n '+c.d.n+(c.fails?' · '+c.fails+' intento(s) fallido(s) antes':'');
+    s+='<line x1="'+cx+'" x2="'+cx+'" y1="'+y(c.d.q3)+'" y2="'+y(c.d.q1)+'" stroke="'+col+'" stroke-width="2" stroke-linecap="round"/>';
+    s+='<line x1="'+(cx-7)+'" x2="'+(cx+7)+'" y1="'+y(c.d.q3)+'" y2="'+y(c.d.q3)+'" stroke="'+col+'" stroke-width="2" stroke-linecap="round"/><line x1="'+(cx-7)+'" x2="'+(cx+7)+'" y1="'+y(c.d.q1)+'" y2="'+y(c.d.q1)+'" stroke="'+col+'" stroke-width="2" stroke-linecap="round"/>';
+    dots+='<circle cx="'+cx+'" cy="'+y(c.d.median)+'" r="5.5" fill="'+col+'" stroke="#fff" stroke-width="2"/>';
+    dots+='<text x="'+(cx+10)+'" y="'+(y(c.d.median)+4)+'" font-size="11" font-weight="700" fill="'+CH.ink+'">'+Math.round(c.d.median)+'</text>';
+    dots+='<rect x="'+(cx-bw/2)+'" y="'+T+'" width="'+bw+'" height="'+(H-T-B)+'" fill="transparent"'+tipAttr(tip)+'/>';
+    if(!c.tr) line.push(cx+','+y(c.d.median));
+  });
+  if(line.length>1) s+='<polyline points="'+line.join(' ')+'" fill="none" stroke="'+CH.red+'" stroke-width="2" stroke-opacity=".45" pointer-events="none"/>';
+  s+=dots+'<text x="'+(L-40)+'" y="'+(T-3)+'" font-size="10" fill="'+CH.ink2+'">ms</text></svg>';
+  return '<div class="lab-cht">Tiempo de reacción por serie</div><div class="lab-chs">Punto = mediana · barra = de Q1 a Q3 (el 50% central)</div>'+s;
+}
+/* 2) cada respuesta a lo largo de la sesion + recta de tendencia del test */
+function chartTime(X){
+  var P=X.points.filter(function(p){ return isFinite(p.tMin) && isFinite(p.rt); }); if(P.length<5) return '';
+  var rts=P.map(function(p){ return p.rt; }).sort(function(a,b){ return a-b; }), lo=rts[Math.floor(rts.length*0.01)], hi=rts[Math.ceil(rts.length*0.99)-1];
+  var tk=niceTicks(lo,hi,4), tmax=Math.max.apply(null,P.map(function(p){ return p.tMin; })), xt=niceTicks(0,Math.max(1,tmax),5);
+  var H=230, L=46, Rm=14, T=14, B=34, x=function(v){ return L+(CH.W-L-Rm)*(v-xt[0])/(xt[xt.length-1]-xt[0]); }, y=function(v){ return T+(H-T-B)*(1-(Math.max(tk[0],Math.min(tk[tk.length-1],v))-tk[0])/(tk[tk.length-1]-tk[0])); };
+  var s=svgOpen(H,'Cada respuesta según el minuto de la sesión, '+X.label)+yAxis(tk,y,L,CH.W-Rm);
+  xt.forEach(function(v){ s+='<text x="'+x(v)+'" y="'+(H-B+16)+'" text-anchor="middle" font-size="11" fill="'+CH.ink2+'">'+v+'</text>'; });
+  s+='<text x="'+(CH.W-Rm)+'" y="'+(H-4)+'" text-anchor="end" font-size="10" fill="'+CH.ink2+'">minuto de la sesión</text><text x="'+(L-40)+'" y="'+(T-3)+'" font-size="10" fill="'+CH.ink2+'">ms</text>';
+  P.forEach(function(p){ var tr=p.phase==='train', fail=p.status!=='completed', col=tr?CH.gray:CH.red;
+    var tip=(tr?'Entrenamiento':'Serie '+p.serie)+(fail?' (intento fallido)':'')+' · ensayo '+p.i+' · '+p.rt+' ms · min '+p.tMin.toFixed(1).replace('.',',');
+    s+='<circle cx="'+x(p.tMin).toFixed(1)+'" cy="'+y(p.rt).toFixed(1)+'" r="4" fill="'+(fail?'#fff':col)+'" fill-opacity="'+(fail?1:.55)+'" stroke="'+(fail?col:'#fff')+'" stroke-width="'+(fail?1.5:1)+'"'+tipAttr(tip)+'/>'; });
+  var lr=X.time.byTime;
+  if(lr){ var tp=P.filter(function(p){ return p.phase==='test' && p.status==='completed'; }).map(function(p){ return p.tMin; }), a=Math.min.apply(null,tp), b=Math.max.apply(null,tp);
+    s+='<line x1="'+x(a)+'" y1="'+y(lr.intercept+lr.slope*a)+'" x2="'+x(b)+'" y2="'+y(lr.intercept+lr.slope*b)+'" stroke="'+CH.ink+'" stroke-width="2" stroke-linecap="round" pointer-events="none"/>'; }
+  s+='</svg>';
+  return '<div class="lab-cht">A lo largo de la sesión</div><div class="lab-chs"><span class="lab-lg"><i style="background:'+CH.red+'"></i>test</span><span class="lab-lg"><i style="background:'+CH.gray+'"></i>entrenamiento</span><span class="lab-lg"><i style="background:#fff;border:1.5px solid '+CH.red+'"></i>intento fallido</span>'
+    +(lr?'<span class="lab-lg"><i style="background:'+CH.ink+';height:2px;border-radius:0"></i>tendencia del test: '+(lr.slope>0?'+':'')+(lr.slope*10).toFixed(1).replace('.',',')+' ms cada 10 min</span>':'')+'</div>'+s;
+}
+function chartTips(root){
+  var tip=document.getElementById('labTip'); if(!tip){ tip=document.createElement('div'); tip.id='labTip'; document.body.appendChild(tip); }
+  function show(e){ var t=e.target.closest&&e.target.closest('[data-tip]'); if(!t||!root.contains(t)){ tip.style.display='none'; return; }
+    tip.textContent=t.getAttribute('data-tip'); tip.style.display='block';
+    var r=t.getBoundingClientRect(), w=tip.offsetWidth, l=Math.max(6,Math.min(window.innerWidth-w-6, r.left+r.width/2-w/2)), top=r.top-tip.offsetHeight-8; if(top<6) top=r.bottom+8;
+    tip.style.left=l+'px'; tip.style.top=top+'px'; }
+  root.addEventListener('pointerover',show); root.addEventListener('pointerdown',show);
+  root.addEventListener('pointerleave',function(){ tip.style.display='none'; }); window.addEventListener('scroll',function(){ tip.style.display='none'; },{passive:true});
+}
+/* Cuerpo del informe (pantalla y PDF usan el mismo) */
+function reportHTML(s, atts){
+  var lab=function(i){ var e=s.proto.ex[i]; return 'E'+(i+1)+' ('+(appBy(e.app)?appBy(e.app).name:e.app)+' · '+modeTxt(e)+')'; };
+  var A=LABSTATS.analyze(s, atts, function(i){ return 'E'+(i+1); }), h='';
+  h+='<div class="lab-pcard lab-idc"><h3>'+q(who(s))+'</h3><div class="meta">'+q(s.proto.name)+' · '+fdate(s.createdAt)+' · '+(s.status==='done'?'terminada':s.status==='incomplete'?'incompleta':'en curso')
+    +' · '+s.proto.series+' series · orden '+(s.proto.order==='rot'?'rotado':'fijo')+'</div>'
+    +s.proto.ex.map(function(e,i){ return '<div class="meta">'+q(lab(i))+'</div>'; }).join('')+(s.obs?'<div class="meta">Obs.: '+q(s.obs)+'</div>':'')+'</div>';
+  h+='<div class="lab-sec">Conclusiones</div><div class="lab-res">';
+  if(!A.conclusions.length) h+='<div class="lab-note">No hay datos suficientes para el análisis (hacen falta al menos 2-3 series completas).</div>';
+  A.conclusions.forEach(function(c){ h+='<div class="lab-cc'+(c.sig?' sig':'')+'">'+q(c.text)+(c.detail?'<small>'+q(c.detail)+'</small>':'')+'</div>'; });
+  h+='</div><div class="lab-note"><b>Destacadas</b> = significativas (p &lt; 0,05). Tamaño del efecto: r o W de 0,1 pequeño, 0,3 moderado, 0,5 grande.</div>';
+  A.exercises.forEach(function(X){
+    h+='<div class="lab-sec ex">'+q(lab(X.exIdx))+'</div><div class="lab-charts">'+chartSeries(X)+chartTime(X)+'</div><table class="lr-tab lab-rt"><tr><th>Serie</th><th>Pos.</th><th>Fallos</th><th>n</th><th>Media</th><th>Mediana</th><th>DT</th><th>CV</th></tr>';
+    X.series.forEach(function(z){ var d=z.desc; h+='<tr><td>S'+z.serie+'</td><td>'+(z.pos||'–')+'</td><td>'+(z.fails?'<span class="ko">'+z.fails+'</span>':'0')+'</td><td>'+(d.n||0)+'</td><td>'+f0(d.mean)+'</td><td>'+f0(d.median)+'</td><td>'+f0(d.sd)+'</td><td>'+(isFinite(d.cv)?Math.round(d.cv*100)+'%':'–')+'</td></tr>'; });
+    var T=X.trainVsTest; if(T) h+='<tr><td colspan="2">Entren.</td><td>'+(T.reps-T.repsOk)+'</td><td>'+(T.train.n||0)+'</td><td>'+f0(T.train.mean)+'</td><td>'+f0(T.train.median)+'</td><td>'+f0(T.train.sd)+'</td><td>'+(isFinite(T.train.cv)?Math.round(T.train.cv*100)+'%':'–')+'</td></tr>';
+    h+='</table>';
+    var th=X.thirdsTest.desc; h+='<div class="lab-note">Tercios del test (mediana): '+th.map(function(d,j){ return ['inicial','medio','final'][j]+' '+f0(d.median)+' ms'; }).join(' · ')
+      +(X.time.byTime?' · Pendiente '+f2(X.time.byTime.slope*10)+' ms/10 min':'')+(X.friedman?' · Friedman χ²('+X.friedman.df+') = '+f2(X.friedman.chi2)+', '+LABSTATS.pTxt(X.friedman.p)+', W = '+f2(X.friedman.W):'')+'</div>';
+  });
+  h+='<div class="lab-sec">Fallos por serie y posición</div><div class="lab-note">'+A.global.failsBySerie.map(function(f){ return 'S'+f.serie+': '+f.fails+'/'+f.attempts; }).join(' · ')+'<br>'
+    +A.global.failsByPos.map(function(f){ return 'Posición '+f.pos+': '+f.fails+'/'+f.attempts; }).join(' · ')+'</div>';
+  var nInt=atts.filter(function(a){ return a.status==='interrupted'; }).length;
+  if(nInt) h+='<div class="lab-note">'+nInt+(nInt===1?' ejercicio interrumpido (no entra en el análisis).':' ejercicios interrumpidos (no entran en el análisis).')+'</div>';
+  h+='<div class="lab-sec">Cómo leerlo</div><div class="lab-note">Se analizan los ensayos con respuesta válida. Pruebas no paramétricas (Friedman, Wilcoxon, Mann-Whitney, Kruskal-Wallis), regresión lineal para el paso del tiempo y Fisher para la tasa de fallos.<br>'+A.limits.map(q).join('<br>')+'</div>';
+  return h;
+}
+function results(id){
+  var P=document.getElementById('panel-lab'); if(!P) return;
+  P.innerHTML='<div class="lab-note">Calculando…</div>'; CH.W=Math.round(Math.max(320,Math.min(620,P.clientWidth||520)));
+  Promise.all([getSes(id), attsOf(id)]).then(function(x){
+    var s=x[0], atts=x[1]||[]; if(!s){ home(); return; }
+    if(!window.LABSTATS){ P.innerHTML='<div class="lab-warn">Falta el módulo de análisis.</div>'; return; }
+    var h='<div class="lab-head"><button class="lab-back" onclick="LAB.home()">‹ Lab</button><h2>Resultados</h2></div>'+reportHTML(s, atts);
+    h+='<div class="lab-pcard"><div class="acts"><button class="use" onclick="LAB.pdf(\''+q(s.id)+'\')">PDF</button><button onclick="LAB.exp(\''+q(s.id)+'\',\'csv\')">CSV</button><button onclick="LAB.exp(\''+q(s.id)+'\',\'json\')">JSON</button><button onclick="LAB.home()">Volver</button></div></div>';
+    P.innerHTML=h; chartTips(P); window.scrollTo(0,0);
+  }).catch(function(e){ P.innerHTML='<div class="lab-warn">Error en el análisis: '+q(e&&e.message||e)+'</div>'; });
+}
+/* ==================== INFORME PDF (paso 8, 2026-12-11) ====================
+   Mismo esquema que rptOpen() de RDS Activacion: barra Volver / Imprimir, cabecera (banner, "RDS Lab", titulo, deportista, fecha)
+   y una tabla cuyo thead se repite en cada pagina impresa (deja el hueco del banner, que va fijo arriba). El PDF sale de window.print()
+   (en iPad: Compartir > Imprimir > pellizcar la vista previa > Compartir > Guardar en Archivos). */
+var rptY=0;
+function pdf(id){
+  Promise.all([getSes(id), attsOf(id)]).then(function(x){
+    var s=x[0], atts=x[1]||[]; if(!s || !window.LABSTATS) return;
+    rptClose(true); rptY=window.scrollY;
+    var wPrev=CH.W; CH.W=700; var html=reportHTML(s, atts); CH.W=wPrev;
+    var hoy=new Date(), A=s.athlete||{};
+    var pg=document.createElement('style'); pg.id='labRptPage'; pg.textContent='@page{size:A4;margin:5mm 10mm 9mm}'; document.head.appendChild(pg);
+    var bar=document.createElement('div'); bar.id='labRptBar'; bar.innerHTML='<button class="ghost" onclick="LAB.rptClose()">‹ Volver</button><button onclick="window.print()">Imprimir / Guardar PDF</button>';
+    var hd='<div id="labRptHead"><div class="lg"><img alt="RDS" src="banner.jpg"></div><div class="t1">RDS Lab</div><div class="t2">Informe de sesión · '+q(s.proto.name)+'</div>'
+      +'<div class="t3">'+q(who(s))+'</div><div class="t4">Sesión del '+fdate(s.createdAt)+' · hoja del '+hoy.getDate()+'/'+(hoy.getMonth()+1)+'/'+hoy.getFullYear()+'</div><hr></div>';
+    var bd=document.createElement('div'); bd.id='rptBody';
+    bd.innerHTML='<table class="rpt-t"><thead><tr><td><div class="rpt-sp"></div></td></tr></thead><tbody><tr><td>'+hd+html+'</td></tr></tbody></table>';
+    document.body.appendChild(bar); document.body.appendChild(bd); document.body.classList.add('lab-rpt'); document.documentElement.classList.add('lab-rpt'); window.scrollTo(0,0);
+    document.title='RDS Lab - '+fileBase(s);   /* nombre que propone el navegador al guardar el PDF */
+  });
+}
+function rptClose(silent){
+  if(!document.body.classList.contains('lab-rpt')) return;
+  ['labRptBar','labRptPage','rptBody'].forEach(function(id){ var e=document.getElementById(id); if(e) e.parentNode.removeChild(e); });
+  document.body.classList.remove('lab-rpt'); document.documentElement.classList.remove('lab-rpt'); document.title='SuiteRDS'; if(!silent) window.scrollTo(0,rptY);
+}
+function exp(id, kind){ getSes(id).then(function(s){ if(s) exportSessions([s], kind, fileBase(s)); }); }
+function expAll(kind){ allSes().then(function(l){ if(!l||!l.length){ alert('No hay sesiones en este dispositivo.'); return; } var d=new Date();
+  exportSessions(l, kind, 'rds-lab_todo_'+devId()+'_'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')); }); }
+function restart(id){
+  if(!confirm('¿Empezar de cero? La sesión anterior no se borra: queda guardada como incompleta.')) return;
+  getSes(id).then(function(s){
+    if(!s) return; s.status='incomplete'; s.current=null;
+    putSes(s).then(function(){
+      SES={ p:s.proto, ini:s.athlete.ini, dep:s.athlete.dep, show:s.athlete.show, nombre:s.athlete.nombre, apellidos:s.athlete.apellidos, fecha:today(), obs:s.obs||'' };
+      start();
+    });
+  });
+}
+
+window.LAB={
+  home:home, edit:edit, dup:dup, del:del, session:session, start:start, warm:warm,
+  go:go, nav:nav, again:again, toTest:toTest, next:next, cont:function(){ vWait(); }, exit:exit, resume:resume, restart:restart, closeRun:closeRun, exp:exp, expAll:expAll, results:results, pdf:pdf, rptClose:function(){ rptClose(); },
+  _noRank:false, _onFrame:null, _csvCols:CSV_COLS, _R:function(){ return R; }, _db:{allSes:allSes, attsOf:attsOf},
+  setName:function(v){ EDIT.p.name=v; chkSave(); },
+  setApp:function(j,slug){ var a=appBy(slug); if(!a||!a.ready) return; EDIT.p.ex[j]={app:slug,cfg:defCfg(a)}; EDIT.open=j; rEdit(); },
+  setOpt:function(j,k,v){ var e=EDIT.p.ex[j], a=appBy(e.app); e.cfg[k]=v; if(a&&a.fix) e.cfg=a.fix(e.cfg); rEdit(); },
+  open:function(j){ EDIT.open=j; rEdit(); },
+  mv:function(j,d){ var x=EDIT.p.ex, t=x[j]; x[j]=x[j+d]; x[j+d]=t; if(EDIT.open===j) EDIT.open=j+d; else if(EDIT.open===j+d) EDIT.open=j; rEdit(); },
+  rm:function(j){ EDIT.p.ex.splice(j,1); EDIT.open=-1; rEdit(); },
+  add:function(){ var last=EDIT.p.ex[EDIT.p.ex.length-1]; EDIT.p.ex.push({app:last.app,cfg:JSON.parse(JSON.stringify(last.cfg))}); EDIT.open=EDIT.p.ex.length-1; rEdit(); },
+  set:function(k,v){ EDIT.p[k]=v; rEdit(); },
+  save:function(){ var p=EDIT.p; p.name=p.name.trim(); if(!p.name) return; p.updated=Date.now(); PROTOS=load(); if(EDIT.idx<0) PROTOS.unshift(p); else PROTOS[EDIT.idx]=p; store(); home(); },
+  ses:function(k,v,redraw){ SES[k]=v; if(redraw) rSession(); else chkStart(); },
+  _apps:LAB_APPS, _order:seriesOrder
+};
+})();
 </script>
 </body>
 </html>
