@@ -375,6 +375,22 @@ if('serviceWorker' in navigator){
   #labTip{display:none;position:fixed;z-index:6000;max-width:260px;background:#191919;color:#fff;font-size:12px;line-height:1.35;padding:6px 8px;border-radius:6px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25);}
   :is(#panel-lab,#rptBody) .lab-back{border:0;background:none;color:var(--rojo);font-weight:900;font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;cursor:pointer;}
 
+  /* ---- Lab: cuerpo del informe (14-dic-2026), el mismo en pantalla y en PDF ---- */
+  .inf{color:#191919;font:14px/1.5 Arial,Helvetica,sans-serif;text-align:left;} .inf *{box-sizing:border-box;} .inf p{margin:5px 0 8px;} .inf svg{display:block;width:100%;height:auto;font-family:Arial,Helvetica,sans-serif;}
+  .inf h2{font-size:18px;line-height:1.25;margin:26px 0 5px;text-transform:none;letter-spacing:0;color:#191919;text-align:left;} .inf h2 i{font-style:normal;background:var(--rojo);color:#fff;border-radius:5px;padding:1px 9px;margin-right:9px;}
+  .inf h3{font-size:16px;margin:14px 0 0;} .inf h3 small{font-weight:400;color:#666;font-size:12.5px;} .inf .cp{color:#555;font-size:12.5px;margin:2px 0 6px;} .inf .nt{color:#555;font-size:12px;}
+  .inf .id{display:flex;flex-wrap:wrap;gap:8px 30px;margin:6px 0 12px;justify-content:center;text-align:center;} .inf .id small{display:block;color:#666;}
+  .inf .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0;} .inf .tl div{border:1px solid #d9d9d4;border-top:4px solid var(--rojo);border-radius:6px;padding:8px 10px;} .inf .tl b{display:block;font-size:23px;line-height:1.3;} .inf .tl span{display:block;font-size:12px;line-height:1.3;color:#555;}
+  .inf .cl{margin:4px 0;padding-left:22px;} .inf .cl li{margin:7px 0;}
+  .inf .df{border-left:4px solid var(--rojo);background:#f7f5f2;padding:7px 12px;margin:6px 0 10px;} .inf .df h4{margin:0;font-size:13px;} .inf .df p,.inf .df ul{margin:2px 0;} .inf .df ul{padding-left:18px;} .inf .df small{color:#555;}
+  .inf .ox{overflow-x:auto;} .inf table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px;} .inf .pt th,.inf .dt th{text-align:left;font-size:12px;color:#555;border-bottom:2px solid #191919;padding:4px 6px;} .inf .pt td,.inf .dt td{border-bottom:1px solid #e2e2de;padding:6px;vertical-align:top;} .inf .pt small{display:block;color:#666;} .inf .dt small{color:#666;} .inf .dt small.bl{display:block;} .inf .dt .t td{border-top:2px solid #191919;}
+  .inf .ht th,.inf .ft th{font-size:12.5px;padding:3px;} .inf .ht td{text-align:center;border:2px solid #fff;padding:6px 2px;} .inf .ht td b{display:block;white-space:nowrap;} .inf .ht td small{font-size:11px;color:#333;} .inf .ht td.n,.inf .ft td.n{text-align:left;font-weight:700;width:118px;}
+  .inf .ft{table-layout:fixed;} .inf .ft th:first-child{width:118px;} .inf .ft td{vertical-align:top;border-top:1px solid #ddd;padding:6px 8px;} .inf .ft span{display:block;font-size:11px;color:#555;margin-bottom:3px;} .inf .fb{height:9px;background:#e9e9e5;border-radius:5px;overflow:hidden;} .inf .fb i{display:block;height:100%;} .inf .fb .ko{background:var(--rojo);} .inf .fb .ok{background:#8d8d88;}
+  .inf .fi{margin:26px 0 4px;break-inside:avoid;page-break-inside:avoid;} .inf .fi img{display:block;width:230px;max-width:70%;height:auto;margin:0 0 2px;background:#fff;} .inf .fi b{display:block;font-size:15px;} .inf .fi span{color:#555;font-size:13px;}
+  .inf .k{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px;} .inf .k.b{background:#6f9ac2;} .inf .k.r{background:#cb7a6c;} .inf .k.r2{background:var(--rojo);} .inf .k.g{background:#8d8d88;} .inf .k.o{border:2.5px solid var(--rojo);border-radius:50%;}
+  @media (max-width:520px){ .inf .ht td.n,.inf .ft td.n,.inf .ft th:first-child{width:82px;font-size:12px;} .inf .ht td b{font-size:12px;} .inf .ft td{padding:6px 4px;} .inf .pt td{padding:6px 4px;} }
+  .lr-dots{display:flex;justify-content:center;gap:8px;margin:8px 0 2px;} .lr-dots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--rojo);box-sizing:border-box;} .lr-dots i.x{background:var(--rojo);}
+
   /* ---- Lab: informe PDF (paso 8), mismo esquema que los informes de RDS Activacion ---- */
   html.lab-rpt,body.lab-rpt{height:auto!important;min-height:100%;overflow:visible!important;overscroll-behavior:auto;background:#fff!important;}
   body.lab-rpt{padding:0;}
@@ -399,11 +415,8 @@ if('serviceWorker' in navigator){
     #rptBody{padding:0;max-width:none;}
     #labRptHead .lg{position:fixed;top:0;left:0;right:0;height:14mm;margin:0;align-items:center;} #labRptHead .lg img{height:14mm;}
     #rptBody .rpt-sp{height:17mm;}
-    #rptBody .lab-cc,#rptBody .lab-note,#rptBody table.lab-rt,#rptBody svg.lab-ch,#rptBody .lab-pcard{break-inside:avoid;page-break-inside:avoid;}
-    #rptBody .lab-cht,#rptBody .lab-sec{break-after:avoid;page-break-after:avoid;}
-    #rptBody .lab-exb{break-inside:avoid;page-break-inside:avoid;}
-    #rptBody .lab-best{break-after:avoid;page-break-after:avoid;}
-    #rptBody .lab-cc{font-size:11.5px;padding:5px 8px;margin:3px 0;}
+    #rptBody .inf{font-size:13.5px;} #rptBody .inf .ib,#rptBody .inf svg,#rptBody .inf .df,#rptBody .inf tr,#rptBody .inf .tl{break-inside:avoid;page-break-inside:avoid;}
+    #rptBody .inf h2,#rptBody .inf h3,#rptBody .inf .cp{break-after:avoid;page-break-after:avoid;} #rptBody .inf .cv{break-after:page;page-break-after:always;} #rptBody .inf .ox{overflow:visible;}
   }
 </style>
 </head>
@@ -478,7 +491,7 @@ if('serviceWorker' in navigator){
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v89</div>
+    <div class="app-ver">v90</div>
   </footer>
 
 </div>
@@ -2709,6 +2722,275 @@ if(typeof module!=='undefined' && module.exports) module.exports=API; else root.
 })(typeof window!=='undefined'?window:this);
 </script>
 <!-- /RDS LAB STATS -->
+<!-- RDS LAB INFORME (generado desde _parches-inc/lab-informe.js; no editar aqui) -->
+<script>
+/* ================= RDS LAB · INFORME (v1, 2026-12-14) =================
+   Informe de una sesion de Lab: que se ha hecho, conclusiones, graficas con su texto debajo, fallos, orden y nivel respecto al ranking.
+   Fuente unica: este archivo. Se incrusta en rds-suiterds-test/index.html con  node _parches-inc/lab-stats-aplicar.js  (no editar la copia).
+   LABINF.report(ses, atts, o) -> html      LABINF.calc(ses, atts, o) -> datos      LABINF.concl(R) -> [[titulo, texto], ...]
+     o.ex[i]  { name, mode, mide, hace, err (mide error, no tiempo), sec (segundos), noRT (no es tiempo de reaccion: fuera de la media global) }
+     o.refs[i] null o { better:'lower'|'higher', by:'avg'|'sum'|'mark', vals:[mejor marca de cada persona, sin el propio deportista] }
+     o.firma { nombre, mail, img } (opcional; cierra el informe)
+     o.who, o.fecha, o.refDate, o.W (ancho en px de las graficas), o.print
+   Todo el texto sale de los datos. Decisiones (no cambiar sin pensarlo):
+   - Media global: MISMO PESO para cada ejercicio (en ms sin equilibrar manda el mas lento y puede dar la vuelta a la conclusion).
+   - Ejercicio no superado: cuenta el intento que llego mas lejos (si tiene <5 respuestas validas, se juntan todos). No va al centil.
+   - Orden: una cifra por ejercicio y serie, quitando ejercicio, serie y tendencia propia (el orden rotado es ciclico y se confunde con ella). */
+(function(root){
+var S0=root.LABSTATS || (typeof require!=='undefined' ? require('./lab-stats.js') : null);
+var RED='#A23A29', INK='#191919', G2='#5f5f5f', GR='#e4e4e0', ALFA=0.05, MIN_N=10, W=690;
+function q(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function fin(a){ return a.filter(function(v){ return isFinite(v) && v!==null; }); }
+function mean(a){ a=fin(a); return a.length?a.reduce(function(x,y){ return x+y; },0)/a.length:NaN; }
+function cat(l){ return [].concat.apply([],l); }
+function dc1(v){ return v.toFixed(1).replace('.',','); }
+function pct(v){ return isFinite(v)?(v>0.05?'+':v<-0.05?'−':'')+dc1(Math.abs(v))+' %':'–'; }
+function join(l){ return l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l[l.length-1]; }
+function plur(n,w){ return n+' '+w+(n===1?'':'s'); }
+function lc(s){ return s.charAt(0).toLowerCase()+s.slice(1); }
+function ticks(lo,hi,n){ if(!(hi>lo)){ lo-=1; hi+=1; } var st=Math.pow(10,Math.floor(Math.log10((hi-lo)/n))), e=(hi-lo)/n/st; st*=e>=5?10:e>=2?5:e>=1?2:1; var a=Math.floor(lo/st)*st,t=[]; for(var v=a;v<hi+st*0.999;v+=st) t.push(Math.round(v*1e6)/1e6); return t; }
+function valid(a){ return (a.trials||[]).filter(function(t){ return t.ok && t.rt!=null && t.kind!=='nogo'; }).map(function(t){ return t.rt; }); }
+
+/* ---------- calculo ---------- */
+function pairs(get,S){   /* Wilcoxon entre series, corregido por Holm. get(i,j) -> [[xi,xj],...] */
+  var l=[], i, j, nmax=0, tot=S*(S-1)/2;
+  for(i=0;i<S;i++) for(j=i+1;j<S;j++){ var r=get(i,j); nmax=Math.max(nmax,r.length); var w=r.length?S0.wilcoxon(r.map(function(x){ return x[0]; }),r.map(function(x){ return x[1]; })):null; if(w) l.push({a:i+1,b:j+1,p:w.p,r:w.r,d:w.meanDiff}); }
+  var s=l.slice().sort(function(a,b){ return a.p-b.p; }), mx=0; s.forEach(function(x,k){ mx=Math.max(mx,Math.min(1,x.p*(s.length-k))); x.padj=mx; });
+  l.few=nmax>0 && tot*Math.pow(2,1-nmax)>ALFA; l.n=nmax;   /* con tan pocas respuestas ni la diferencia mas clara podria salir significativa */
+  return l;
+}
+function cent(ref,v){ var b=0, lo=ref.better==='lower'; ref.vals.forEach(function(r){ b+=r===v?.5:(lo?r>v:r<v)?1:0; }); return Math.max(1,Math.min(99,Math.round(100*b/ref.vals.length))); }
+function band(c){ return c>=85?'muy alto':c>=65?'alto':c>=35?'medio':c>=15?'bajo':'muy bajo'; }
+function names(ex){   /* dos ejercicios de la misma app: se distinguen por el modo */
+  function dup(l){ return l.map(function(n){ return l.filter(function(x){ return x===n; }).length>1; }); }
+  var n=ex.map(function(x){ return x.name; }), d=dup(n); n=n.map(function(t,i){ return d[i]?t+' '+String(ex[i].mode||'').split(' · ')[0]:t; });
+  d=dup(n); n=n.map(function(t,i){ return d[i]?ex[i].name+' '+ex[i].mode:t; }); d=dup(n); return n.map(function(t,i){ return d[i]?t+' ('+(i+1)+'.º)':t; });
+}
+function calc(ses, atts, o){
+  var K=ses.proto.ex.length, S=ses.proto.series, e, s, j, nm=names(o.ex);
+  var test=atts.filter(function(a){ return a.phase==='test' && a.status!=='interrupted'; });
+  while(S>1 && !test.some(function(a){ return a.serie===S; })) S--;   /* sesion sin terminar: solo las series empezadas */
+  var R={K:K,S:S,ex:[],rot:ses.proto.order==='rot',max:ses.proto.maxFails||0,missing:0,S0:ses.proto.series};
+  for(e=0;e<K;e++){
+    var inf=o.ex[e], X={e:e,name:nm[e],mode:inf.mode,mide:inf.mide||'',err:!!inf.err,sec:!!inf.sec,rt:!inf.err&&!inf.sec&&!inf.noRT,ser:[]}, mine=test.filter(function(a){ return a.exIdx===e; });
+    X.more=X.err?'más impreciso':'más lento'; X.less=X.err?'más preciso':'más rápido'; X.W=X.err?'Error medio':'Tiempo medio';
+    X.f=inf.sec?function(v){ return isFinite(v)?dc1(v/1000)+' s':'–'; }:function(v){ return isFinite(v)?Math.round(v)+' ms':'–'; };
+    X.f0=inf.sec?function(v){ return isFinite(v)?dc1(v/1000):'–'; }:function(v){ return isFinite(v)?String(Math.round(v)):'–'; };
+    var okl=mine.filter(function(a){ return a.status==='completed'; });
+    X.mark=okl.some(function(a){ return a.summary && a.summary.completedR!=null; });
+    X.n=Math.max.apply(null,[0].concat(mine.map(function(a){ return (a.summary&&+a.summary.total)||0; })))||(X.mark?0:Math.max.apply(null,[0].concat(okl.map(function(a){ return a.trials.length; }))));
+    if(X.n) X.n=Math.max.apply(null,[X.n].concat(mine.map(function(a){ return (a.trials||[]).length; })));
+    X.len=X.n||Math.max.apply(null,[1].concat(mine.map(function(a){ return (a.trials||[]).length; })));
+    for(s=1;s<=S;s++){
+      var l=mine.filter(function(a){ return a.serie===s; }), ok=l.filter(function(a){ return a.status==='completed'; })[0], use=ok, part=false;
+      if(!ok && l.length){ use=l.slice().sort(function(a,b){ return b.trials.length-a.trials.length; })[0]; part=true; }
+      var v=use?valid(use):[]; if(part && v.length<5) v=cat(l.map(valid));
+      if(!l.length) R.missing++;
+      X.ser.push({s:s,pos:use?use.pos:null,v:v,m:mean(v),part:part,none:!l.length,tries:l,fails:l.filter(function(a){ return a.status==='failed'; }),mark:ok&&ok.summary&&ok.summary.completedR!=null?+ok.summary.completedR:null,sum:ok?fin(v).reduce(function(x,y){ return x+y; },0)/1000:NaN});
+    }
+    X.all=cat(X.ser.map(function(z){ return z.v; })); X.m=mean(X.ser.map(function(z){ return z.m; }));
+    X.pairs=pairs((function(X){ return function(i,j){ var a=X.ser[i].v,b=X.ser[j].v,r=[]; for(var k=0;k<Math.min(a.length,b.length);k++) r.push([a[k],b[k]]); return r; }; })(X),S);
+    var a=[],b=[]; X.ser.forEach(function(z){ if(z.part) return; var t=Math.floor(z.v.length/3); if(!t) return; a=a.concat(z.v.slice(0,t)); b=b.concat(z.v.slice(-t)); }); X.in={a:mean(a),b:mean(b),t:X.err||X.sec?null:S0.mannWhitney(a,b)};
+    var tr=atts.filter(function(x){ return x.phase==='train' && x.exIdx===e && x.status!=='interrupted'; }), trV=cat(tr.filter(function(x){ return x.status==='completed'; }).map(valid));
+    X.tr={n:tr.length,fails:tr.filter(function(x){ return x.status==='failed'; }).length,m:mean(trV)};
+    /* nivel: la mejor serie se elige con la misma regla que el ranking */
+    var ref=o.refs&&o.refs[e], by=ref?ref.by:(X.mark?'mark':'avg'), hi=ref?ref.better==='higher':X.mark, gv=(function(by){ return function(z){ return z.part||z.none?NaN:by==='mark'?(z.mark==null?NaN:z.mark):by==='sum'?z.sum:z.m; }; })(by);   /* by se fija aqui: es de este ejercicio */
+    var c=X.ser.filter(function(z){ return isFinite(gv(z)); }).sort(function(p,r){ return (hi?gv(r)-gv(p):gv(p)-gv(r)) || p.m-r.m; });
+    X.best=c[0]||null; X.fv=by==='mark'?function(v){ return 'marca '+(Math.round(v*10)/10+'').replace('.',','); }:by==='sum'?function(v){ return dc1(v)+' s'; }:X.f; X.gv=gv;
+    if(ref && ref.vals && ref.vals.length && X.best){ var bv=by==='avg'?Math.round(gv(X.best)):gv(X.best), mv=mean(X.ser.map(gv)), lo=ref.better==='lower';
+      X.lv={N:ref.vals.length,best:cent(ref,bv),mean:cent(ref,by==='avg'?Math.round(mv):mv),rank:1+ref.vals.filter(function(r){ return lo?r<bv:r>bv; }).length,top:ref.vals[0],bv:bv,mv:mv,ok:ref.vals.length>=MIN_N}; }
+    R.ex.push(X);
+  }
+  /* global: media de las medias, con el mismo peso para cada ejercicio. Solo ejercicios que miden tiempo de reaccion; si no hay al menos dos,
+     se juntan todos en % de la media de cada uno */
+  var rt=R.ex.filter(function(X){ return X.rt; }); R.pu=K>1 && rt.length<2; R.G=(K===1||R.pu)?R.ex:rt; R.out=R.ex.filter(function(X){ return R.G.indexOf(X)<0; });
+  R.time=R.G.every(function(X){ return !X.err; }); R.more=R.time?'más lento':'peor'; R.less=R.time?'más rápido':'mejor';
+  R.gm=R.pu?100:mean(R.G.map(function(X){ return X.m; })); R.gf=R.pu?function(v){ return pct(v-100); }:R.G[0].f;
+  R.g=[]; for(s=0;s<S;s++){ var H=R.G.filter(function(X){ return isFinite(X.ser[s].m); }), se=Math.sqrt(H.reduce(function(t,X){ var d=S0.sd(X.ser[s].v)/X.m; return t+(isFinite(d)?d*d/X.ser[s].v.length:0); },0))/(H.length||1);
+    R.g.push({m:R.gm*mean(H.map(function(X){ return X.ser[s].m/X.m; })),ci:1.96*se*R.gm,raw:mean(H.map(function(X){ return X.ser[s].m; }))}); }
+  R.gp=pairs(function(i,j){ var r=[]; R.G.forEach(function(X){ var a=X.ser[i].v,b=X.ser[j].v; for(var k=0;k<Math.min(a.length,b.length);k++) r.push([100*a[k]/X.m,100*b[k]/X.m]); }); return r; },S);
+  R.dev=R.ex.map(function(X){ return X.ser.map(function(z){ return 100*(z.m/X.m-1); }); });
+  /* efecto del orden (regresion sobre los residuos; gl = (K-1)(S-2)-1) */
+  R.pos=[]; R.posT=null;
+  if(R.rot && K>1 && S>1 && R.dev.every(function(l){ return l.every(isFinite); })){
+    var XP=R.ex.map(function(X){ return X.ser.map(function(z){ return z.pos; }); });
+    var dc=function(M){ var ro=M.map(mean), co=M[0].map(function(_,c){ return mean(M.map(function(l){ return l[c]; })); }), g=mean(ro); return M.map(function(l,a){ return l.map(function(v,c){ return v-ro[a]-co[c]+g; }); }); };
+    var dt=function(M){ return M.map(function(l){ var cs=(S-1)/2, a=0, b=0; l.forEach(function(v,c){ a+=v*(c-cs); b+=(c-cs)*(c-cs); }); return l.map(function(v,c){ return v-a/b*(c-cs); }); }); };
+    var y2=dt(dc(R.dev)), x2=dt(dc(XP)), sxx=0,sxy=0,syy=0; y2.forEach(function(l,a){ l.forEach(function(v,c){ sxx+=x2[a][c]*x2[a][c]; sxy+=x2[a][c]*v; syy+=v*v; }); });
+    var df=(K-1)*(S-2)-1; if(sxx>1e-9 && df>1){ var bb=sxy/sxx, sse=Math.max(1e-12,syy-bb*sxy), t=bb/Math.sqrt(sse/df/sxx); R.posT={d:bb*(K-1),p:S0.tSf2(Math.abs(t),df),r:t/Math.sqrt(t*t+df)}; }
+    for(j=1;j<=K;j++){ var vals=[]; y2.forEach(function(l,a){ l.forEach(function(v,c){ if(XP[a][c]===j) vals.push(v); }); }); R.pos.push({m:mean(vals),v:vals}); }
+  }
+  R.posSig=!!(R.posT && R.posT.p<ALFA); R.bal=S%K===0;
+  var F=test.filter(function(a){ return a.status==='failed'; });
+  R.F={n:F.length,tot:test.length,slots:cat(R.ex.map(function(X){ return X.ser.filter(function(z){ return !z.none; }); })).length,
+    np:cat(R.ex.map(function(X){ return X.ser.filter(function(z){ return z.part; }).map(function(z){ return {X:X,z:z}; }); })),
+    at:mean(F.map(function(a){ return 100*a.trials.length/R.ex[a.exIdx].len; })),
+    byS:R.g.map(function(_,i){ return F.filter(function(a){ return a.serie===i+1; }).length; }), byE:R.ex.map(function(X){ return F.filter(function(a){ return a.exIdx===X.e; }).length; }),
+    first:test.filter(function(a){ return a.attemptN===1 && a.status==='completed'; }).length };
+  R.change=100*(R.g[S-1].m/R.g[0].m-1);
+  return R;
+}
+
+/* ---------- graficas (SVG; el viewBox mide lo mismo que el hueco, para que las letras salgan a su tamano) ---------- */
+function svg(h,l,b){ return '<svg viewBox="0 0 '+W+' '+h+'" role="img" aria-label="'+q(l)+'">'+b+'</svg>'; }
+function T(x,y,t,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.s||12)+'" font-weight="'+(o.w||400)+'" fill="'+(o.c||G2)+'"'+(o.h?' stroke="#fff" stroke-width="4" paint-order="stroke"':'')+'>'+t+'</text>'; }
+function Ln(x1,y1,x2,y2,c,w,x){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" '+(x||'')+'/>'; }
+function axis(tk,y,u,sec){ return tk.map(function(v){ return Ln(48,y(v),W-8,y(v),GR,1)+T(42,y(v)+4,sec?(v/1000+'').replace('.',','):v,{a:'end',s:11}); }).join('')+T(42,10,sec?'s':u||'ms',{a:'end',s:11}); }
+function scale(tk,t,b){ return function(v){ return t+(b-t)*(1-(v-tk[0])/(tk[tk.length-1]-tk[0])); }; }
+function dot(x,y,r,tip){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+RED+'" stroke="#fff" stroke-width="2"'+(tip?' data-tip="'+q(tip)+'"':'')+'/>'; }
+function sName(i,bw){ return (bw>=58?'Serie ':'S')+(i+1); }
+function chGlobal(R){
+  var G=R.g.map(function(g){ return {m:R.pu?g.m-100:g.m,ci:g.ci,t:R.gf(g.m)}; }), sec=!R.pu&&R.G[0].sec, bw=(W-56)/R.S, sm=bw<110, X=function(i){ return 48+bw*(i+.5); };
+  var lo=Math.min.apply(null,G.map(function(g){ return g.m-g.ci; })), hi=Math.max.apply(null,G.map(function(g){ return g.m+g.ci; })), tk=ticks(lo,hi,4), y=scale(tk,30,190), o=axis(tk,y,R.pu?'%':'',sec);
+  o+='<polyline points="'+G.map(function(g,i){ return X(i)+','+y(g.m); }).join(' ')+'" fill="none" stroke="'+RED+'" stroke-width="2" opacity=".4"/>';
+  G.forEach(function(g,i){ var x=X(i), a=y(g.m-g.ci), b=y(g.m+g.ci); o+=Ln(x,a,x,b,RED,2)+Ln(x-7,a,x+7,a,RED,2)+Ln(x-7,b,x+7,b,RED,2)+dot(x,y(g.m),7,'Serie '+(i+1)+': '+g.t)
+    +(sm?T(x,b-7,g.t.replace(/ ms$/,''),{s:13,w:700,c:INK,h:1}):T(x+14,y(g.m)+5,g.t,{a:'start',s:15,w:700,c:INK,h:1}))+T(x,212,sName(i,bw),{s:13,w:700,c:INK}); });
+  return svg(220,'Media de los ejercicios en cada serie',o);
+}
+function chEx(X){
+  if(!X.all.length) return '';
+  var v=X.all.slice().sort(function(a,b){ return a-b; }), tk=ticks(v[0],v[v.length-1],4), bw=(W-56)/X.ser.length, sm=bw<110, top=sm?34:22, y=scale(tk,top,196), o=axis(tk,y,'ms',X.sec);
+  X.ser.forEach(function(z,i){ var x0=48+bw*i, n=z.v.length, pad=sm?8:14, w=bw-(sm?16:62), f=function(k){ return x0+pad+w*(n>1?k/(n-1):.5); };
+    if(i) o+=Ln(x0,16,x0,200,'#cfcfca',1);
+    z.v.forEach(function(r,k){ o+='<circle cx="'+f(k).toFixed(1)+'" cy="'+y(r).toFixed(1)+'" r="'+(n>40||sm?3.4:4.2)+'" fill="'+(z.part?'#fff':RED)+'" fill-opacity="'+(z.part?1:.45)+'" stroke="'+RED+'" stroke-opacity="'+(z.part?1:.6)+'" stroke-width="'+(z.part?1.6:.8)+'" data-tip="Serie '+z.s+' · respuesta '+(k+1)+' · '+q(X.f(r))+'"/>'; });
+    if(n) o+=Ln(x0+(sm?3:6),y(z.m),x0+bw-(sm?3:42),y(z.m),INK,2.5,z.part?'stroke-dasharray="6 4"':'')+(sm?T(x0+bw/2,26,X.f0(z.m),{s:14,w:700,c:INK}):T(x0+bw-6,y(z.m)+5,X.f0(z.m),{a:'end',s:15,w:700,c:INK,h:1}));
+    var st=z.none?'Sin hacer':z.part?(bw<76?'No sup.':'No superado'):z.mark!=null?(bw<76?'m. ':'marca ')+z.mark:z.fails.length?(bw<76?z.fails.length+' f.':plur(z.fails.length,'fallo')+(sm?'':' antes')):(sm?'':'A la primera');
+    o+=T(x0+bw/2,216,sName(i,bw),{s:13,w:700,c:INK})+T(x0+bw/2,231,st,{s:11,w:z.part?700:400,c:z.part?RED:G2}); });
+  return svg(238,'Respuestas de '+X.name+' en cada serie',o);
+}
+function chPos(R){
+  var all=cat(R.pos.map(function(g){ return g.v; })), tk=ticks(Math.min.apply(null,all.concat([-4])),Math.max.apply(null,all.concat([4])),4), y=scale(tk,30,160), bw=(W-56)/R.K, sm=bw<130, hw=Math.min(36,bw/2-4), o=axis(tk,y,'%')+Ln(48,y(0),W-8,y(0),'#888',1.5);
+  R.pos.forEach(function(g,i){ var x=48+bw*(i+.5); g.v.forEach(function(v,k){ o+='<circle cx="'+(x-hw+6+k*(2*hw-12)/Math.max(1,g.v.length-1)).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="4.5" fill="'+RED+'" fill-opacity=".45" stroke="'+RED+'" stroke-opacity=".6" stroke-width=".8"/>'; });
+    o+=Ln(x-hw,y(g.m),x+hw,y(g.m),INK,2.5)+(sm?T(x,22,pct(g.m),{s:12,w:700,c:INK}):T(x+42,y(g.m)+5,pct(g.m),{a:'start',s:14,w:700,c:INK,h:1}))+T(x,182,(i+1)+'.º'+(bw>=90?' de la serie':''),{s:13,w:700,c:INK}); });
+  return svg(190,'Rendimiento según la posición en la serie',o);
+}
+function head(R){ return '<tr><th></th>'+R.g.map(function(_,i){ return '<th>'+(R.S>5||W<500?'S':'Serie ')+(i+1)+'</th>'; }).join('')+'</tr>'; }
+function heat(R){
+  function col(v){ if(!isFinite(v)) return '#f1f1ee'; var k=Math.min(1,Math.abs(v)/12), c=v>0?[176,66,46]:[38,98,160]; return 'rgb('+c.map(function(x){ return Math.round(246+(x-246)*k*.75); }).join(',')+')'; }
+  return '<div class="ox"><table class="ht">'+head(R)+R.ex.map(function(X,e){ return '<tr><td class="n">'+q(X.name)+'</td>'+X.ser.map(function(z,i){ var v=R.dev[e][i]; return '<td style="background:'+col(v)+'"><b>'+pct(v)+'</b><small>'+(z.none?'sin hacer':z.part?'no superado':(R.S>5||W<500?'':'fue el ')+z.pos+'.º')+'</small></td>'; }).join('')+'</tr>'; }).join('')+'</table></div>';
+}
+function chFail(R){ var sm=R.S>5||W<500;
+  return '<div class="ox"><table class="ft">'+head(R)+R.ex.map(function(X){ return '<tr><td class="n">'+q(X.name)+'</td>'+X.ser.map(function(z){ return '<td>'+z.tries.map(function(a){ var ok=a.status==='completed', n=a.trials.length, m=a.summary&&a.summary.completedR;
+    return '<div class="fb"><i class="'+(ok?'ok':'ko')+'" style="width:'+(ok?100:Math.max(4,100*n/X.len))+'%"></i></div><span>'+(ok?(m!=null?'marca '+m:sm?'bien':'completado'):!n?(sm?'al inicio':'falla al empezar'):sm?n+(X.n?' de '+X.n:'.º'):'falla en el '+n+(X.n?' de '+X.n:''))+'</span>'; }).join('')+'</td>'; }).join('')+'</tr>'; }).join('')+'</table></div>';
+}
+function chLevel(R){
+  var x=function(c){ return 8+(W-16)*c/100; }, y=0, o='';
+  R.ex.forEach(function(X){ var l=X.lv, sm=W<500;
+    if(!l || !l.ok){ o+=T(0,y+18,q(X.name),{a:'start',s:14,w:700,c:INK})+T(W,y+18,!X.best?'Sin marca':!l?'Sin datos en el ranking':'Pocos datos: '+plur(l.N,'persona'),{a:'end',s:12}); y+=34; return; }
+    o+=T(0,y+18,q(X.name),{a:'start',s:14,w:700,c:INK})+'<text x="'+W+'" y="'+(y+18)+'" text-anchor="end" font-size="15" font-weight="700" fill="'+INK+'">Centil '+l.best+'<tspan font-size="12" font-weight="400" fill="'+G2+'">  '+(sm?'('+l.rank+' de '+(l.N+1)+')':'puesto '+l.rank+' de '+(l.N+1))+'</tspan></text>';
+    [0,25,50,75,100].forEach(function(c){ o+=Ln(x(c),y+30,x(c),y+46,c===50?'#999':'#cfcfca',1); });
+    o+=Ln(x(0),y+38,x(100),y+38,'#d4d4cf',6,'stroke-linecap="round"')+Ln(x(l.mean),y+38,x(l.best),y+38,RED,3)+'<circle cx="'+x(l.mean)+'" cy="'+(y+38)+'" r="6.5" fill="#fff" stroke="'+RED+'" stroke-width="2.5" data-tip="Su media: centil '+l.mean+'"/>'+dot(x(l.best),y+38,8.5,'Su mejor serie: centil '+l.best); y+=58; });
+  [0,25,50,75,100].forEach(function(c){ o+=T(c===0?0:c===100?W:x(c),y+8,c,{s:11,a:c===0?"start":c===100?"end":"middle"}); });
+  return svg(y+14,'Centil en cada ejercicio respecto al ranking',o);
+}
+
+/* ---------- textos ---------- */
+function sigs(l){ return l.filter(function(p){ return p.padj<ALFA; }).sort(function(a,b){ return a.padj-b.padj; }); }
+function ends(l,S,ch){ var p=sigs(l).filter(function(p){ return p.a===1 && p.b===S; })[0]; return p && (p.d>0)===(ch>0) ? p : null; }
+function nl(l){ return join(l.map(function(x){ return q(x.n); })); }
+function box(items,none){ return '<div class="df"><h4>Diferencias significativas</h4>'+(items.length?'<ul>'+items.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul>':'<p>'+none+'</p>')+'</div>'; }
+function few(l){ return 'No se puede comprobar: con '+plur(l.n,'respuesta')+' por serie hay muy pocos datos. Harían falta más ensayos.'; }
+function pairTxt(p,w,t){ w=p.d>0?w.more:w.less; return w.charAt(0).toUpperCase()+w.slice(1)+' en la serie '+p.b+' que en la '+p.a+': '+t+' <small>('+S0.pTxt(p.padj)+', efecto '+S0.effLabel(p.r)+')</small>'; }
+function chTxt(R){ return R.time&&!R.pu?'el tiempo '+(R.change>0?'sube':'baja'):'su resultado '+(R.change>0?'empeora':'mejora'); }
+function gTxt(R){
+  var b=R.g.map(function(g,i){ return {i:i+1,m:g.m}; }).filter(function(x){ return isFinite(x.m); }).sort(function(x,y){ return x.m-y.m; });
+  return '<p>La mejor serie fue la <b>'+b[0].i+'</b> ('+R.gf(b[0].m)+') y la peor, la <b>'+b[b.length-1].i+'</b> ('+R.gf(b[b.length-1].m)+'). De la primera a la última, '+chTxt(R)+' un '+dc1(Math.abs(R.change))+' %'+(ends(R.gp,R.S,R.change)?', un cambio que difícilmente se debe al azar.':', un cambio que puede deberse al azar.')+'</p>'
+    +box(sigs(R.gp).map(function(p){ return pairTxt(p,R,R.gf(R.g[p.a-1].m)+' → '+R.gf(R.g[p.b-1].m)); }),R.gp.few?few(R.gp):'No hay diferencias claras entre series: el nivel se mantiene.')
+    +(R.out.length?'<p class="nt">No '+(R.out.length>1?'entran':'entra')+' en esta media '+join(R.out.map(function(X){ return q(X.name); }))+', porque no '+(R.out.length>1?'miden':'mide')+' tiempo de reacción. '+(R.out.length>1?'Están':'Está')+' más abajo, por separado.</p>':'');
+}
+function exTxt(R,X){
+  if(!X.all.length) return '<p>No hay respuestas válidas en este ejercicio.</p>';
+  var fl=X.ser.reduce(function(t,z){ return t+z.fails.length; },0), np=X.ser.filter(function(z){ return z.part; }), cvs=fin(X.ser.map(function(z){ return z.v.length>2?S0.sd(z.v)/z.m:NaN; })), cv=100*mean(cvs);
+  var h='<p>'+X.W+' de '+X.f(X.m)+'. '+(X.best&&R.S>1?'Su mejor serie fue la '+X.best.s+' ('+X.fv(X.gv(X.best))+'). ':X.best&&X.mark?'Su resultado fue '+X.fv(X.gv(X.best))+'. ':'');
+  if(cvs.length && !X.err) h+='Sus respuestas son '+(cv<10?'muy regulares':cv<18?'bastante regulares':'irregulares')+': varían un '+Math.round(cv)+' % alrededor de la media. ';
+  if(X.in.t && X.in.t.p<ALFA) h+='Dentro del ejercicio acaba '+(X.in.b>X.in.a?X.more:X.less)+' de lo que empieza ('+X.f(X.in.a)+' → '+X.f(X.in.b)+', '+S0.pTxt(X.in.t.p)+'). ';
+  np.forEach(function(z){ var mx=Math.max.apply(null,z.fails.map(function(a){ return a.trials.length; })); h+='<b>No lo superó en la serie '+z.s+'</b>: '+plur(z.fails.length,'fallo')+'. Cuenta el intento que llegó más lejos, hasta el ensayo '+mx+(X.n?' de '+X.n:'')+'. '; });
+  if(fl && !np.length) h+=fl===1?'Tuvo que repetirlo una vez por fallo. ':'Tuvo que repetirlo '+fl+' veces por fallo. ';
+  if(isFinite(X.tr.m)) h+='En el entrenamiento hizo '+X.f(X.tr.m)+' de media'+(X.tr.fails?', con '+plur(X.tr.fails,'fallo'):'')+'. ';
+  if(X.lv && X.lv.ok) h+=(R.S>1?'Su mejor serie':'Su resultado')+' está en el <b>centil '+X.lv.best+'</b> (nivel '+band(X.lv.best)+') entre '+X.lv.N+' personas.';
+  return h+'</p>'+(R.S>1?box(sigs(X.pairs).map(function(p){ return pairTxt(p,X,X.f(X.ser[p.a-1].m)+' → '+X.f(X.ser[p.b-1].m)); }),X.pairs.few?few(X.pairs):'Ninguna entre series.'):'');
+}
+function inTxt(R){
+  var f=cat(R.dev.map(function(l,e){ return l.map(function(v,i){ return {e:e,s:i+1,v:v}; }); })).filter(function(x){ return isFinite(x.v); }).sort(function(a,b){ return a.v-b.v; }); if(!f.length) return '';
+  var a=f[0], b=f[f.length-1], last=R.dev.map(function(l,e){ return {n:R.ex[e].name,v:l[R.S-1]}; }), up=last.filter(function(x){ return x.v>2; }), dn=last.filter(function(x){ return x.v<-2; });
+  return '<p>Las cifras de un ejercicio no se pueden comparar con las de otro, porque unos son más difíciles. Por eso cada uno se compara <b>consigo mismo</b>. Su mejor momento fue '+q(R.ex[a.e].name)+' en la serie '+a.s+' ('+pct(a.v)+') y el peor, '+q(R.ex[b.e].name)+' en la serie '+b.s+' ('+pct(b.v)+'). '
+    +(up.length&&dn.length?'En la última serie no todo evoluciona igual: va peor de lo habitual en '+nl(up)+', y mejor en '+nl(dn)+'.':up.length?'En la última serie va peor de lo habitual en '+nl(up)+'.':dn.length?'En la última serie va mejor de lo habitual en '+nl(dn)+'.':'En la última serie todos están cerca de su nivel habitual.')+'</p>';
+}
+function posTxt(R){
+  if(!R.rot) return '<p>En esta sesión el orden fue siempre el mismo, así que no se puede saber si un resultado se debe al ejercicio o al lugar que ocupaba. Para verlo hay que usar el orden rotado.</p>';
+  var t=R.posT; if(!t) return '<p>Con estos datos no se puede comprobar: hacen falta al menos tres series completas con el orden rotado.</p>';
+  return '<p>'+(R.bal?'Cada ejercicio pasó por todas las posiciones el mismo número de veces':'Los ejercicios no pasaron por todas las posiciones las mismas veces, así que este dato es orientativo')+'. Ya está descontado lo que depende del ejercicio y de la serie, para ver solo lo que aporta el orden.</p>'
+    +box(R.posSig?['Del primer puesto al último, los ejercicios salen un '+dc1(Math.abs(t.d))+' % '+(t.d>0?'peor':'mejor')+' <small>('+S0.pTxt(t.p)+', efecto '+S0.effLabel(t.r)+')</small>']:[],'Ninguna: ir el primero o el último de la serie no cambia su rendimiento de forma clara.');
+}
+function top1(l){ return l.indexOf(Math.max.apply(null,l)); }
+function failTxt(R){
+  var F=R.F, me=top1(F.byE); if(!F.n) return '<p>Superó '+(R.K===1?'el ejercicio':'todos los ejercicios')+' a la primera.</p>';
+  return '<p>Superó a la primera '+F.first+' de los '+F.slots+' ejercicios. Falló '+plur(F.n,'intento')+' de '+F.tot+'. Como media, falla cuando lleva hecho el <b>'+Math.round(F.at)+' %</b> del ejercicio'+(F.at>60?': más bien hacia el final.':F.at<35?': más bien al principio.':'.')+'</p>'
+    +'<p>'+(R.K>1?'Donde más falla es en <b>'+q(R.ex[me].name)+'</b> ('+F.byE[me]+' de '+F.n+'). ':'')+(R.S>1?'Por series: '+join(F.byS.map(function(n,i){ return n+' en la '+(i+1); }))+'.':'')
+    +(F.np.length?' <b>Sin superar:</b> '+npTxt(R)+'.':'')+'</p>';
+}
+function npTxt(R){ return join(R.F.np.map(function(x){ return q(x.X.name)+(R.S>1?' en la serie '+x.z.s:''); })); }
+function lvs(R){ return R.ex.filter(function(X){ return X.lv && X.lv.ok; }).sort(function(a,b){ return b.lv.best-a.lv.best; }); }
+function md(X){ return X.mide?' ('+q(lc(X.mide))+')':''; }
+function lvTxt(R){ var l=lvs(R), a=l[0], b=l[l.length-1], all=R.ex.filter(function(X){ return X.lv; });
+  return (l.length?'<p>Un centil '+a.lv.best+' quiere decir que '+(R.S>1?'su mejor serie':'su resultado')+' supera la mejor marca del '+a.lv.best+' % de las personas del ranking. '+(l.length>1&&a.lv.best>b.lv.best?'Su punto más fuerte es <b>'+q(a.name)+'</b>'+md(a)+', con un nivel '+band(a.lv.best)+', y donde más margen tiene es en <b>'+q(b.name)+'</b>'+md(b)+', con un nivel '+band(b.lv.best)+'.':'Su nivel es '+band(a.lv.best)+'.')+'</p>':'<p>No hay suficientes personas en el ranking de estos modos para calcular un centil fiable (mínimo '+MIN_N+').</p>')
+    +(all.length?'<div class="ox"><table class="dt"><tr><th>Ejercicio</th>'+(R.S>1?'<th>Su mejor serie</th>':'')+'<th>Su media</th><th>Mejor del ranking</th><th>Personas</th></tr>'+all.map(function(X){ return '<tr><td>'+q(X.name)+'</td>'+(R.S>1?'<td><b>'+X.fv(X.lv.bv)+'</b></td>':'')+'<td>'+X.fv(X.lv.mv)+'</td><td>'+X.fv(X.lv.top)+'</td><td>'+X.lv.N+'</td></tr>'; }).join('')+'</table></div>':''); }
+function concl(R){
+  var c=R.change, sg=R.S>1&&Math.abs(c)>=1?ends(R.gp,R.S,c):null,   /* menos de un 1 % no es un cambio que merezca una conclusion */
+    l=[], F=R.F, lv=lvs(R), me=top1(F.byE);
+  function tot(a){ return a.reduce(function(x,y){ return x+y; },0); }
+  var early=tot(F.byS.slice(0,Math.floor(R.S/2))), late=tot(F.byS.slice(Math.ceil(R.S/2))), mF=R.S>1 && F.n>=3 && late>=2*Math.max(1,early), tm=R.time&&!R.pu;
+  if(R.S>1 && isFinite(c)){
+    if(sg && c>0) l.push([tm?'Pierde velocidad a lo largo de la sesión.':'Su rendimiento baja a lo largo de la sesión.','En la última serie es un '+dc1(c)+' % '+R.more+' que en la primera'+(mF?', y además falla más en la segunda mitad. Las dos cosas juntas son compatibles con cansancio o pérdida de concentración.':'. Es compatible con cansancio o pérdida de concentración.')]);
+    else if(sg) l.push(['Mejora a lo largo de la sesión.','En la última serie es un '+dc1(-c)+' % '+R.less+' que en la primera'+(mF?(tm?', pero falla más en la segunda mitad: gana velocidad y pierde precisión.':', pero falla más en la segunda mitad.'):'. Es compatible con aprendizaje o con que necesita tiempo para entrar en ritmo.')]);
+    else l.push([tm?'Mantiene la velocidad.':'Mantiene el nivel.',(R.gp.few?'Hay muy pocas respuestas para asegurar un cambio':'No hay un cambio claro')+' entre la primera y la última serie'+(mF?', aunque falla más en la segunda mitad.':'.')]);
+    var o=R.ex.map(function(X){ return {n:X.name,p:ends(X.pairs,R.S,X.ser[R.S-1].m-X.ser[0].m)}; }), up=o.filter(function(x){ return x.p&&x.p.d>0; }), dn=o.filter(function(x){ return x.p&&x.p.d<0; });
+    if(R.K>1 && up.length+dn.length && (up.length+dn.length<R.K || (up.length&&dn.length))) l.push(['El cambio no es igual en todos los ejercicios.',(up.length?'Empeora con claridad en '+nl(up):'')+(up.length&&dn.length?' y mejora en '+nl(dn):dn.length?'Mejora con claridad en '+nl(dn):'')+'.'+(up.length+dn.length<R.K?' En el resto no hay un cambio claro.':'')]);
+  }
+  if(F.np.length) l.push(['Se bloquea en '+npTxt(R)+'.',(R.K>1?q(R.ex[me].name)+' reúne '+F.byE[me]+' de los '+plur(F.n,'fallo'):'Tuvo '+plur(F.n,'fallo'))+(F.at>55?', casi siempre con el ejercicio avanzado: empieza bien y le cuesta sostenerlo.':F.at<35?', casi siempre al principio del ejercicio.':'.')]);
+  else if(F.n) l.push([F.n/F.tot>1/3?'Falla bastante, pero lo resuelve.':'Falla poco y lo resuelve.','Tuvo '+plur(F.n,'fallo')+' y acabó superando todos los ejercicios'+(R.K>1&&F.byE[me]>F.n/2&&F.n>2?'. La mayoría, en '+q(R.ex[me].name)+'.':'.')]);
+  else l.push(['Muy fiable.','No falló ningún intento.']);
+  if(R.posT) l.push(R.posSig?['El orden influye.','Los ejercicios le salen '+(R.posT.d>0?'peor':'mejor')+' cuando van al final de la serie.']:['No se ve efecto del orden.','Que un ejercicio vaya el primero o el último no explica sus resultados.']);
+  if(lv.length){ var m=Math.round(mean(lv.map(function(X){ return X.lv.best; }))), a=lv[0], b=lv[lv.length-1]; l.push(['Nivel '+band(m)+' respecto al ranking.',lv.length>1?'Centil medio '+m+'.'+(a.lv.best>b.lv.best?' Destaca en '+q(a.name)+' (centil '+a.lv.best+') y tiene más margen en '+q(b.name)+' (centil '+b.lv.best+').':''):'Centil '+a.lv.best+' en '+q(a.name)+md(a)+'.']); }
+  return l;
+}
+
+function report(ses, atts, o){
+  W=o.W||690;
+  var R=calc(ses,atts,o), P='', n=0, lv=lvs(R), K=R.K, S=R.S, nInt=atts.filter(function(a){ return a.status==='interrupted'; }).length;
+  var t0=Math.min.apply(null,fin(atts.map(function(a){ return a.tStart||NaN; }))), t1=Math.max.apply(null,fin(atts.map(function(a){ return a.tEnd||NaN; }))), min=Math.round((t1-t0)/60000), tr=atts.some(function(a){ return a.phase==='train'; });
+  if(!R.ex.some(function(X){ return X.all.length; })) return '<div class="inf"><p>Esta sesión no tiene todavía respuestas del test: no hay nada que analizar.</p></div>';
+  function h2(t){ n++; return '<h2><i>'+n+'</i>'+t+'</h2>'; }
+  function tile(v,t){ return '<div><b>'+v+'</b><span>'+t+'</span></div>'; }
+  function ib(h){ P+='<div class="ib">'+h+'</div>'; }
+  P+='<div class="cv"><div class="id"><div><small>Deportista</small><b>'+q(o.who)+'</b></div><div><small>Protocolo</small><b>'+q(ses.proto.name)+'</b></div><div><small>Fecha</small><b>'+q(o.fecha)+'</b></div></div>'
+    +(ses.obs?'<p><b>Observaciones:</b> '+q(ses.obs)+'</p>':'')
+    +'<h2>Qué se ha hecho</h2><p>La sesión tuvo <b>'+plur(S,'serie')+'</b> de <b>'+plur(K,'ejercicio')+'</b>'+(tr?', después de un entrenamiento previo':'')+'. '+(S>1?(K>1?'En todas las series se hicieron los mismos ejercicios'+(R.rot?', cambiando el orden en cada una para que el resultado no dependa de ir siempre el primero o el último':' y en el mismo orden'):'En todas se hizo el mismo ejercicio')+'. ':'')
+    +(R.max?'Cuando fallaba, repetía el ejercicio, hasta un máximo de '+plur(R.max,'intento')+'.':'Cuando fallaba, repetía el ejercicio.')+(min>0&&min<180?' Duró '+plur(min,'minuto')+'.':'')+'</p>'
+    +(R.missing||S<R.S0?'<p><b>La sesión no se terminó:</b> el informe solo cuenta lo que se llegó a hacer.</p>':'')
+    +'<div class="ox"><table class="pt"><tr><th>Ejercicio</th><th>Qué mide</th><th>En qué consiste</th></tr>'+R.ex.map(function(X){ var x=o.ex[X.e]; return '<tr><td><b>'+q(x.name)+'</b><small>'+q(x.mode)+'</small></td><td><b>'+q(x.mide)+'</b></td><td>'+q(x.hace)+'</td></tr>'; }).join('')+'</table></div>'
+    +'<h2>Los datos principales</h2><div class="tl">'+(R.pu?'':tile(R.gf(R.gm),R.time?(R.G[0].sec?'por vuelta, de media':'tiempo medio de la sesión'):'error medio de la sesión'))+(S>1?tile(pct(R.change),(R.time&&!R.pu?'de tiempo':'de cambio')+', de la primera a la última serie'):'')+tile((R.F.slots-R.F.np.length)+' de '+R.F.slots,'ejercicios superados')+(lv.length?tile(Math.round(mean(lv.map(function(X){ return X.lv.best; }))),lv.length>1?'centil medio en el ranking':'centil en el ranking'):'')+'</div>'
+    +'<h2>Conclusiones</h2><ol class="cl">'+concl(R).map(function(x){ return '<li><b>'+x[0]+'</b> '+x[1]+'</li>'; }).join('')+'</ol><p class="nt">A continuación están las gráficas y los datos en que se apoya cada conclusión.</p></div>';
+  if(K>1 && S>1){
+    ib(h2(R.out.length?'Los ejercicios de reacción juntos':'Todos los ejercicios juntos')+'<p class="cp">Cada punto es la media de '+(R.G.length===2?'los dos ejercicios':'los '+R.G.length+' ejercicios')+' en esa serie, todos con el mismo peso'+(R.pu?' y en % respecto a su nivel medio':'')+'. La barra es el margen de error (95 %). Más abajo, '+R.less+'.</p>'+chGlobal(R)+gTxt(R));
+    ib(h2('Los ejercicios dentro de cada serie')+'<p class="cp">Diferencia con su propia media: <span class="k b"></span>mejor <span class="k r"></span>peor.'+(R.S>5||W<500?' Debajo, el puesto que ocupó en la serie.':'')+'</p>'+heat(R)+inTxt(R));
+  }
+  var first=h2(K>1?'Ejercicio por ejercicio':'El ejercicio, serie a serie')+'<p class="cp">Cada punto es una respuesta, en el orden en que las dio. La línea negra es la media de la serie.'+(R.F.np.length?' Puntos huecos: ejercicio no superado.':'')+'</p>';
+  R.ex.forEach(function(X,i){ ib((i?'':first)+'<div class="ex"><h3>'+q(X.name)+(X.name.indexOf(X.mode)<0?' <small>'+q(X.mode)+'</small>':'')+'</h3>'+(X.mide?'<p class="cp">Mide: '+q(lc(X.mide))+'.'+(X.err?' Cuanto menor es el error, mejor.':'')+'</p>':'')+chEx(X)+exTxt(R,X)+'</div>'); });
+  ib(h2('Fallos')+'<p class="cp">Cada barra es un intento. Su largo indica hasta dónde llegó: <span class="k r2"></span>fallido <span class="k g"></span>completado.</p>'+chFail(R)+failTxt(R));
+  if(K>1 && S>1) ib(h2('¿Influye el orden?')+(R.posT?'<p class="cp">Cada punto es un ejercicio de una serie, colocado según el lugar en que se hizo. La línea negra es la media. Cero es su nivel habitual; por encima, peor.</p>'+chPos(R):'')+posTxt(R));
+  ib(h2('Nivel respecto al ranking')+(lv.length?'<p class="cp"><span class="k r2" style="border-radius:50%;margin-left:0"></span>'+(S>1?'su mejor serie <span class="k o"></span>su media en la sesión. ':'su resultado. ')+'Escala de 0 a 100: más a la derecha, mejor.</p>':'')+chLevel(R)+lvTxt(R));
+  ib(h2('Datos por serie')+'<div class="ox"><table class="dt"><tr><th>Media</th>'+R.g.map(function(_,i){ return '<th>'+(S>5||W<500?'S':'Serie ')+(i+1)+'</th>'; }).join('')+'<th>Sesión</th></tr>'+R.ex.map(function(X){ var u=X.sec?'s':X.err?'ms de error':'ms'; return '<tr><td>'+q(X.name)+' <small>'+u+'</small></td>'+X.ser.map(function(z){ var d=S0.sd(z.v); return '<td>'+X.f0(z.m)+(z.part?'*':'')+(isFinite(d)?' <small>± '+X.f0(d)+'</small>':'')+(z.mark!=null?'<small class="bl">marca '+z.mark+'</small>':'')+'</td>'; }).join('')+'<td><b>'+X.f0(X.m)+'</b></td></tr>'; }).join('')
+    +(K>1&&S>1&&!R.pu?'<tr class="t"><td><b>Juntos, mismo peso</b></td>'+R.g.map(function(g){ return '<td><b>'+Math.round(g.m)+'</b></td>'; }).join('')+'<td><b>'+Math.round(R.gm)+'</b></td></tr>':'')+'</table></div><p class="nt">± desviación típica.'+(K>1&&S>1&&!R.pu?' «Mismo peso»: cada ejercicio cuenta igual; si no, mandaría el más lento.':'')+(R.F.np.length?' * No superado: cuenta el intento que llegó más lejos.':'')+(nInt?' '+(nInt===1?'Un intento interrumpido no cuenta.':nInt+' intentos interrumpidos no cuentan.'):'')+'</p>');
+  ib('<h2>Cómo leer este informe</h2><p class="nt">Los tiempos son de las respuestas correctas. Una diferencia es significativa cuando es poco probable que se deba al azar (p &lt; 0,05). Entre series se usa la prueba de Wilcoxon, corregida por el número de comparaciones (Holm); para el orden, una regresión con una cifra por ejercicio y serie. El centil compara '+(S>1?'su mejor serie':'su resultado')+' con la mejor marca de cada persona en el ranking del mismo ejercicio y modo'+(o.refDate?' (ranking consultado el '+q(o.refDate)+')':'')+'; con menos de '+MIN_N+' personas no se calcula. Son los datos de una persona en una sola sesión: orientan su trabajo, pero no se pueden generalizar.</p>'
+    +(o.firma?'<div class="fi"><img alt="Firma" src="'+q(o.firma.img)+'"><b>'+q(o.firma.nombre)+'</b><span>Para cualquier aclaración: '+q(o.firma.mail)+'</span></div>':''));
+  return '<div class="inf">'+P.replace(/(\d|<\/b>) (%|ms|s)\b/g,'$1 $2').replace(/(\d) %/g,'$1 %')+'</div>';
+}
+var API={report:report,calc:calc,concl:concl};
+if(typeof module!=='undefined' && module.exports) module.exports=API; else root.LABINF=API;
+})(typeof window!=='undefined'?window:this);
+</script>
+<!-- /RDS LAB INFORME -->
 <script>
 /* ===================== LAB (2026-12-11, paso 3 del BRIEF-rds-lab.md) =====================
    Pestana de investigacion: protocolos (huecos app + modo, series, orden fijo/rotado, entrenamiento) y preparar sesion.
@@ -2733,7 +3015,7 @@ var LAB_APPS=[
            {k:'n',label:'Bolas',def:'15',items:[['15','15 bolas'],['30','30 bolas'],['50','50 bolas']]} ],
     fix:function(c){ if(c.mo==='limite') c.n='30'; return c; },
     blocked:function(c,k,v){ return k==='n' && c.mo==='limite' && v!=='30'; } },
-  { slug:'rds-pointtopoint-test', name:'Point to Point', ready:true,
+  { slug:'rds-pointtopoint-test', name:'Point to Point', ready:true, noRT:true,   /* tiempo del recorrido entero, no tiempo de reaccion: fuera de la media global del informe */
     opts:[ {k:'mo',label:'Modo',def:'normal',items:[['normal','Normal (15 recorridos, 4x4)'],['extremo','Extremo (15 recorridos, 5x5)'],['limite','Límite (30 s, 10x10)']]} ] },
   { slug:'rds-schulte-test', name:'Schulte Perception', ready:true,
     opts:[ {k:'mo',label:'Modo',def:'normal',items:[['normal','Normal'],['extremo','Extremo'],['limite','Límite']]},
@@ -2802,6 +3084,81 @@ var LAB_APPS=[
 /* el resto de apps de la suite salen en la lista, apagadas, hasta que tengan su adaptador (paso 9) */
 APPS.forEach(function(a){ if(a.slug!=='rds-reactiontenis-test' && !LAB_APPS.some(function(x){ return x.slug===a.slug; })) LAB_APPS.push({slug:a.slug, name:a.name, ready:false, opts:[]}); });   /* Tenis: fuera de Lab (decision de Roberto) */
 (function(){ function ix(x){ for(var i=0;i<APPS.length;i++) if(APPS[i].slug===x.slug) return i; return 99; } LAB_APPS.sort(function(a,b){ return ix(a)-ix(b); }); })();   /* mismo orden que la pestana Apps */
+/* Que mide y en que consiste cada ejercicio (informe, 14-dic-2026). [capacidad, descripcion]; segun el modo cuando cambia lo que exige */
+function queMide(e){
+  var c=e.cfg||{}, lim=c.mo==='limite'||c.mo==='lim', dos=/2/.test(c.p||''), up=/^release/.test(c.p||'');
+  switch(e.app){
+    case 'rds-reaction-test':
+      if(c.mo==='gonogo') return ['Velocidad de reacción y control de impulsos','Responder cuanto antes a la señal roja y frenarse ante la amarilla.'];
+      if(c.mo==='distractor') return ['Velocidad de reacción y atención selectiva','Responder cuanto antes a la señal sin dejarse llevar por los distractores.'];
+      if(dos) return ['Velocidad de reacción con elección',(up?'Levantar el dedo':'Pulsar')+' cuanto antes en el lado que indica la señal.'];
+      return ['Velocidad de reacción simple',(up?'Levantar el dedo':'Pulsar')+' cuanto antes al aparecer una señal'+(c.snd==='1'?' visual y sonora.':' visual.')+(lim?' El tiempo permitido es cada vez menor.':'')];
+    case 'rds-processing-test': return ['Velocidad de procesamiento y toma de decisiones','Entender la señal y elegir la respuesta que corresponde.'];
+    case 'rds-processing2-test': return ['Velocidad de procesamiento y cambio de respuesta','Dar a cada señal su respuesta: uno, dos o tres toques, dos dedos o deslizar.'];
+    case 'rds-processing3-test': return ['Velocidad de procesamiento y comparación visual','Comparar tres cuadrados y elegir el que pide la banda.'];
+    case 'rds-perception-test': return ['Capacidad perceptiva: búsqueda visual','Encontrar en la rejilla el símbolo que se pide.'];
+    case 'rds-perception2-test': return ['Capacidad perceptiva: discriminación visual','Encontrar las dos teclas iguales de un teclado.'];
+    case 'rds-schulte-test': return ['Capacidad perceptiva: atención y campo visual',c.ord==='ran'&&!lim?'Localizar en la tabla los números que se van pidiendo.':'Localizar en la tabla todos los números en orden.'];
+    case 'rds-pointtopoint-test': return ['Planificación y coordinación óculo-manual','Unir los puntos de un recorrido sin levantar el dedo.'];
+    case 'rds-ballcoordination-test': return ['Coordinación espacio-temporal','Interceptar una bola en movimiento, rápido y en el centro.'];
+    case 'rds-900coordination-test': return ['Coordinación espacio-temporal: anticipación','Parar un movimiento justo en el objetivo. Mide el error, no la rapidez.'];
+    case 'rds-lightsreaction-test': return ['Velocidad de reacción y localización visual','Localizar la luz que se enciende y tocarla cuanto antes.'];
+    case 'rds-squares-test': return ['Velocidad de reacción y atención dividida','Tocar los cuadrados que se acortan antes de que se escapen.'];
+    case 'rds-memorycards-test': return ['Memoria visual a corto plazo','Memorizar una serie de cartas y repetirla.'];
+    case 'rds-memorytouch-test': return ['Memoria de trabajo','Recordar qué gesto corresponde a cada casilla y hacerlo.'];
+    case 'rds-reactiontrial-test': return ['Velocidad de reacción y coordinación de los dedos','Llevar los dedos a los cuadrados marcados sin perder el apoyo.'];
+    case 'rds-reactionkarate-test': return ['Velocidad de reacción en situación de combate',c.mo==='atk'?'Ver el hueco del rival y atacar cuanto antes.':c.mo==='cmb'?'Responder a los ataques del rival durante un combate.':'Ver el ataque del rival y defenderlo cuanto antes.'];
+    case 'rds-circuit-test': return ['Coordinación óculo-manual y precisión','Recorrer un circuito con el dedo sin salirse, en el menor tiempo.'];
+  }
+  return ['',''];
+}
+/* Con que ranking se compara cada ejercicio: coleccion, filtro, campo y sentido. by = que cifra de Lab se compara (media, suma o marca). null = no comparable */
+function rankRule(e){
+  var c=e.cfg||{}, lim=c.mo==='limite', A={f:'avg',better:'lower',by:'avg'}, M={f:'ensayos',better:'higher',by:'mark'};
+  function o(b,col,m,f){ return {col:'scores_'+col,match:m,f:f||b.f,better:b.better,by:b.by}; }
+  switch(e.app){
+    case 'rds-reaction-test': return o(lim?M:A,'reaction_'+c.n+'_'+c.mo+'_'+c.p+'_'+(c.snd==='1'?'sound':'nosound'),null,lim?'completed':'avg');
+    case 'rds-processing-test': return o(lim?M:A,'processing',{mode:c.mo,stim:c.st,total:+c.n});
+    case 'rds-processing2-test': return c.st==='dinamico'?o(M,'processing2',{mode:c.mo,stim:c.st,total:+c.n}):o(A,'processing2',{mode:c.mo,stim:c.st,total:+c.n});
+    case 'rds-processing3-test': return o(lim?M:A,'processing3',{mode:c.mo,stim:'cambia',total:+c.n});
+    case 'rds-perception-test': return o(lim?M:A,'perception',{mode:c.mo,stim:c.st,total:+c.n});
+    case 'rds-perception2-test': return o(lim?M:A,'perception2',{mode:c.mo,stim:c.st,total:lim?'0':String(c.n)});
+    case 'rds-schulte-test': return o(lim?M:A,'schulte',{mode:c.mo,stim:lim?'B':c.ord,total:lim?'10x10':c.g});
+    case 'rds-pointtopoint-test': return o(lim?M:A,'pointtopoint',{mode:c.mo,stim:'std',total:lim?'30':'15'});
+    case 'rds-ballcoordination-test': return lim?o(M,'ballcoordination',{mode:'limite',count:0,penaliza:false},'trials'):o(A,'ballcoordination',{mode:c.mo,count:+c.n,penaliza:true},'avgRT');
+    case 'rds-900coordination-test': return o(M,'900coordination',{mode:c.mo,stim:'a',total:'a'});
+    case 'rds-lightsreaction-test': return o(lim?M:A,'lights',{mode:c.mo,stim:c.st,total:+c.n});
+    case 'rds-squares-test': return o(lim?M:A,'squares',{mode:c.mo,stim:c.st,total:lim?'0':c.n});
+    case 'rds-memorycards-test': return lim?null:o(M,'memorycards',{modo:c.mo},'cards');
+    case 'rds-memorytouch-test': return o(M,'memorytouch',{mode:c.mo,stim:'a',total:'a'});
+    case 'rds-reactiontrial-test': return o(A,'reactiontrial',{s1:c.mo,s2:c.n,s3:c.ri});
+    case 'rds-reactionkarate-test': return c.mo==='cmb'?null:o(M,'reactionkarate',{s1:c.mo,s2:c.n,s3:'paus'},'def');
+    case 'rds-circuit-test': return {col:'scores_circuit',match:{s1:c.mo,s2:c.ci,s3:c.la},f:'avg',better:'lower',by:'sum'};
+  }
+  return null;
+}
+/* Rankings desde los JSON publicos (0 lecturas de Firestore). Se guarda en el dispositivo solo la mejor marca de cada codigo, para tener centil sin red */
+var RANK_BASE=(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'/rds-rankings-data/data/':'https://rdsk27.github.io/rds-rankings-data/data/'), RANK_KEY='rds_lab_refs', rankMem={};
+function rankDocs(col){
+  if(!rankMem[col]){ var ac=window.AbortController?new AbortController():null, t=setTimeout(function(){ if(ac) ac.abort(); }, 8000);
+    rankMem[col]=fetch(RANK_BASE+col+'.json',{cache:'no-cache',signal:ac?ac.signal:undefined}).then(function(x){ if(!x.ok) throw new Error('json'); return x.json(); }).then(function(j){ clearTimeout(t); return j.docs||[]; });
+    rankMem[col].catch(function(){ clearTimeout(t); delete rankMem[col]; }); }
+  return rankMem[col];
+}
+function loadRefs(s){
+  var sv={}, own=String((s.athlete.ini||'')+'-'+(s.athlete.dep||'')).toUpperCase(), date=0; try{ sv=JSON.parse(localStorage.getItem(RANK_KEY)||'{}')||{}; }catch(e){}
+  return Promise.all(s.proto.ex.map(function(e){
+    var u=rankRule(e); if(!u) return null; var k=u.col+JSON.stringify(u.match||'')+u.f;
+    return rankDocs(u.col).then(function(docs){
+      var by={}; docs.forEach(function(d){ for(var m in (u.match||{})) if(d[m]!==u.match[m]) return; var v=d[u.f], n=String(d.name||'').trim().toUpperCase(); if(!n || v==null || !isFinite(v)) return; v=+v; if(u.better==='lower' && v<=0) return;
+        if(by[n]==null || (u.better==='lower'?v<by[n]:v>by[n])) by[n]=v; });
+      sv[k]={t:Date.now(), by:by};
+    }).catch(function(){}).then(function(){
+      var c=sv[k]; if(!c) return null; date=Math.max(date,c.t);
+      return { better:u.better, by:u.by, vals:Object.keys(c.by).filter(function(n){ return n!==own; }).map(function(n){ return c.by[n]; }).sort(function(a,b){ return u.better==='lower'?a-b:b-a; }) };
+    });
+  })).then(function(refs){ try{ localStorage.setItem(RANK_KEY,JSON.stringify(sv)); }catch(e){} var d=date?new Date(date):null; return { refs:refs, date:d?d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear():'' }; });
+}
 var COLORS=['#A23A29','#1f5fa8','#2e7d32','#8e44ad','#d07a00','#00838f','#5d4037','#c2185b'];
 var KEY='rds_lab_protocols';
 function appBy(slug){ return LAB_APPS.filter(function(a){ return a.slug===slug; })[0]; }
@@ -2814,7 +3171,9 @@ function store(){ try{ localStorage.setItem(KEY, JSON.stringify(PROTOS)); }catch
 /* Orden de cada serie: fijo = el definido; rotado = cuadrado latino ciclico (la serie s empieza por el ejercicio s+1) */
 function seriesOrder(k, s, rot){ var out=[], j, i; for(j=0;j<s;j++){ var r=[]; for(i=0;i<k;i++) r.push(rot?((i+j)%k):i); out.push(r); } return out; }
 function plur(n,w){ return n+' '+w+(n===1?'':'s'); }
-function meta(p){ return plur(p.ex.length,'ejercicio')+' · '+plur(p.series,'serie')+' · '+(p.series>1?(p.order==='rot'?'orden rotado':'orden fijo')+' · ':'')+(p.training?'con entrenamiento':'sin entrenamiento'); }
+function meta(p){ return plur(p.ex.length,'ejercicio')+' · '+plur(p.series,'serie')+' · '+(p.series>1?(p.order==='rot'?'orden rotado':'orden fijo')+' · ':'')+(p.training?'con entrenamiento':'sin entrenamiento')+' · '+(maxF(p)?'máx. '+maxF(p)+' intentos':'sin límite de intentos'); }
+/* Intentos por ejercicio (14-dic-2026, pedido por Roberto): a los N fallos queda como "no superado", se guarda y se sigue. 0 = sin limite; protocolos antiguos = 3 */
+function maxF(p){ return p.maxFails==null?3:+p.maxFails; }
 var PROTOS=load(), EDIT=null, SES=null;
 function P(){ return document.getElementById('panel-lab'); }
 function scroller(){ return document.querySelector('main'); }
@@ -2844,7 +3203,7 @@ function del(i){ if(!confirm('¿Borrar el protocolo «'+PROTOS[i].name+'»? Las 
 
 /* ---------- Editor de protocolo ---------- */
 function edit(i){
-  EDIT = (i<0) ? { idx:-1, open:0, p:{ id:'p'+Date.now(), created:Date.now(), name:'', series:1, order:'fix', training:true, ex:[{app:'rds-reaction-test', cfg:defCfg(appBy('rds-reaction-test'))}] } }
+  EDIT = (i<0) ? { idx:-1, open:0, p:{ id:'p'+Date.now(), created:Date.now(), name:'', series:1, order:'fix', training:true, maxFails:3, ex:[{app:'rds-reaction-test', cfg:defCfg(appBy('rds-reaction-test'))}] } }
                : { idx:i, open:-1, p:JSON.parse(JSON.stringify(PROTOS[i])) };
   rEdit(false);
 }
@@ -2872,6 +3231,8 @@ function rEdit(keep){
   if(p.series>1) h+='<label class="lb">Orden entre series</label><div class="lab-seg2"><button'+(p.order==='fix'?' class="on"':'')+' onclick="LAB.set(\'order\',\'fix\')">Fijo</button><button'+(p.order==='rot'?' class="on"':'')+' onclick="LAB.set(\'order\',\'rot\')">Rotado</button></div>';
   if(p.series>1) h+='<div class="lab-note">'+(p.order==='rot'?'Rotado: cada serie empieza por un ejercicio distinto (cuadrado latino), para poder ver el efecto de la posición.':'Fijo: todas las series siguen el orden de arriba.')+'</div>';
   if(p.order==='rot' && p.series>1 && p.series<k) h+='<div class="lab-warn">Con '+p.series+' series y '+k+' ejercicios, no todos los ejercicios pasan por todas las posiciones. Para que cada uno vaya una vez en cada puesto hacen falta tantas series como ejercicios.</div>';
+  h+='<label class="lb">Intentos por ejercicio</label><div class="lab-seg2">'+[[2,'2'],[3,'3'],[5,'5'],[0,'Sin límite']].map(function(x){ return '<button'+(maxF(p)===x[0]?' class="on"':'')+' onclick="LAB.set(\'maxFails\','+x[0]+')">'+x[1]+'</button>'; }).join('')+'</div>';
+  h+='<div class="lab-note">'+(maxF(p)?'Si los falla todos, el ejercicio queda como no superado y se pasa al siguiente.':'Se repite hasta que lo supere. Si se bloquea, la sesión no avanza.')+'</div>';
   h+='<label class="lb">Fase de entrenamiento al inicio</label><div class="lab-seg2"><button'+(p.training?' class="on"':'')+' onclick="LAB.set(\'training\',true)">Sí</button><button'+(!p.training?' class="on"':'')+' onclick="LAB.set(\'training\',false)">No</button></div>';
   h+='<div class="lab-note">'+(p.training?'Bloque libre antes del test (Anterior / Repetir / Siguiente). Se pasa al test con «Empezar test».':'La sesión empieza directamente por la serie 1 del test.')+'</div>';
   var ord=seriesOrder(k,p.series,p.order==='rot');
@@ -2976,9 +3337,11 @@ function fillSessions(){
     if(!done.length) hs='<div class="lab-note">Todavía no hay sesiones terminadas en este dispositivo.</div>';
     var noExp=list.filter(function(s){ return s.status==='done' && !s.exportedAt; }).length;
     if(noExp) hs+='<div class="lab-warn">'+noExp+(noExp===1?' sesión terminada sin exportar':' sesiones terminadas sin exportar')+'. Los datos solo están en este dispositivo: expórtalos para no perderlos.</div>';
-    done.forEach(function(s){ hs+='<div class="lab-pcard"><h3>'+q(who(s))+'</h3><div class="meta">'+q(s.proto.name)+' · '+fdate(s.createdAt)+' · '+(s.status==='done'?'terminada':'incompleta')
+    done.forEach(function(s){ hs+='<div class="lab-pcard"><h3>'+q(who(s))+'</h3><div class="meta">'+q(s.proto.name)+' · '+fdate(s.createdAt)+' · '+(s.status==='done'?'terminada':'incompleta')+(s.importedAt?' · importada':'')
       +' · '+(s.exportedAt?'exportada '+fdate(s.exportedAt):'<b style="color:var(--rojo)">sin exportar</b>')+'</div>'
       +'<div class="acts"><button class="use" onclick="LAB.results(\''+q(s.id)+'\')">Resultados</button><button onclick="LAB.exp(\''+q(s.id)+'\',\'csv\')">CSV</button><button onclick="LAB.exp(\''+q(s.id)+'\',\'json\')">JSON</button></div></div>'; });
+    hs+='<div class="lab-pcard"><h3>Importar sesiones o firma</h3><div class="meta">Abre un CSV o JSON exportado desde Lab, en este u otro dispositivo, y tendrás aquí su informe. Se pueden elegir varios a la vez.</div>'+(firma()?'':'<div class="meta"><b>Falta la firma.</b> Para que los informes salgan firmados en este dispositivo, abre aquí una vez el archivo de tu firma.</div>')+(impMsg?'<div class="lab-warn">'+q(impMsg)+'</div>':'')
+      +'<div class="acts"><button onclick="this.nextElementSibling.click()">Elegir archivos</button><input type="file" multiple style="display:none" onchange="LAB.imp(this)"></div></div>'; impMsg='';
     if(list.length) hs+='<div class="lab-pcard"><h3>Todas las sesiones de este dispositivo</h3><div class="meta">Un solo archivo con todo (también las sin terminar), para copia de seguridad o para juntar con otros iPads.</div>'
       +'<div class="acts"><button onclick="LAB.expAll(\'csv\')">CSV de todo</button><button onclick="LAB.expAll(\'json\')">JSON de todo</button></div></div>';
     var a=document.getElementById('labPend'), b=document.getElementById('labSes');
@@ -2988,7 +3351,7 @@ function fillSessions(){
 
 /* Empezar sesion (desde Preparar sesion) */
 function start(){
-  var s=SES, p=JSON.parse(JSON.stringify(s.p)), now=Date.now();
+  var s=SES, p=JSON.parse(JSON.stringify(s.p)), now=Date.now(); p.maxFails=maxF(p);
   var ses={ id:'L'+now.toString(36)+Math.random().toString(36).slice(2,6), v:1, protoId:p.id, proto:p,
     athlete:{ ini:s.ini, dep:s.dep, show:s.show, nombre:s.show==='name'?s.nombre.trim():'', apellidos:s.show==='name'?s.apellidos.trim():'' },
     fecha:s.fecha, obs:s.obs, device:devId(), ua:navigator.userAgent, t0:now, createdAt:now, status:'running',
@@ -3018,6 +3381,7 @@ function K(){ return R.ses.proto.ex.length; }
 function pos(){ var s=R.ses; if(s.phase==='train') return { phase:'train', exIdx:s.train.idx, serie:null, pos:null };
   return { phase:'test', exIdx:s.orders[s.test.s][s.test.pos], serie:s.test.s+1, pos:s.test.pos+1 }; }
 function attsFor(phase, exIdx, serie){ return R.atts.filter(function(a){ return a.phase===phase && a.exIdx===exIdx && a.serie===serie && a.status!=='interrupted'; }); }
+function nFails(p){ return attsFor(p.phase, p.exIdx, p.serie).filter(function(a){ return a.status==='failed'; }).length; }
 function attemptN(p){ return attsFor(p.phase, p.exIdx, p.serie).length+1; }
 function title(){ var s=R.ses, p=pos();
   el('lrTitle').textContent = s.phase==='train' ? 'Entrenamiento · ejercicio '+(p.exIdx+1)+' de '+K() : 'Serie '+p.serie+' de '+s.proto.series+' · ejercicio '+p.pos+' de '+K(); }
@@ -3033,9 +3397,10 @@ function grid(now){
     var mt=(appBy(ex.app)||{}).metric;
     function cell(phase, serie, ord){
       var at=attsFor(phase,i,serie), okA=at.filter(function(a){ return a.status==='completed'; }), a=phase==='train'?okA[okA.length-1]:okA[0], sm=a&&a.summary,
-          fl=at.filter(function(x){ return x.status==='failed'; }).length, on=now && now.phase===phase && now.exIdx===i && now.serie===serie, t='';
+          fl=at.filter(function(x){ return x.status==='failed'; }).length, out=at.some(function(x){ return x.out; }), on=now && now.phase===phase && now.exIdx===i && now.serie===serie, t='';
       if(sm) t='<b>'+(sm.avg!=null?uv(sm.avg,mt):'hecho')+'</b>'+(sm.completedR!=null?'<span class="mk">marca '+sm.completedR+'</span>':'');
       else if(on) t='<b>Ahora</b>';
+      else if(out) t='<span class="ko">No superado</span>';
       else t='<span class="mk">'+(ord?ord+'º':'–')+'</span>';
       return '<td class="'+(on?'on':sm?'done':'')+'">'+t+(fl?'<span class="ko">'+fl+' fallo'+(fl>1?'s':'')+'</span>':'')+'</td>';
     }
@@ -3050,13 +3415,15 @@ function lastBox(){
   var a=R.last; if(!a) return '';
   var ok=a.status==='completed', sm=a.summary||{}, ap=appBy(a.app)||{}, mt=ap.metric||{}, w;
   if(ok) w='Completado'+(sm.avg!=null?(mt.err?' · error medio ':' · media ')+uv(sm.avg,mt):'')+(a.reason==='limit'?' · límite en el ensayo '+(sm.completedR||'?'):(a.reason?' · '+(LIM_TXT[a.reason]||FAIL_TXT[a.reason]||a.reason):'')+(sm.score?' · '+sm.score:sm.completedR!=null?' · marca '+sm.completedR:''));
-  else w='Fallido · '+(FAIL_TXT[a.reason]||a.reason||'')+' · hay que repetirlo';
-  return '<div class="lr-last '+(ok?'ok':'ko')+'"><b>'+q(ap.name||a.app)+'</b> · '+q(w)+'</div>';
+  else { var mx=maxF(R.ses.proto), nf=nFails(a), left=mx-nf, i, dots='';
+    w='Fallido · '+(FAIL_TXT[a.reason]||a.reason||'')+(a.out?'':!mx?' · hay que repetirlo':'');
+    if(mx){ for(i=0;i<mx;i++) dots+='<i'+(i<nf?' class="x"':'')+'></i>'; dots='<div class="lr-dots">'+dots+'</div>'+(a.out?'<b>'+(mx===3?'Tres':mx===2?'Dos':mx===5?'Cinco':mx)+' intentos hechos.</b>'+(R.ses.phase==='done'?'':a.phase==='train'&&a.exIdx===K()-1?' Puedes empezar el test.':' Seguimos con el siguiente.'):'<b>'+(left===1?'Queda 1 intento':'Quedan '+left+' intentos')+'</b>'); } }
+  return '<div class="lr-last '+(ok?'ok':'ko')+'"><b>'+q(ap.name||a.app)+'</b> · '+q(w)+(dots||'')+'</div>';
 }
 function vBoard(){
   dropFrame(); R.cur=null; title();
   var s=R.ses, p=pos(), ex=s.proto.ex[p.exIdx], a=appBy(ex.app), n=attemptN(p), tr=s.phase==='train', r=R, tok=++R.tok;
-  var fail=!!R.last && R.last.status==='failed' && R.last.phase===p.phase && R.last.exIdx===p.exIdx && R.last.serie===p.serie;
+  var fail=!!R.last && R.last.status==='failed' && R.last.phase===p.phase && R.last.exIdx===p.exIdx && R.last.serie===p.serie && !R.last.out;
   R.goTxt=(fail||(tr&&n>1))?'Repetir ejercicio':(R.last||R.serDone)&&!tr?(p.pos===1?'Empezar serie '+p.serie:'Siguiente ejercicio'):tr&&R.last?'Siguiente ejercicio':'Empezar';
   var h='<div class="lr-wait">'+(R.note?'<div class="lr-msg">'+q(R.note)+'</div>':'')+lastBox()
     +(R.serDone?'<div class="lr-exn">Serie '+R.serDone+' terminada</div>':'')
@@ -3152,8 +3519,9 @@ function record(c, status, reason, extra){
 function endAttempt(m){
   var s=R.ses, r=R, ok=m.status==='completed', a=record(R.cur, m.status, m.reason, {t:m.t, summary:m.summary, trials:m.trials, dur:m.dur});
   R.atts.push(a); R.last=a; R.cur=null; s.current=null; s.lastEndAt=m.t;
+  if(!ok && maxF(s.proto) && nFails(a)>=maxF(s.proto)) a.out=true;   /* no superado: no se repite mas */
   /* la sesion ya apunta al paso siguiente: si se cierra aqui, se continua por donde toca */
-  if(ok){
+  if(ok || a.out){
     if(s.phase==='train'){ if(s.train.idx<K()-1) s.train.idx++; }
     else if(s.test.pos<K()-1) s.test.pos++;
     else { R.serDone=s.test.s+1; if(s.test.s<s.proto.series-1) s.test={s:s.test.s+1,pos:0}; else { s.phase='done'; s.status='done'; s.endedAt=Date.now(); } }
@@ -3230,7 +3598,7 @@ function resume(id){
     var last=s.interruptions[s.interruptions.length-1];
     if(last && !last.resumedAt){ last.resumedAt=now; last.dur=now-last.at; }
     else s.interruptions.push({at:s.updatedAt, resumedAt:now, dur:now-s.updatedAt, kind:'cierre'});
-    s.status='running';
+    s.status='running'; s.proto.maxFails=maxF(s.proto);
     p.then(function(){ return putSes(s); }).then(function(){ openRun(s, atts); });
   });
 }
@@ -3240,7 +3608,7 @@ function resume(id){
    y BOM UTF-8 para que Excel en espanol lo abra bien. JSON: las sesiones completas con todos sus intentos y ensayos. */
 var CSV_COLS=['sesion','dispositivo','protocolo_id','protocolo','fecha','inicio_sesion','deportista_codigo','deportista_nombre',
   'fase','serie','posicion','ejercicio','app','modo','modo_cfg','intento_id','intento_n','intento_estado','motivo','intento_inicio_s',
-  'intento_dur_ms','pausa_previa_ms','intento_media_ms','intento_mejor_ms','intento_peor_ms','rondas_limite','ranking',
+  'intento_dur_ms','pausa_previa_ms','intento_media_ms','intento_mejor_ms','intento_peor_ms','rondas_limite','ranking','no_superado','intentos_max','observaciones',
   'ensayo','ensayo_n_serie','ensayo_n_sesion','ensayo_tipo','ensayo_ok','ensayo_error','ensayo_tr_ms','ensayo_limite_ms','ensayo_pasado',
   'ensayo_t_intento_ms','ensayo_t_sesion_ms'];
 var EST={completed:'completado', failed:'fallido', interrupted:'interrumpido'};
@@ -3254,7 +3622,7 @@ function csvRows(s, atts){
     var base=[s.id, s.device, s.protoId, s.proto.name, s.fecha, iso(s.t0), (A.ini||'')+'-'+(A.dep||''), (A.show==='name'?((A.nombre||'')+' '+(A.apellidos||'')).trim():''),
       a.phase==='train'?'entrenamiento':'test', a.serie, a.pos, 'E'+(a.exIdx+1), ap?ap.name:a.app, modeTxt({app:a.app,cfg:a.cfg||ex.cfg}),
       Object.keys(a.cfg||{}).map(function(k){ return k+'='+a.cfg[k]; }).join('|'), a.aid, a.attemptN, EST[a.status]||a.status, a.reason,
-      a.tSession!=null?(a.tSession/1000).toFixed(1):'', a.dur, a.pauseBefore, sm.avg, sm.best, sm.worst, sm.completedR, a.rank];
+      a.tSession!=null?(a.tSession/1000).toFixed(1):'', a.dur, a.pauseBefore, sm.avg, sm.best, sm.worst, sm.completedR, a.rank, a.out?1:'', s.proto.maxFails==null?'':s.proto.maxFails, s.obs||''];
     var tr=a.trials||[];
     if(!tr.length){ rows.push(base.concat(new Array(11).join(',').split(','))); return; }
     tr.forEach(function(t){
@@ -3292,65 +3660,72 @@ function exportSessions(list, kind, name){
     return Promise.all(list.map(function(s){ return getSes(s.id).then(function(x){ if(x){ x.exportedAt=now; return tx('sessions','readwrite',function(st){ return st.put(x); }); } }); }));
   }).then(function(){ if(!R) fillSessions(); }, function(e){ alert('No se ha podido exportar: '+(e&&e.message||e)); });
 }
+/* ==================== IMPORTAR (14-dic-2026): CSV o JSON exportados por Lab, de este u otro dispositivo ====================
+   Se reconstruye la sesion completa y queda en este dispositivo como las demas (informe, PDF y exportar). No toca internet ni el ranking.
+   El CSV se lee por el nombre de las columnas y admite ; , o tabulador y coma decimal (por si se guardo desde Excel). */
+function csvParse(t){
+  t=String(t).replace(/^\uFEFF/,''); var l1=t.split(/\r?\n/,1)[0], sep=[';','\t',','].sort(function(a,b){ return l1.split(b).length-l1.split(a).length; })[0], out=[], row=[], c='', qt=false, i, ch;
+  for(i=0;i<t.length;i++){ ch=t[i];
+    if(qt){ if(ch==='"'){ if(t[i+1]==='"'){ c+='"'; i++; } else qt=false; } else c+=ch; }
+    else if(ch==='"') qt=true; else if(ch===sep){ row.push(c); c=''; } else if(ch==='\n'){ row.push(c); out.push(row); row=[]; c=''; } else if(ch!=='\r') c+=ch; }
+  if(c!==''||row.length){ row.push(c); out.push(row); }
+  var h=(out.shift()||[]).map(function(x){ return x.trim().toLowerCase(); });
+  if(h.indexOf('sesion')<0 || h.indexOf('intento_id')<0 || h.indexOf('ensayo_tr_ms')<0) throw new Error('no es un CSV de Lab');
+  return out.filter(function(r){ return r.length>5; }).map(function(r){ var o={}; h.forEach(function(k,j){ o[k]=r[j]==null?'':r[j]; }); return o; });
+}
+function csvSessions(text){
+  var by={}, ord=[], ST={completado:'completed',fallido:'failed',interrumpido:'interrupted'};
+  function n(v){ if(v==null || v==='') return null; v=+String(v).replace(',','.'); return isFinite(v)?v:null; }
+  csvParse(text).forEach(function(r){
+    var b=by[r.sesion]; if(!b){ b=by[r.sesion]={r:r, atts:{}, list:[]}; ord.push(r.sesion); }
+    var a=b.atts[r.intento_id];
+    if(!a){ var ap=LAB_APPS.filter(function(x){ return x.name===r.app || x.slug===r.app; })[0], cfg={}; if(!ap) throw new Error('ejercicio desconocido: '+r.app);
+      String(r.modo_cfg).split('|').forEach(function(p){ var k=p.indexOf('='); if(k>0) cfg[p.slice(0,k)]=p.slice(k+1); });
+      a=b.atts[r.intento_id]={ sid:r.sesion, aid:r.intento_id, phase:r.fase==='entrenamiento'?'train':'test', serie:n(r.serie), pos:n(r.posicion), exIdx:(+String(r.ejercicio).replace(/\D/g,'')||1)-1, app:ap.slug, cfg:cfg, attemptN:n(r.intento_n)||1,
+        status:ST[r.intento_estado]||'interrupted', reason:r.motivo||null, summary:r.intento_media_ms===''&&r.rondas_limite===''?null:{avg:n(r.intento_media_ms),best:n(r.intento_mejor_ms),worst:n(r.intento_peor_ms)}, trials:[],
+        dur:n(r.intento_dur_ms), tSession:r.intento_inicio_s===''?null:Math.round(n(r.intento_inicio_s)*1000), pauseBefore:n(r.pausa_previa_ms), rank:r.ranking||null };
+      if(a.summary && r.rondas_limite!=='') a.summary.completedR=n(r.rondas_limite); if(r.no_superado==='1') a.out=true; b.list.push(a); }
+    if(r.ensayo!==''){ var t={ i:n(r.ensayo), kind:r.ensayo_tipo||null, ok:r.ensayo_ok==='1', rt:n(r.ensayo_tr_ms), tRel:n(r.ensayo_t_intento_ms) }; if(r.ensayo_error) t.err=r.ensayo_error; if(r.ensayo_limite_ms!=='') t.lim=n(r.ensayo_limite_ms); if(r.ensayo_pasado==='1') t.overLimit=true; a.trials.push(t); }
+  });
+  return ord.map(function(id){
+    var b=by[id], r=b.r, L=b.list, ex=[], S=1, K, t0=Date.parse(r.inicio_sesion), orders=[], s, cod=String(r.deportista_codigo||'').split('-');
+    if(!isFinite(t0)) t0=Date.parse(r.fecha); if(!isFinite(t0)) t0=Date.now();
+    L.forEach(function(a){ ex[a.exIdx]={app:a.app,cfg:a.cfg}; if(a.phase==='test') S=Math.max(S,a.serie||1); a.tStart=a.tSession==null?null:t0+a.tSession; a.tEnd=a.tStart==null?null:a.tStart+(a.dur||0); });
+    for(s=0;s<ex.length;s++) if(!ex[s]) throw new Error('faltan filas del ejercicio '+(s+1)); K=ex.length;
+    for(s=1;s<=S;s++){ var o=[]; L.forEach(function(a){ if(a.phase==='test' && a.serie===s && a.pos) o[a.pos-1]=a.exIdx; }); for(var i=0;i<K;i++) if(o[i]==null) o[i]=[0].concat(ex.map(function(_,j){ return j; })).filter(function(j){ return o.indexOf(j)<0; })[0]||0; orders.push(o); }
+    var done=orders.every(function(o,j){ return o.every(function(e){ return L.some(function(a){ return a.phase==='test' && a.serie===j+1 && a.exIdx===e && (a.status==='completed' || a.out); }); }); });
+    var proto={ id:r.protocolo_id||'imp', name:r.protocolo||'Importado', series:S, order:orders.some(function(o){ return o.join()!==orders[0].join(); })?'rot':'fix', training:L.some(function(a){ return a.phase==='train'; }), ex:ex };
+    if(r.intentos_max!=null && r.intentos_max!=='') proto.maxFails=n(r.intentos_max);
+    return { s:{ id:id, v:1, protoId:proto.id, proto:proto, athlete:{ini:cod[0]||'?',dep:cod.slice(1).join('-'),show:r.deportista_nombre?'name':'code',nombre:r.deportista_nombre||'',apellidos:''}, fecha:r.fecha, obs:r.observaciones||'', device:r.dispositivo, t0:t0, createdAt:t0,
+      status:done?'done':'incomplete', phase:'done', train:{idx:0}, test:{s:0,pos:0}, orders:orders, attemptSeq:L.length, interruptions:[], current:null }, a:L };
+  });
+}
+function jsonSessions(text){
+  var j=JSON.parse(String(text).replace(/^\uFEFF/,'')); if(!j || j.formato!=='rds-lab' || !Array.isArray(j.sesiones)) throw new Error('no es un JSON de Lab');
+  return j.sesiones.map(function(c){ var a=c.intentos||[]; delete c.intentos; a.forEach(function(x){ delete x.id; x.sid=c.id; }); c.current=null; if(c.status!=='done') c.status='incomplete'; return {s:c, a:a}; });
+}
+function importFiles(inp){
+  var files=[].slice.call(inp.files||[]), ok=0, dup=0, fir=0, bad=[]; inp.value='';
+  var have={}; if(!files.length) return;
+  allSes().then(function(l){ (l||[]).forEach(function(s){ have[s.id]=1; });
+    return files.reduce(function(p,f){ return p.then(function(){ return new Promise(function(res,rej){ var fr=new FileReader(); fr.onload=function(){ res(fr.result); }; fr.onerror=function(){ rej(fr.error); }; fr.readAsText(f); }); }).then(function(t){
+      if(/"formato"\s*:\s*"rds-lab-firma"/.test(t.slice(0,300))){ var fm=JSON.parse(t.replace(/^\uFEFF/,'')); if(!/^data:image\//.test(fm.img||'')) throw new Error('firma sin imagen'); localStorage.setItem(FIRMA_KEY,JSON.stringify({nombre:fm.nombre,mail:fm.mail,img:fm.img})); fir=1; return; }
+      var L=/^\uFEFF?\s*\{/.test(t)?jsonSessions(t):csvSessions(t); if(!L.length) throw new Error('no tiene sesiones');
+      return L.reduce(function(p2,x){ return p2.then(function(){ if(have[x.s.id]){ dup++; return; } have[x.s.id]=1; ok++; x.s.importedAt=x.s.exportedAt=Date.now();
+        return x.a.reduce(function(p3,a){ return p3.then(function(){ return putAtt(a); }); }, Promise.resolve()).then(function(){ return putSes(x.s); }); }); }, Promise.resolve());
+    }).catch(function(e){ bad.push(f.name+' ('+(e&&e.message||e)+')'); }); }, Promise.resolve());
+  }).then(function(){
+    impMsg=(fir?'Firma guardada: saldrá al final de los informes de este dispositivo. ':'')+(ok?plur(ok,'sesión importada').replace('sesión importadas','sesiones importadas')+'. ':'')+(dup?(dup===1?'Una ya estaba':dup+' ya estaban')+' en este dispositivo. ':'')+(bad.length?'No se ha podido leer: '+bad.join(', ')+'.':''); fillSessions();
+  });
+}
+var impMsg='';
+/* Firma del informe: nombre, correo e imagen. NO va en el codigo (esta pagina es publica): se abre una vez en cada dispositivo el archivo firma-informe-lab.json y queda guardada ahi */
+var FIRMA_KEY='rds_lab_firma';
+function firma(){ try{ var f=JSON.parse(localStorage.getItem(FIRMA_KEY)||'null'); return f && /^data:image\//.test(f.img||'') ? f : null; }catch(e){ return null; } }
 /* ==================== RESULTADOS (paso 6, 2026-12-11): conclusiones en texto + tablas. Graficas = paso 7 ==================== */
 /* valor con su unidad: ms, o segundos en las apps que miden vueltas enteras (metric.sec) */
 function uv(v,m){ return (v==null||!isFinite(v))?'–':(m&&m.sec)?(v/1000).toFixed(1).replace('.',',')+' s':Math.round(v)+' ms'; }
-function un(v,m){ return uv(v,m).replace(/ m?s$/,''); }
-function f0(v){ return (v==null||!isFinite(v))?'–':String(Math.round(v)); }
-function f2(v){ return (v==null||!isFinite(v))?'–':v.toFixed(2).replace('.',','); }
-/* ---- Graficas (paso 7): SVG a mano, sin librerias (offline + impresion). Rojo = test, gris = entrenamiento (contexto). ---- */
-var CH={ red:'#A23A29', gray:'#9a9a9a', ink:'#191919', ink2:'#666', grid:'#e6e6e6', W:520 };
-function niceTicks(lo,hi,n){ var span=hi-lo||1, step=Math.pow(10,Math.floor(Math.log10(span/n))), e=span/n/step; step*=e>=5?10:e>=2?5:e>=1?2:1;
-  var a=Math.floor(lo/step)*step, t=[]; for(var v=a; v<=hi+step*0.001; v+=step) t.push(Math.round(v*1e6)/1e6); if(t[0]>lo) t.unshift(t[0]-step); if(t[t.length-1]<hi) t.push(t[t.length-1]+step); return t; }
-function tipAttr(txt){ return ' data-tip="'+q(txt)+'"'; }
-function svgOpen(h, label){ return '<svg class="lab-ch" viewBox="0 0 '+CH.W+' '+h+'" role="img" aria-label="'+q(label)+'">'; }
-function yAxis(ticks, y, x0, x1, sec){ return ticks.map(function(v){ var yy=y(v); return '<line x1="'+x0+'" x2="'+x1+'" y1="'+yy+'" y2="'+yy+'" stroke="'+CH.grid+'" stroke-width="1"/><text x="'+(x0-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="'+CH.ink2+'">'+(sec?String(v/1000).replace('.',','):v)+'</text>'; }).join(''); }
-/* 1) media y rango intercuartilico por serie (+ entrenamiento) */
-function chartSeries(X){
-  var cols=[]; if(X.trainVsTest && X.trainVsTest.train.n) cols.push({lab:'Entren.', d:X.trainVsTest.train, tr:1});
-  X.series.forEach(function(z){ cols.push({lab:'S'+z.serie, d:z.desc, fails:z.fails, pos:z.pos}); });
-  var have=cols.filter(function(c){ return c.d.n; }); if(have.length<2) return '';
-  var lo=Math.min.apply(null,have.map(function(c){ return Math.min(c.d.q1,c.d.mean); })), hi=Math.max.apply(null,have.map(function(c){ return Math.max(c.d.q3,c.d.mean); }));
-  var tk=niceTicks(lo,hi,4), H=222, L=46, Rm=12, T=14, B=46, y=function(v){ return T+(H-T-B)*(1-(v-tk[0])/(tk[tk.length-1]-tk[0])); };
-  var bw=(CH.W-L-Rm)/cols.length, s=svgOpen(H,'Media y rango intercuartílico de '+X.words.what+' por serie, '+X.label)+yAxis(tk,y,L,CH.W-Rm,X.words.sec);
-  var line=[], dots='';
-  cols.forEach(function(c,j){ var cx=L+bw*(j+0.5), col=c.tr?CH.gray:CH.red;
-    if(c.tr) s+='<line x1="'+(L+bw)+'" x2="'+(L+bw)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#bbb" stroke-dasharray="3 3"/>';
-    if(bw>=24 || c.tr || j%Math.ceil(24/bw)===0) s+='<text x="'+cx+'" y="'+(H-B+16)+'" text-anchor="middle" font-size="11" fill="'+CH.ink2+'">'+c.lab+'</text>';
-    if(c.pos && bw>=38) s+='<text x="'+cx+'" y="'+(H-B+29)+'" text-anchor="middle" font-size="10" fill="#888">pos. '+c.pos+'</text>';
-    if(c.fails) s+='<text x="'+cx+'" y="'+(H-B+41)+'" text-anchor="middle" font-size="10" font-weight="700" fill="'+CH.red+'">'+(bw>=42?c.fails+' fallo'+(c.fails>1?'s':''):c.fails+'f')+'</text>';
-    if(!c.d.n) return;
-    var tip=c.lab+(c.tr?'':' (posición '+c.pos+')')+': media '+uv(c.d.mean,X.words)+' · Q1 '+un(c.d.q1,X.words)+' – Q3 '+un(c.d.q3,X.words)+' · mediana '+un(c.d.median,X.words)+' · n '+c.d.n+(c.fails?' · '+c.fails+' intento(s) fallido(s) antes':'');
-    s+='<line x1="'+cx+'" x2="'+cx+'" y1="'+y(c.d.q3)+'" y2="'+y(c.d.q1)+'" stroke="'+col+'" stroke-width="2" stroke-linecap="round"/>';
-    s+='<line x1="'+(cx-7)+'" x2="'+(cx+7)+'" y1="'+y(c.d.q3)+'" y2="'+y(c.d.q3)+'" stroke="'+col+'" stroke-width="2" stroke-linecap="round"/><line x1="'+(cx-7)+'" x2="'+(cx+7)+'" y1="'+y(c.d.q1)+'" y2="'+y(c.d.q1)+'" stroke="'+col+'" stroke-width="2" stroke-linecap="round"/>';
-    dots+='<circle cx="'+cx+'" cy="'+y(c.d.mean)+'" r="5.5" fill="'+col+'" stroke="#fff" stroke-width="2"/>';
-    if(bw>=34) dots+='<text x="'+(cx+8)+'" y="'+(y(c.d.mean)+4)+'" font-size="11" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke" fill="'+CH.ink+'">'+un(c.d.mean,X.words)+'</text>';
-    dots+='<rect x="'+(cx-bw/2)+'" y="'+T+'" width="'+bw+'" height="'+(H-T-B)+'" fill="transparent"'+tipAttr(tip)+'/>';
-    if(!c.tr) line.push(cx+','+y(c.d.mean));
-  });
-  if(line.length>1) s+='<polyline points="'+line.join(' ')+'" fill="none" stroke="'+CH.red+'" stroke-width="2" stroke-opacity=".45" pointer-events="none"/>';
-  s+=dots+'<text x="'+(L-40)+'" y="'+(T-3)+'" font-size="10" fill="'+CH.ink2+'">'+(X.words.sec?'s':'ms')+'</text></svg>';
-  return '<div class="lab-cht">'+X.words.title+' por serie</div><div class="lab-chs">Punto = media · barra = el 50 % central de las respuestas</div>'+s;
-}
-/* 2) cada respuesta a lo largo de la sesion + recta de tendencia del test */
-function chartTime(X){
-  var P=X.points.filter(function(p){ return isFinite(p.tMin) && isFinite(p.rt); }); if(P.length<5) return '';
-  var rts=P.map(function(p){ return p.rt; }).sort(function(a,b){ return a-b; }), lo=rts[Math.floor(rts.length*0.01)], hi=rts[Math.ceil(rts.length*0.99)-1];
-  var tk=niceTicks(lo,hi,4), tmax=Math.max.apply(null,P.map(function(p){ return p.tMin; })), xt=niceTicks(0,Math.max(1,tmax),5);
-  var H=230, L=46, Rm=14, T=14, B=34, x=function(v){ return L+(CH.W-L-Rm)*(v-xt[0])/(xt[xt.length-1]-xt[0]); }, y=function(v){ return T+(H-T-B)*(1-(Math.max(tk[0],Math.min(tk[tk.length-1],v))-tk[0])/(tk[tk.length-1]-tk[0])); };
-  var s=svgOpen(H,'Cada respuesta según el minuto de la sesión, '+X.label)+yAxis(tk,y,L,CH.W-Rm,X.words.sec);
-  xt.forEach(function(v){ s+='<text x="'+x(v)+'" y="'+(H-B+16)+'" text-anchor="middle" font-size="11" fill="'+CH.ink2+'">'+v+'</text>'; });
-  s+='<text x="'+(CH.W-Rm)+'" y="'+(H-4)+'" text-anchor="end" font-size="10" fill="'+CH.ink2+'">minuto de la sesión</text><text x="'+(L-40)+'" y="'+(T-3)+'" font-size="10" fill="'+CH.ink2+'">'+(X.words.sec?'s':'ms')+'</text>';
-  P.forEach(function(p){ var tr=p.phase==='train', fail=p.status!=='completed', col=tr?CH.gray:CH.red;
-    var tip=(tr?'Entrenamiento':'Serie '+p.serie)+(fail?' (intento fallido)':'')+' · ensayo '+p.i+' · '+uv(p.rt,X.words)+' · min '+p.tMin.toFixed(1).replace('.',',');
-    s+='<circle cx="'+x(p.tMin).toFixed(1)+'" cy="'+y(p.rt).toFixed(1)+'" r="4" fill="'+(fail?'#fff':col)+'" fill-opacity="'+(fail?1:.55)+'" stroke="'+(fail?col:'#fff')+'" stroke-width="'+(fail?1.5:1)+'"'+tipAttr(tip)+'/>'; });
-  var lr=X.time.byTime;
-  if(lr){ var tp=P.filter(function(p){ return p.phase==='test' && p.status==='completed'; }).map(function(p){ return p.tMin; }), a=Math.min.apply(null,tp), b=Math.max.apply(null,tp);
-    s+='<line x1="'+x(a)+'" y1="'+y(lr.intercept+lr.slope*a)+'" x2="'+x(b)+'" y2="'+y(lr.intercept+lr.slope*b)+'" stroke="'+CH.ink+'" stroke-width="2" stroke-linecap="round" pointer-events="none"/>'; }
-  s+='</svg>';
-  return '<div class="lab-cht">A lo largo de la sesión</div><div class="lab-chs"><span class="lab-lg"><i style="background:'+CH.red+'"></i>test</span><span class="lab-lg"><i style="background:'+CH.gray+'"></i>entrenamiento</span><span class="lab-lg"><i style="background:#fff;border:1.5px solid '+CH.red+'"></i>intento fallido</span>'
-    +(lr?'<span class="lab-lg"><i style="background:'+CH.ink+';height:2px;border-radius:0"></i>tendencia del test: '+(lr.slope>0?'+':'')+(lr.slope*(X.words.sec?0.01:10)).toFixed(1).replace('.',',')+(X.words.sec?' s':' ms')+' cada 10 min</span>':'')+'</div>'+s;
-}
+/* El informe (graficas, textos y estadistica) esta en LABINF: _parches-inc/lab-informe.js */
 function chartTips(root){
   var tip=document.getElementById('labTip'); if(!tip){ tip=document.createElement('div'); tip.id='labTip'; document.body.appendChild(tip); }
   function show(e){ var t=e.target.closest&&e.target.closest('[data-tip]'); if(!t||!root.contains(t)){ tip.style.display='none'; return; }
@@ -3361,51 +3736,18 @@ function chartTips(root){
   root.addEventListener('pointerleave',function(){ tip.style.display='none'; }); window.addEventListener('scroll',function(){ tip.style.display='none'; },{passive:true});
 }
 /* Cuerpo del informe (pantalla y PDF usan el mismo) */
-function metricOf(s){ return function(i){ return (appBy((s.proto.ex[i]||{}).app)||{}).metric||null; }; }
-function reportHTML(s, atts, print){
-  var lab=function(i){ return 'Ejercicio '+(i+1)+' · '+exTxt(s.proto.ex[i]); };
-  var A=LABSTATS.analyze(s, atts, function(i){ return 'Ejercicio '+(i+1); }, metricOf(s)), h='', K=s.proto.ex.length, S=s.proto.series;
-  h+='<div class="lab-pcard lab-idc"><h3>'+q(who(s))+'</h3><div class="meta">'+q(s.proto.name)+' · '+fdate(s.createdAt)+' · '+(s.status==='done'?'terminada':s.status==='incomplete'?'incompleta':'en curso')
-    +' · '+plur(S,'serie')+(S>1?' · orden '+(s.proto.order==='rot'?'rotado':'fijo'):'')+'</div>'+(s.obs?'<div class="meta">Obs.: '+q(s.obs)+'</div>':'')+'</div>';
-  /* 1) graficas */
-  A.exercises.forEach(function(X){ h+='<div class="lab-exb"><div class="lab-sec ex">'+q(lab(X.exIdx))+'</div><div class="lab-charts">'+((chartSeries(X)+chartTime(X))||'<div class="lab-note">Faltan datos para la gráfica.</div>')+'</div></div>'; });
-  /* 2) diferencias significativas (solo las que hay) */
-  h+='<div class="lab-sec">Diferencias</div><div class="lab-res">';
-  if(A.conclusions.length) [null].concat(A.exercises.map(function(X){ return X.exIdx; })).forEach(function(i){   /* agrupadas por ejercicio: se lee de un vistazo */
-    var l=A.conclusions.filter(function(c){ return c.ex===i; }); if(!l.length) return;
-    h+='<div class="lab-cc sig"><b>'+(i==null?'Toda la sesión':'Ejercicio '+(i+1))+'</b><ul>'+l.map(function(c){ var t=i==null?c.text:c.text.replace(/^Ejercicio \d+: /,''); return '<li>'+q(t.charAt(0).toUpperCase()+t.slice(1))+' <small>'+q(c.detail)+'</small></li>'; }).join('')+'</ul></div>'; });
-  else h+='<div class="lab-note">'+(A.tests.length?'No hay diferencias significativas en esta sesión.':'No hay datos suficientes para comparar.')+'</div>';
-  h+='</div>';
-  /* 3) unos pocos datos */
-  var fv=function(X,z){ return z?'<b>Serie '+z.serie+'</b><br>'+(X.byMark?'marca '+z.v:uv(z.v,X.words)):'–'; }, anyT=A.exercises.some(function(X){ return X.trainVsTest; });
-  h+='<div class="lab-sec">Datos destacados</div>';
-  if(A.bestSerie) h+='<div class="lab-best">Mejor serie en conjunto: <b>serie '+A.bestSerie.serie+'</b></div>';
-  h+='<table class="lr-tab lab-rt lab-hl"><tr><th></th>'+(S>1?'<th>Mejor serie</th><th>Peor serie</th>':'')+(anyT?'<th>Entrenam.</th>':'')+'<th>Test</th><th>Fallos</th></tr>';
-  A.exercises.forEach(function(X){ var T=X.trainVsTest, all=[], fl=0; X.series.forEach(function(z){ fl+=z.fails; if(z.desc.n) all.push(z.desc); });
-    var n=all.reduce(function(o,d){ return o+d.n; },0), m=n?all.reduce(function(o,d){ return o+d.mean*d.n; },0)/n:NaN;
-    h+='<tr><td><b>Ejercicio '+(X.exIdx+1)+'</b></td>'+(S>1?'<td>'+fv(X,X.best)+'</td><td>'+fv(X,X.worst)+'</td>':'')+(anyT?'<td>'+(T&&T.train.n?uv(T.train.mean,X.words):'–')+'</td>':'')+'<td>'+(n?uv(m,X.words):'–')+'</td><td>'+(fl?'<span class="ko">'+fl+'</span>':'0')+'</td></tr>'; });
-  h+='</table><div class="lab-note">'+(anyT?'Entrenamiento y test: ':'Test: ')+(A.exercises.some(function(X){ return X.words.err; })?'tiempo medio (en 900 Coordination, error medio al parar). ':'tiempo medio. ')+'Fallos: intentos fallidos en el test.</div>';
-  /* 4) tablas completas, plegadas en pantalla y al final en el PDF */
-  var t='';
-  A.exercises.forEach(function(X){
-    t+='<div class="lab-cht">'+q(lab(X.exIdx))+'</div><div class="lab-ox"><table class="lr-tab lab-rt"><tr><th></th>'+(K>1&&S>1?'<th>Posición</th>':'')+'<th>Fallos</th><th>Respuestas</th><th>'+(X.words.err?'Error medio':'Media')+(X.words.sec?' (s)':'')+'</th><th>Desv. típica</th>'+(X.byMark?'<th>Marca</th>':'')+'</tr>';
-    function row(name,pos,fails,d,mark){ return '<tr><td>'+name+'</td>'+(K>1&&S>1?'<td>'+pos+'</td>':'')+'<td>'+(fails?'<span class="ko">'+fails+'</span>':'0')+'</td><td>'+(d.n||0)+'</td><td>'+un(d.mean,X.words)+'</td><td>'+un(d.sd,X.words)+'</td>'+(X.byMark?'<td>'+(mark==null?'–':mark)+'</td>':'')+'</tr>'; }
-    var T=X.trainVsTest; if(T) t+=row('Entrenam.','–',T.reps-T.repsOk,T.train,null);
-    X.series.forEach(function(z){ t+=row('Serie '+z.serie,z.pos||'–',z.fails,z.desc,z.mark); });
-    t+='</table></div>';
-  });
-  var nInt=atts.filter(function(a){ return a.status==='interrupted'; }).length;
-  t+='<div class="lab-note">Tiempos en ms, de las respuestas válidas de los intentos completados.'+(nInt?' '+plur(nInt,'ejercicio')+' '+(nInt===1?'interrumpido, que no cuenta':'interrumpidos, que no cuentan')+' en el análisis.':'')+' Las diferencias señaladas tienen p &lt; 0,05. Son los datos de una sola persona en una sesión: orientan, pero no se pueden generalizar.</div>';
-  h+= print ? '<div class="lab-sec">Datos por serie</div>'+t : '<details class="lab-det"><summary>Ver los datos por serie</summary>'+t+'</details>';
-  return h;
+function reportHTML(s, atts, ranks, w){
+  var f=String(s.fecha||'').split('-');
+  return LABINF.report(s, atts, { who:who(s), fecha:f.length===3?(+f[2])+'/'+(+f[1])+'/'+f[0]:fdate(s.createdAt), refs:ranks.refs, refDate:ranks.date, W:w, firma:firma(),
+    ex:s.proto.ex.map(function(e){ var a=appBy(e.app)||{}, m=queMide(e), mt=a.metric||{}; return { name:a.name||e.app, mode:modeTxt(e), mide:m[0], hace:m[1], err:mt.err, sec:mt.sec, noRT:a.noRT }; }) });
 }
+function loadReport(id){ return Promise.all([getSes(id), attsOf(id)]).then(function(x){ if(!x[0]) return null; return loadRefs(x[0]).then(function(k){ return { s:x[0], atts:x[1]||[], ranks:k }; }); }); }
 function results(id){
   var P=document.getElementById('panel-lab'); if(!P) return;
-  P.innerHTML='<div class="lab-note">Calculando…</div>'; CH.W=Math.round(Math.max(320,Math.min(620,P.clientWidth||520)));
-  Promise.all([getSes(id), attsOf(id)]).then(function(x){
-    var s=x[0], atts=x[1]||[]; if(!s){ home(); return; }
-    if(!window.LABSTATS){ P.innerHTML='<div class="lab-warn">Falta el módulo de análisis.</div>'; return; }
-    var h='<div class="lab-head"><button class="lab-back" onclick="LAB.home()">‹ Lab</button><h2>Resultados</h2></div>'+reportHTML(s, atts);
+  P.innerHTML='<div class="lab-note">Calculando…</div>';
+  loadReport(id).then(function(x){
+    if(!x){ home(); return; } var s=x.s, cs=getComputedStyle(P), w=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    var h='<div class="lab-head"><button class="lab-back" onclick="LAB.home()">‹ Lab</button><h2>Resultados</h2></div>'+reportHTML(s, x.atts, x.ranks, Math.round(Math.max(300,Math.min(690,w||520))));
     h+='<div class="lab-pcard"><div class="acts"><button class="use" onclick="LAB.pdf(\''+q(s.id)+'\')">PDF</button><button onclick="LAB.exp(\''+q(s.id)+'\',\'csv\')">CSV</button><button onclick="LAB.exp(\''+q(s.id)+'\',\'json\')">JSON</button><button onclick="LAB.home()">Volver</button></div></div>';
     P.innerHTML=h; chartTips(P); window.scrollTo(0,0);
   }).catch(function(e){ P.innerHTML='<div class="lab-warn">Error en el análisis: '+q(e&&e.message||e)+'</div>'; });
@@ -3416,15 +3758,13 @@ function results(id){
    (en iPad: Compartir > Imprimir > pellizcar la vista previa > Compartir > Guardar en Archivos). */
 var rptY=0;
 function pdf(id){
-  Promise.all([getSes(id), attsOf(id)]).then(function(x){
-    var s=x[0], atts=x[1]||[]; if(!s || !window.LABSTATS) return;
+  loadReport(id).then(function(x){
+    if(!x) return; var s=x.s;
     rptClose(true); rptY=window.scrollY;
-    var wPrev=CH.W; CH.W=700; var html=reportHTML(s, atts, true); CH.W=wPrev;
-    var hoy=new Date(), A=s.athlete||{};
+    var html=reportHTML(s, x.atts, x.ranks, 690);
     var pg=document.createElement('style'); pg.id='labRptPage'; pg.textContent='@page{size:A4;margin:5mm 10mm 9mm}'; document.head.appendChild(pg);
     var bar=document.createElement('div'); bar.id='labRptBar'; bar.innerHTML='<button class="ghost" onclick="LAB.rptClose()">‹ Volver</button><button onclick="window.print()">Imprimir / Guardar PDF</button>';
-    var hd='<div id="labRptHead"><div class="lg"><img alt="RDS" src="banner.jpg"></div><div class="t1">RDS Lab</div><div class="t2">Informe de sesión · '+q(s.proto.name)+'</div>'
-      +'<div class="t3">'+q(who(s))+'</div><div class="t4">Sesión del '+fdate(s.createdAt)+' · hoja del '+hoy.getDate()+'/'+(hoy.getMonth()+1)+'/'+hoy.getFullYear()+'</div><hr></div>';
+    var hd='<div id="labRptHead"><div class="lg"><img alt="RDS" src="banner.jpg"></div><div class="t1">RDS Lab</div><div class="t2">Informe de sesión</div><hr></div>';
     var bd=document.createElement('div'); bd.id='rptBody';
     bd.innerHTML='<table class="rpt-t"><thead><tr><td><div class="rpt-sp"></div></td></tr></thead><tbody><tr><td>'+hd+html+'</td></tr></tbody></table>';
     document.body.appendChild(bar); document.body.appendChild(bd); document.body.classList.add('lab-rpt'); document.documentElement.classList.add('lab-rpt'); window.scrollTo(0,0);
@@ -3452,7 +3792,7 @@ function restart(id){
 
 window.LAB={ logout:logout,
   home:home, edit:edit, dup:dup, del:del, session:session, start:start, warm:warm,
-  go:go, nav:nav, reload:reload, toTest:toTest, _freshen:freshen, _savedCopy:savedCopy, exit:exit, resume:resume, restart:restart, closeRun:closeRun, exp:exp, expAll:expAll, results:results, pdf:pdf, rptClose:function(){ rptClose(); },
+  go:go, nav:nav, reload:reload, toTest:toTest, _freshen:freshen, _savedCopy:savedCopy, exit:exit, resume:resume, restart:restart, closeRun:closeRun, exp:exp, expAll:expAll, imp:importFiles, _csvSessions:csvSessions, _rankRule:rankRule, _loadRefs:loadRefs, _queMide:queMide, results:results, pdf:pdf, rptClose:function(){ rptClose(); },
   _noRank:false, _onFrame:null, _csvCols:CSV_COLS, _R:function(){ return R; }, _db:{allSes:allSes, attsOf:attsOf},
   setName:function(v){ EDIT.p.name=v; chkSave(); },
   setApp:function(j,slug){ var a=appBy(slug); if(!a||!a.ready) return; EDIT.p.ex[j]={app:slug,cfg:defCfg(a)}; EDIT.open=j; rEdit(); },
