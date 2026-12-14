@@ -478,7 +478,7 @@ if('serviceWorker' in navigator){
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v88</div>
+    <div class="app-ver">v89</div>
   </footer>
 
 </div>
@@ -1987,10 +1987,7 @@ function renderAdminBar(){
   var bar=$('adminBar');
   if(isAdmin()){
     bar.innerHTML='<span class="admin-chip">Admin</span><button class="admin-lock" id="btnLogoutAdmin">Cerrar sesi&#243;n</button>';
-    $('btnLogoutAdmin').addEventListener('click', function(){
-      try{ localStorage.removeItem(ADMIN_LS); }catch(e){}
-      renderAdminBar(); renderAdminLogin(); $('btnNewChamp').style.display='none'; closeChampForm();
-    });
+    $('btnLogoutAdmin').addEventListener('click', adminLogout);
   } else {
     bar.innerHTML='<button class="admin-lock" id="btnShowLogin">&#128274; Admin</button>';
     $('btnShowLogin').addEventListener('click', function(){
@@ -2002,25 +1999,28 @@ function renderAdminBar(){
   if(!isAdmin()) $('prepBox').style.display='none';
 }
 function closeAdminLogin(){ $('adminLoginBox').innerHTML=''; }
-function renderAdminLogin(){
-  var box=$('adminLoginBox');
+function renderAdminLogin(){ adminLoginForm($('adminLoginBox'), function(){ closeAdminLogin(); renderAdminBar(); if(CHAMPS.length) renderChampList(); }); }
+/* Pide la clave de admin dentro de box; onOk al acertar. Lo usan Campeonatos y Lab (2026-12-14: misma clave y misma sesion) */
+function adminLoginForm(box, onOk){
   box.innerHTML='<div class="admin-login-wrap">'
-    +'<div class="admin-login">'
-    +'<input type="text" id="adminPinInput" placeholder="Clave admin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">'
-    +'<button id="btnAdminGo">Entrar</button>'
-    +'</div>'
-    +'<div class="admin-login-err" id="adminLoginErr" style="display:none;">Clave incorrecta. Prueba otra vez.</div>'
+    +'<form class="admin-login">'
+    +'<input type="text" placeholder="Clave admin" aria-label="Clave admin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">'
+    +'<button type="submit">Entrar</button>'
+    +'</form>'
+    +'<div class="admin-login-err" style="display:none;">Clave incorrecta. Prueba otra vez.</div>'
     +'</div>';
-  $('btnAdminGo').addEventListener('click', function(){
-    var v=($('adminPinInput').value||'').trim();
-    if(v===ADMIN_KEY){
-      try{ localStorage.setItem(ADMIN_LS, v); }catch(e){}
-      closeAdminLogin(); renderAdminBar();
-    } else {
-      $('adminPinInput').style.borderColor='#b03020';
-      $('adminLoginErr').style.display='';
-    }
+  var f=box.querySelector('form'), inp=f.querySelector('input');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v=(inp.value||'').trim();
+    if(v===ADMIN_KEY){ try{ localStorage.setItem(ADMIN_LS, v); }catch(e2){} inp.blur(); onOk(); }
+    else { inp.style.borderColor='#b03020'; box.querySelector('.admin-login-err').style.display=''; }
   });
+}
+function adminLogout(){
+  try{ localStorage.removeItem(ADMIN_LS); }catch(e){}
+  closeAdminLogin(); renderAdminBar(); closeChampForm(); $('panel-lab').innerHTML='';   /* el Lab no se queda abierto detras */
+  if(CHAMPS.length) renderChampList();
 }
 
 /* ---------- Campeonatos: listado ---------- */
@@ -2822,6 +2822,10 @@ function paint(h, keep){ var sc=scroller(), st=sc?sc.scrollTop:0; P().innerHTML=
 
 /* ---------- Inicio de Lab ---------- */
 function home(){
+  if(!isAdmin()){   /* 2026-12-14 (Roberto): Lab solo para el admin, con la misma clave que Campeonatos. Todo el Lab cuelga de esta pantalla */
+    paint('<div class="section-title">Lab · Investigación</div><div class="lab-empty">&#128274; Acceso solo para el admin.</div><div id="labLogin"></div>');
+    adminLoginForm(el('labLogin'), function(){ renderAdminBar(); home(); }); return;
+  }
   PROTOS=load();
   var h='<div class="section-title">Lab · Investigación</div><div id="labPend"></div><button class="btn-new-champ" onclick="LAB.edit(-1)">+ Nuevo protocolo</button>';
   h+='<div class="lab-sub">Protocolos guardados</div>';
@@ -2831,8 +2835,10 @@ function home(){
       +'<div class="acts"><button class="use" onclick="LAB.session('+i+')">Usar</button><button onclick="LAB.edit('+i+')">Editar</button><button onclick="LAB.dup('+i+')">Duplicar</button><button onclick="LAB.del('+i+')">Borrar</button></div></div>';
   });
   h+='<div class="lab-sub">Sesiones en este dispositivo</div><div id="labSes"><div class="lab-empty">…</div></div>';
+  h+='<div class="admin-bar"><span class="admin-chip">Admin</span><button class="admin-lock" onclick="LAB.logout()">Cerrar sesión</button></div>';
   paint(h); fillSessions();
 }
+function logout(){ adminLogout(); home(); }
 function dup(i){ var c=JSON.parse(JSON.stringify(PROTOS[i])); c.id='p'+Date.now(); c.name+=' (copia)'; c.created=Date.now(); PROTOS.splice(i+1,0,c); store(); home(); }
 function del(i){ if(!confirm('¿Borrar el protocolo «'+PROTOS[i].name+'»? Las sesiones ya hechas con él no se borran.')) return; PROTOS.splice(i,1); store(); home(); }
 
@@ -3444,7 +3450,7 @@ function restart(id){
   });
 }
 
-window.LAB={
+window.LAB={ logout:logout,
   home:home, edit:edit, dup:dup, del:del, session:session, start:start, warm:warm,
   go:go, nav:nav, reload:reload, toTest:toTest, _freshen:freshen, _savedCopy:savedCopy, exit:exit, resume:resume, restart:restart, closeRun:closeRun, exp:exp, expAll:expAll, results:results, pdf:pdf, rptClose:function(){ rptClose(); },
   _noRank:false, _onFrame:null, _csvCols:CSV_COLS, _R:function(){ return R; }, _db:{allSes:allSes, attsOf:attsOf},
