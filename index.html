@@ -493,7 +493,7 @@ if('serviceWorker' in navigator){
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v96</div>
+    <div class="app-ver">v97</div>
   </footer>
 
 </div>
@@ -2860,15 +2860,19 @@ function chGlobal(R){
     +(sm?T(x,b-7,g.t.replace(/ ms$/,''),{s:13,w:700,c:INK,h:1}):T(x+14,y(g.m)+5,g.t,{a:'start',s:15,w:700,c:INK,h:1}))+T(x,172,sName(i,bw),{s:13,w:700,c:INK}); });
   return svg(180,L('Media de los ejercicios en cada serie','Average of the exercises in each set'),o);
 }
-function chEx(X){
+function chEx(X){   /* media en rojo con su margen de error, como en el apartado 1, y las respuestas en gris alrededor */
   if(!X.all.length) return '';
-  var v=X.all.slice().sort(function(a,b){ return a-b; }), tk=ticks(v[0],v[v.length-1],4), bw=(W-56)/X.ser.length, sm=bw<110, top=sm?34:22, y=scale(tk,top,146), o=axis(tk,y,'ms',X.sec);
-  X.ser.forEach(function(z,i){ var x0=48+bw*i, n=z.v.length, pad=sm?8:14, w=bw-(sm?16:62), f=function(k){ return x0+pad+w*(n>1?k/(n-1):.5); };
-    if(i) o+=Ln(x0,16,x0,150,'#cfcfca',1);
-    z.v.forEach(function(r,k){ o+='<circle cx="'+f(k).toFixed(1)+'" cy="'+y(r).toFixed(1)+'" r="'+(n>40||sm?3.4:4.2)+'" fill="'+(z.part?'#fff':RED)+'" fill-opacity="'+(z.part?1:.45)+'" stroke="'+RED+'" stroke-opacity="'+(z.part?1:.6)+'" stroke-width="'+(z.part?1.6:.8)+'" data-tip="'+L('Serie ','Set ')+z.s+L(' · respuesta ',' · response ')+(k+1)+' · '+q(X.f(r))+'"/>'; });
-    if(n) o+=Ln(x0+(sm?3:6),y(z.m),x0+bw-(sm?3:42),y(z.m),INK,2.5,z.part?'stroke-dasharray="6 4"':'')+(sm?T(x0+bw/2,26,X.f0(z.m),{s:14,w:700,c:INK}):T(x0+bw-6,y(z.m)+5,X.f0(z.m),{a:'end',s:15,w:700,c:INK,h:1}));
+  var bw=(W-56)/X.ser.length, sm=bw<110, ci=X.ser.map(function(z){ var d=S0.sd(z.v); return isFinite(d)&&z.v.length>1?1.96*d/Math.sqrt(z.v.length):0; });
+  var v=X.all.concat(cat(X.ser.map(function(z,i){ return z.v.length?[Math.max(0,z.m-ci[i]),z.m+ci[i]]:[]; }))).sort(function(a,b){ return a-b; }), tk=ticks(v[0],v[v.length-1],4), y=scale(tk,sm?34:22,146), o=axis(tk,y,'ms',X.sec), cx=function(i){ return 48+bw*(i+.5)-(sm?0:16); };
+  X.ser.forEach(function(z,i){ var n=z.v.length, hw=sm?bw/2-8:Math.min(38,bw/2-36); if(i) o+=Ln(48+bw*i,16,48+bw*i,150,'#e4e4e0',1);
+    z.v.forEach(function(r,k){ o+='<circle cx="'+(cx(i)-hw+2*hw*(n>1?k/(n-1):.5)).toFixed(1)+'" cy="'+y(r).toFixed(1)+'" r="'+(n>40||sm?3.2:4)+'" fill="'+(z.part?'#fff':GD)+'" fill-opacity="'+(z.part?1:.4)+'" stroke="'+GD+'" stroke-opacity=".7" stroke-width=".8" data-tip="'+L('Serie ','Set ')+z.s+L(' · respuesta ',' · response ')+(k+1)+' · '+q(X.f(r))+'"/>'; }); });
+  var P=X.ser.map(function(z,i){ return z.v.length?cx(i).toFixed(1)+','+y(z.m).toFixed(1):''; }).filter(Boolean); if(P.length>1) o+='<polyline points="'+P.join(' ')+'" fill="none" stroke="'+RED+'" stroke-width="2" opacity=".4"/>';
+  X.ser.forEach(function(z,i){ var x=cx(i), c0=48+bw*(i+.5);
+    if(z.v.length){ var a=y(Math.max(0,z.m-ci[i])), b=y(z.m+ci[i]); if(ci[i]) o+=Ln(x,a,x,b,RED,2)+Ln(x-7,a,x+7,a,RED,2)+Ln(x-7,b,x+7,b,RED,2);
+      o+=z.part?'<circle cx="'+x+'" cy="'+y(z.m)+'" r="6.5" fill="#fff" stroke="'+RED+'" stroke-width="2.5"/>':dot(x,y(z.m),7);
+      o+=sm?T(c0,26,X.f0(z.m),{s:14,w:700,c:INK}):T(48+bw*(i+1)-4,y(z.m)+5,X.f0(z.m),{a:'end',s:15,w:700,c:INK,h:1}); }
     var st=z.none?L('Sin hacer','Not done'):z.part?(bw<76?L('No sup.','Not p.'):L('No superado','Not passed')):z.mark!=null?(bw<76?L('m. ','s. '):L('marca ','score '))+z.mark:z.fails.length?(bw<76?z.fails.length+' f.':(EN&&!sm?'after ':'')+plur(z.fails.length,L('fallo','fail'))+(sm||EN?'':' antes')):(sm||X.noFail?'':L('A la primera','First attempt'));
-    o+=T(x0+bw/2,166,sName(i,bw),{s:13,w:700,c:INK})+T(x0+bw/2,180,st,{s:11,w:z.part?700:400,c:z.part?RED:G2}); });
+    o+=T(sm?c0:x,166,sName(i,bw),{s:13,w:700,c:INK})+T(sm?c0:x,180,st,{s:11,w:z.part?700:400,c:z.part?RED:G2}); });
   return svg(186,L('Respuestas de '+X.name+' en cada serie','Responses in '+X.name+' in each set'),o);
 }
 function chPos(R){
@@ -3155,7 +3159,7 @@ function report(ses, atts, o){
     ib(h2(L('Los ejercicios dentro de cada serie','The exercises within each set'))+'<p class="cp">'+L('Diferencia con su propia media: ','Difference from its own average: ')+'<span class="k b"></span>'+L('mejor','better')+' <span class="k r"></span>'+L('peor','worse')+'.'+(R.S>5||W<500?L(' Debajo, el puesto que ocupó en la serie.',' Below, its place in the set.'):'')+'</p>'+heat(R)+inTxt(R));
   }
   if(R.V.K) ib(h2(R.F.n?L('Dónde, cuándo y cómo falla','Where, when and how failures happen'):L('Fallos','Failed attempts'))+failHTML(R.V));
-  var first=h2(K>1?L('Ejercicio por ejercicio','Exercise by exercise'):L('El ejercicio, serie a serie','The exercise, set by set'))+'<p class="cp">'+L('Cada punto es una respuesta, en el orden en que las dio. La línea negra es la media de la serie.','Each point is one response, in the order they were given. The black line is the set average.')+(R.F.np.length?L(' Puntos huecos: no superado.',' Hollow points: not passed.'):'')+'</p>';
+  var first=h2(K>1?L('Ejercicio por ejercicio','Exercise by exercise'):L('El ejercicio, serie a serie','The exercise, set by set'))+'<p class="cp">'+L('Cada punto gris es una respuesta, en el orden en que las dio. El rojo es la media de la serie y la barra, su margen de error (95 %).','Each grey point is one response, in the order they were given. The red point is the set average and the bar, its margin of error (95%).')+(R.F.np.length?L(' Puntos huecos: no superado.',' Hollow points: not passed.'):'')+'</p>';
   R.ex.forEach(function(X,i){ ib((i?'':first)+'<div class="ex"><h3>'+q(X.name)+(X.name.indexOf(X.mode)<0?' <small>'+q(X.mode)+'</small>':'')+(X.mide?' <small>· '+L('mide ','measures ')+q(lc(X.mide))+'</small>':'')+(X.err?' <small>· '+L('a menor error, mejor','the smaller the error, the better')+'</small>':'')+'</h3>'+chEx(X)+exTxt(R,X)+'</div>'); });
   if(K>1 && S>1) ib(h2(L('¿Influye el orden?','Does order matter?'))+(R.posT?'<p class="cp">'+L('Cada punto es un ejercicio de una serie, colocado según el lugar en que se hizo. La línea negra es la media. Cero es su nivel habitual; por encima, peor.','Each point is one exercise in one set, placed by its position. The black line is the average. Zero is the usual level; above it is worse.')+'</p>'+chPos(R):'')+posTxt(R));
   ib(h2(L('Nivel respecto al ranking','Level compared with the ranking'))+(lv.length?'<p class="cp"><span class="k r2" style="border-radius:50%;margin-left:0"></span>'+(S>1?L('su mejor serie','best set')+' <span class="k o"></span>'+L('su media en la sesión. ','session average. '):L('su resultado. ','result. '))+L('Escala de 0 a 100: más a la derecha, mejor.','Scale from 0 to 100: further right is better.')+'</p>':'')+chLevel(R)+lvTxt(R));
