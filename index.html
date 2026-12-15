@@ -377,18 +377,19 @@ if('serviceWorker' in navigator){
 
   /* ---- Lab: cuerpo del informe (14-dic-2026), el mismo en pantalla y en PDF ---- */
   .inf{color:#191919;font:14px/1.5 Arial,Helvetica,sans-serif;text-align:left;} .inf *{box-sizing:border-box;} .inf p{margin:5px 0 8px;} .inf svg{display:block;width:100%;height:auto;font-family:Arial,Helvetica,sans-serif;}
-  .inf h2{font-size:18px;line-height:1.25;margin:26px 0 5px;text-transform:none;letter-spacing:0;color:#191919;text-align:left;} .inf h2 i{font-style:normal;background:var(--rojo);color:#fff;border-radius:5px;padding:1px 9px;margin-right:9px;}
-  .inf h3{font-size:16px;margin:14px 0 0;} .inf h3 small{font-weight:400;color:#666;font-size:12.5px;} .inf .cp{color:#555;font-size:12.5px;margin:2px 0 6px;} .inf .nt{color:#555;font-size:12px;}
+  .inf h2{position:relative;display:flex;align-items:stretch;font-size:18px;line-height:22px;margin:20px 0 8px;text-transform:none;letter-spacing:0;color:#191919;text-align:left;} .inf .ib:first-child h2{margin-top:6px;}
+  .inf h2 u{position:absolute;left:0;right:0;bottom:0;height:15px;background:#f3d6cf;border-radius:4px;} .inf h2 i{position:relative;font-style:normal;background:var(--rojo);color:#fff;border-radius:5px;padding:6px 13px;} .inf h2 span{position:relative;padding:8px 10px 4px;} .inf h2.sn span{border-left:6px solid var(--rojo);}
+  .inf .fh{font-size:15px;line-height:1.45;margin:4px 0 8px;} .inf .fh b{font-size:17px;} .inf .gap{height:10px;} .inf .fa td:first-child{width:140px;}
+  .inf h3{font-size:16px;margin:12px 0 0;} .inf h3 small{font-weight:400;color:#666;font-size:12.5px;} .inf .cp{color:#555;font-size:12.5px;margin:2px 0 6px;} .inf .nt{color:#555;font-size:12px;}
   .inf .id{display:flex;flex-wrap:wrap;gap:8px 30px;margin:6px 0 12px;justify-content:center;text-align:center;} .inf .id small{display:block;color:#666;}
   .inf .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0;} .inf .tl div{border:1px solid #d9d9d4;border-top:4px solid var(--rojo);border-radius:6px;padding:8px 10px;} .inf .tl b{display:block;font-size:23px;line-height:1.3;} .inf .tl span{display:block;font-size:12px;line-height:1.3;color:#555;}
   .inf .cl{margin:4px 0;padding-left:22px;} .inf .cl li{margin:7px 0;}
-  .inf .df{border-left:4px solid var(--rojo);background:#f7f5f2;padding:7px 12px;margin:6px 0 10px;} .inf .df h4{margin:0;font-size:13px;} .inf .df p,.inf .df ul{margin:2px 0;} .inf .df ul{padding-left:18px;} .inf .df small{color:#555;}
+  .inf .df{border-left:4px solid var(--rojo);background:#f7f5f2;padding:5px 12px;margin:4px 0 8px;} .inf .df h4{margin:0;font-size:13px;} .inf .df p,.inf .df ul{margin:2px 0;} .inf .df ul{padding-left:18px;} .inf .df small{color:#555;}
   .inf .ox{overflow-x:auto;} .inf table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px;} .inf .pt th,.inf .dt th{text-align:left;font-size:12px;color:#555;border-bottom:2px solid #191919;padding:4px 6px;} .inf .pt td,.inf .dt td{border-bottom:1px solid #e2e2de;padding:6px;vertical-align:top;} .inf .pt small{display:block;color:#666;} .inf .dt small{color:#666;} .inf .dt small.bl{display:block;} .inf .dt .t td{border-top:2px solid #191919;}
-  .inf .ht th,.inf .ft th{font-size:12.5px;padding:3px;} .inf .ht td{text-align:center;border:2px solid #fff;padding:6px 2px;} .inf .ht td b{display:block;white-space:nowrap;} .inf .ht td small{font-size:11px;color:#333;} .inf .ht td.n,.inf .ft td.n{text-align:left;font-weight:700;width:118px;}
-  .inf .ft{table-layout:fixed;} .inf .ft th:first-child{width:118px;} .inf .ft td{vertical-align:top;border-top:1px solid #ddd;padding:6px 8px;} .inf .ft span{display:block;font-size:11px;color:#555;margin-bottom:3px;} .inf .fb{height:9px;background:#e9e9e5;border-radius:5px;overflow:hidden;} .inf .fb i{display:block;height:100%;} .inf .fb .ko{background:var(--rojo);} .inf .fb .ok{background:#8d8d88;}
+  .inf .ht th{font-size:12.5px;padding:3px;} .inf .ht td{text-align:center;border:2px solid #fff;padding:6px 2px;} .inf .ht td b{display:block;white-space:nowrap;} .inf .ht td small{font-size:11px;color:#333;} .inf .ht td.n{text-align:left;font-weight:700;width:118px;}
   .inf .fi{margin:26px 0 4px;break-inside:avoid;page-break-inside:avoid;} .inf .fi b{display:block;font-size:15px;} .inf .fi span{color:#555;font-size:13px;}
-  .inf .k{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px;} .inf .k.b{background:#6f9ac2;} .inf .k.r{background:#cb7a6c;} .inf .k.r2{background:var(--rojo);} .inf .k.g{background:#8d8d88;} .inf .k.o{border:2.5px solid var(--rojo);border-radius:50%;}
-  @media (max-width:520px){ .inf .ht td.n,.inf .ft td.n,.inf .ft th:first-child{width:82px;font-size:12px;} .inf .ht td b{font-size:12px;} .inf .ft td{padding:6px 4px;} .inf .pt td{padding:6px 4px;} }
+  .inf .k{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px;} .inf .k.b{background:#6f9ac2;} .inf .k.r{background:#cb7a6c;} .inf .k.r2{background:var(--rojo);} .inf .k.g{background:#7d7d78;} .inf .k.c{border-radius:50%;} .inf .k.o{border:2.5px solid var(--rojo);border-radius:50%;}
+  @media (max-width:520px){ .inf .ht td.n{width:82px;font-size:12px;} .inf .ht td b{font-size:12px;} .inf .fa td:first-child{width:92px;} .inf .pt td{padding:6px 4px;} }
   .lr-dots{display:flex;justify-content:center;gap:8px;margin:8px 0 2px;} .lr-dots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--rojo);box-sizing:border-box;} .lr-dots i.x{background:var(--rojo);}
 
   /* ---- Lab: informe PDF (paso 8), mismo esquema que los informes de RDS Activacion ---- */
@@ -401,9 +402,9 @@ if('serviceWorker' in navigator){
   #labRptBar button.ghost{background:transparent;border:1.5px solid #fff;}
   #rptBody{max-width:760px;margin:0 auto;padding:52px 14px 28px;box-sizing:border-box;color:#191919;font-family:Arial,Helvetica,sans-serif;}
   #rptBody .rpt-t{width:100%;border-collapse:collapse;} #rptBody .rpt-t>tbody>tr>td,#rptBody .rpt-t>thead>tr>td{padding:0;vertical-align:top;border:0;}
-  #labPdfBox{position:absolute;left:0;top:0;width:718px;height:0;overflow:hidden;opacity:0;pointer-events:none;} #labPdfBox>div{width:718px;-webkit-text-size-adjust:none;text-size-adjust:none;} #labPdfBox .inf{font-size:13.5px;} #labPdfBox .inf .ox{overflow:visible;}
+  #labPdfBox{position:absolute;left:0;top:0;width:718px;height:0;overflow:hidden;opacity:0;pointer-events:none;} #labPdfBox>div{width:718px;-webkit-text-size-adjust:none;text-size-adjust:none;} #labPdfBox .inf{font-size:13.5px;} #labPdfBox .inf .ox{overflow:visible;} #labPdfBox .inf .fa td:first-child{width:140px;} #labPdfBox .inf .ht td.n{width:118px;font-size:13px;} #labPdfBox .inf .ht td b{font-size:13px;} #labPdfBox .inf .pt td{padding:6px;} #labPdfBox .inf .pt td:first-child{width:190px;}
   #labRptHead{text-align:center;padding:6px 0 4px;}
-  #labRptHead .lg{display:flex;justify-content:center;margin-bottom:8px;} #labRptHead .lg img{height:56px;max-width:100%;object-fit:contain;}
+  #labRptHead .lg{display:flex;justify-content:center;margin-bottom:12px;background:#000;padding:4px 8px;} #labRptHead .lg img{height:56px;max-width:100%;object-fit:contain;}
   #labRptHead .t1{font-weight:900;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rojo);}
   #labRptHead .t2{font-weight:900;font-size:21px;margin-top:2px;}
   #labRptHead .t3{font-size:15px;font-weight:700;margin-top:6px;}
@@ -414,10 +415,10 @@ if('serviceWorker' in navigator){
     body.lab-rpt #labRptBar{display:none!important;}
     body.lab-rpt *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
     #rptBody{padding:0;max-width:none;}
-    #labRptHead .lg{position:fixed;top:0;left:0;right:0;height:14mm;margin:0;align-items:center;} #labRptHead .lg img{height:14mm;}
+    #labRptHead .lg{position:fixed;top:0;left:0;right:0;height:14mm;margin:0;padding:0;align-items:center;} #labRptHead .lg img{height:13mm;}
     #rptBody .rpt-sp{height:17mm;}
-    #rptBody .inf{font-size:13.5px;} #rptBody .inf .ib,#rptBody .inf svg,#rptBody .inf .df,#rptBody .inf tr,#rptBody .inf .tl{break-inside:avoid;page-break-inside:avoid;}
-    #rptBody .inf h2,#rptBody .inf h3,#rptBody .inf .cp{break-after:avoid;page-break-after:avoid;} #rptBody .inf .cv{break-after:page;page-break-after:always;} #rptBody .inf .ox{overflow:visible;}
+    #rptBody .inf{font-size:13.5px;} #rptBody .inf h2,#rptBody .inf svg,#rptBody .inf .fh,#rptBody .inf .df,#rptBody .inf tr,#rptBody .inf .tl{break-inside:avoid;page-break-inside:avoid;}
+    #rptBody .inf h2,#rptBody .inf h3,#rptBody .inf .cp,#rptBody .inf .fh{break-after:avoid;page-break-after:avoid;} #rptBody .inf .cv{break-after:page;page-break-after:always;} #rptBody .inf .ox{overflow:visible;}
   }
 </style>
 </head>
@@ -492,7 +493,7 @@ if('serviceWorker' in navigator){
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v93</div>
+    <div class="app-ver">v94</div>
   </footer>
 
 </div>
@@ -2740,7 +2741,7 @@ if(typeof module!=='undefined' && module.exports) module.exports=API; else root.
    - Orden: una cifra por ejercicio y serie, quitando ejercicio, serie y tendencia propia (el orden rotado es ciclico y se confunde con ella). */
 (function(root){
 var S0=root.LABSTATS || (typeof require!=='undefined' ? require('./lab-stats.js') : null);
-var RED='#A23A29', INK='#191919', G2='#5f5f5f', GR='#e4e4e0', ALFA=0.05, MIN_N=10, W=690, EN=false;
+var RED='#A23A29', INK='#191919', G2='#5f5f5f', GR='#e4e4e0', GD='#7d7d78', ALFA=0.05, MIN_N=10, W=690, EN=false;
 function L(es,en){ return EN?en:es; }
 function q(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function fin(a){ return a.filter(function(v){ return isFinite(v) && v!==null; }); }
@@ -2750,6 +2751,7 @@ function dc1(v){ return EN?v.toFixed(1):v.toFixed(1).replace('.',','); }
 function pct(v){ return isFinite(v)?(v>0.05?'+':v<-0.05?'−':'')+dc1(Math.abs(v))+L(' %','%'):'–'; }
 function join(l){ return l.length<2?l.join(''):l.slice(0,-1).join(', ')+L(' y ',' and ')+l[l.length-1]; }
 function plur(n,w){ return n+' '+w+(n===1?'':'s'); }
+function hs(t){ return '<h2 class="sn"><u></u><span>'+t+'</span></h2>'; }   /* titulo sin numero */
 function lc(s){ return s.charAt(0).toLowerCase()+s.slice(1); }
 function ticks(lo,hi,n){ if(!(hi>lo)){ lo-=1; hi+=1; } var st=Math.pow(10,Math.floor(Math.log10((hi-lo)/n))), e=(hi-lo)/n/st; st*=e>=5?10:e>=2?5:e>=1?2:1; var a=Math.floor(lo/st)*st,t=[]; for(var v=a;v<hi+st*0.999;v+=st) t.push(Math.round(v*1e6)/1e6); return t; }
 function valid(a){ return (a.trials||[]).filter(function(t){ return t.ok && t.rt!=null && t.kind!=='nogo'; }).map(function(t){ return t.rt; }); }
@@ -2830,7 +2832,7 @@ function calc(ses, atts, o){
     at:mean(F.map(function(a){ return 100*a.trials.length/R.ex[a.exIdx].len; })),
     byS:R.g.map(function(_,i){ return F.filter(function(a){ return a.serie===i+1; }).length; }), byE:R.ex.map(function(X){ return F.filter(function(a){ return a.exIdx===X.e; }).length; }),
     first:test.filter(function(a){ return a.attemptN===1 && a.status==='completed'; }).length };
-  R.change=100*(R.g[S-1].m/R.g[0].m-1);
+  R.change=100*(R.g[S-1].m/R.g[0].m-1); R.D=failCalc(R);
   return R;
 }
 
@@ -2844,22 +2846,22 @@ function dot(x,y,r,tip){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'
 function sName(i,bw){ return (bw>=58?L('Serie ','Set '):'S')+(i+1); }
 function chGlobal(R){
   var G=R.g.map(function(g){ return {m:R.pu?g.m-100:g.m,ci:g.ci,t:R.gf(g.m)}; }), sec=!R.pu&&R.G[0].sec, bw=(W-56)/R.S, sm=bw<110, X=function(i){ return 48+bw*(i+.5); };
-  var lo=Math.min.apply(null,G.map(function(g){ return g.m-g.ci; })), hi=Math.max.apply(null,G.map(function(g){ return g.m+g.ci; })), tk=ticks(lo,hi,4), y=scale(tk,30,190), o=axis(tk,y,R.pu?'%':'',sec);
+  var lo=Math.min.apply(null,G.map(function(g){ return g.m-g.ci; })), hi=Math.max.apply(null,G.map(function(g){ return g.m+g.ci; })), tk=ticks(lo,hi,4), y=scale(tk,26,150), o=axis(tk,y,R.pu?'%':'',sec);
   o+='<polyline points="'+G.map(function(g,i){ return X(i)+','+y(g.m); }).join(' ')+'" fill="none" stroke="'+RED+'" stroke-width="2" opacity=".4"/>';
   G.forEach(function(g,i){ var x=X(i), a=y(g.m-g.ci), b=y(g.m+g.ci); o+=Ln(x,a,x,b,RED,2)+Ln(x-7,a,x+7,a,RED,2)+Ln(x-7,b,x+7,b,RED,2)+dot(x,y(g.m),7,L('Serie ','Set ')+(i+1)+': '+g.t)
-    +(sm?T(x,b-7,g.t.replace(/ ms$/,''),{s:13,w:700,c:INK,h:1}):T(x+14,y(g.m)+5,g.t,{a:'start',s:15,w:700,c:INK,h:1}))+T(x,212,sName(i,bw),{s:13,w:700,c:INK}); });
-  return svg(220,L('Media de los ejercicios en cada serie','Average of the exercises in each set'),o);
+    +(sm?T(x,b-7,g.t.replace(/ ms$/,''),{s:13,w:700,c:INK,h:1}):T(x+14,y(g.m)+5,g.t,{a:'start',s:15,w:700,c:INK,h:1}))+T(x,172,sName(i,bw),{s:13,w:700,c:INK}); });
+  return svg(180,L('Media de los ejercicios en cada serie','Average of the exercises in each set'),o);
 }
 function chEx(X){
   if(!X.all.length) return '';
-  var v=X.all.slice().sort(function(a,b){ return a-b; }), tk=ticks(v[0],v[v.length-1],4), bw=(W-56)/X.ser.length, sm=bw<110, top=sm?34:22, y=scale(tk,top,196), o=axis(tk,y,'ms',X.sec);
+  var v=X.all.slice().sort(function(a,b){ return a-b; }), tk=ticks(v[0],v[v.length-1],4), bw=(W-56)/X.ser.length, sm=bw<110, top=sm?34:22, y=scale(tk,top,146), o=axis(tk,y,'ms',X.sec);
   X.ser.forEach(function(z,i){ var x0=48+bw*i, n=z.v.length, pad=sm?8:14, w=bw-(sm?16:62), f=function(k){ return x0+pad+w*(n>1?k/(n-1):.5); };
-    if(i) o+=Ln(x0,16,x0,200,'#cfcfca',1);
+    if(i) o+=Ln(x0,16,x0,150,'#cfcfca',1);
     z.v.forEach(function(r,k){ o+='<circle cx="'+f(k).toFixed(1)+'" cy="'+y(r).toFixed(1)+'" r="'+(n>40||sm?3.4:4.2)+'" fill="'+(z.part?'#fff':RED)+'" fill-opacity="'+(z.part?1:.45)+'" stroke="'+RED+'" stroke-opacity="'+(z.part?1:.6)+'" stroke-width="'+(z.part?1.6:.8)+'" data-tip="'+L('Serie ','Set ')+z.s+L(' · respuesta ',' · response ')+(k+1)+' · '+q(X.f(r))+'"/>'; });
     if(n) o+=Ln(x0+(sm?3:6),y(z.m),x0+bw-(sm?3:42),y(z.m),INK,2.5,z.part?'stroke-dasharray="6 4"':'')+(sm?T(x0+bw/2,26,X.f0(z.m),{s:14,w:700,c:INK}):T(x0+bw-6,y(z.m)+5,X.f0(z.m),{a:'end',s:15,w:700,c:INK,h:1}));
     var st=z.none?L('Sin hacer','Not done'):z.part?(bw<76?L('No sup.','Not p.'):L('No superado','Not passed')):z.mark!=null?(bw<76?L('m. ','s. '):L('marca ','score '))+z.mark:z.fails.length?(bw<76?z.fails.length+' f.':(EN&&!sm?'after ':'')+plur(z.fails.length,L('fallo','fail'))+(sm||EN?'':' antes')):(sm?'':L('A la primera','First attempt'));
-    o+=T(x0+bw/2,216,sName(i,bw),{s:13,w:700,c:INK})+T(x0+bw/2,231,st,{s:11,w:z.part?700:400,c:z.part?RED:G2}); });
-  return svg(238,L('Respuestas de '+X.name+' en cada serie','Responses in '+X.name+' in each set'),o);
+    o+=T(x0+bw/2,166,sName(i,bw),{s:13,w:700,c:INK})+T(x0+bw/2,180,st,{s:11,w:z.part?700:400,c:z.part?RED:G2}); });
+  return svg(186,L('Respuestas de '+X.name+' en cada serie','Responses in '+X.name+' in each set'),o);
 }
 function chPos(R){
   var all=cat(R.pos.map(function(g){ return g.v; })), tk=ticks(Math.min.apply(null,all.concat([-4])),Math.max.apply(null,all.concat([4])),4), y=scale(tk,30,160), bw=(W-56)/R.K, sm=bw<130, hw=Math.min(36,bw/2-4), o=axis(tk,y,'%')+Ln(48,y(0),W-8,y(0),'#888',1.5);
@@ -2872,10 +2874,6 @@ function heat(R){
   function col(v){ if(!isFinite(v)) return '#f1f1ee'; var k=Math.min(1,Math.abs(v)/12), c=v>0?[176,66,46]:[38,98,160]; return 'rgb('+c.map(function(x){ return Math.round(246+(x-246)*k*.75); }).join(',')+')'; }
   return '<div class="ox"><table class="ht">'+head(R)+R.ex.map(function(X,e){ return '<tr><td class="n">'+q(X.name)+'</td>'+X.ser.map(function(z,i){ var v=R.dev[e][i]; return '<td style="background:'+col(v)+'"><b>'+pct(v)+'</b><small>'+(z.none?L('sin hacer','not done'):z.part?L('no superado','not passed'):EN?(R.S>5||W<500?'':'done ')+ord(z.pos):(R.S>5||W<500?'':'fue el ')+z.pos+'.º')+'</small></td>'; }).join('')+'</tr>'; }).join('')+'</table></div>';
 }
-function chFail(R){ var sm=R.S>5||W<500;
-  return '<div class="ox"><table class="ft">'+head(R)+R.ex.map(function(X){ return '<tr><td class="n">'+q(X.name)+'</td>'+X.ser.map(function(z){ return '<td>'+z.tries.map(function(a){ var ok=a.status==='completed', n=a.trials.length, m=a.summary&&a.summary.completedR;
-    return '<div class="fb"><i class="'+(ok?'ok':'ko')+'" style="width:'+(ok?100:Math.max(4,100*n/X.len))+'%"></i></div><span>'+(EN?(ok?(m!=null?'score '+m:sm?'passed':'completed'):!n?(sm?'at start':'failed at the start'):sm?(X.n?n+' of '+X.n:ord(n)):'failed at '+n+(X.n?' of '+X.n:'')):ok?(m!=null?'marca '+m:sm?'bien':'completado'):!n?(sm?'al inicio':'falla al empezar'):sm?n+(X.n?' de '+X.n:'.º'):'falla en el '+n+(X.n?' de '+X.n:''))+'</span>'; }).join('')+'</td>'; }).join('')+'</tr>'; }).join('')+'</table></div>';
-}
 function chLevel(R){
   var x=function(c){ return 8+(W-16)*c/100; }, y=0, o='';
   R.ex.forEach(function(X){ var l=X.lv, sm=W<500;
@@ -2885,6 +2883,95 @@ function chLevel(R){
     o+=Ln(x(0),y+38,x(100),y+38,'#d4d4cf',6,'stroke-linecap="round"')+Ln(x(l.mean),y+38,x(l.best),y+38,RED,3)+'<circle cx="'+x(l.mean)+'" cy="'+(y+38)+'" r="6.5" fill="#fff" stroke="'+RED+'" stroke-width="2.5" data-tip="'+L('Su media: centil '+l.mean,'Average: '+ord(l.mean)+' percentile')+'"/>'+dot(x(l.best),y+38,8.5,L('Su mejor serie: centil '+l.best,'Best set: '+ord(l.best)+' percentile')); y+=58; });
   [0,25,50,75,100].forEach(function(c){ o+=T(c===0?0:c===100?W:x(c),y+8,c,{s:11,a:c===0?"start":c===100?"end":"middle"}); });
   return svg(y+14,L('Centil en cada ejercicio respecto al ranking','Percentile in each exercise compared with the ranking'),o);
+}
+
+/* ---------- fallos: donde, cuando y como (15-dic-2026) ---------- */
+function perm(M){   /* probabilidad de que los fallos se junten tanto en una columna por azar: se barajan dentro de cada fila */
+  var K=M.length, S=M[0].length, z=7, h=0, N=4000; function rnd(){ z=(z*16807)%2147483647; return z/2147483647; }
+  function st(A){ var b=0; for(var c=0;c<S;c++){ var t=0; for(var r=0;r<K;r++) t+=A[r][c]; b=Math.max(b,t); } return b; }
+  var o=st(M); for(var i=0;i<N;i++){ var A=M.map(function(l){ l=l.slice(); for(var k=S-1;k>0;k--){ var j=Math.floor(rnd()*(k+1)),t=l[k]; l[k]=l[j]; l[j]=t; } return l; }); if(st(A)>=o) h++; }
+  return h/N;
+}
+function failCalc(R){   /* at: % del ejercicio hecho al fallar. pace: ritmo de las 3 respuestas anteriores respecto a su media (%) */
+  var M=R.ex.map(function(X){ return X.ser.map(function(z){ return z.fails.length; }); }), l=[], ok=[];
+  R.ex.forEach(function(X){ X.ser.forEach(function(z){ z.tries.forEach(function(a,k){ var w=valid(a).slice(-3), nx=z.tries[k+1], pc=!X.err&&w.length===3?100*(mean(w)/(z.part?X.m:z.m)-1):NaN; if(a.status!=='failed'){ ok.push({pace:pc}); return; }
+    l.push({at:Math.min(100,100*a.trials.length/X.len),why:a.reason,pace:pc,next:nx?nx.status:null}); }); }); });
+  return {M:M,l:l,ok:ok,pS:R.S>1&&l.length?perm(M):1,pE:R.K>1&&l.length?perm(M[0].map(function(_,c){ return M.map(function(r){ return r[c]; }); })):1};
+}
+function Rc(x,y,w,h,c,r,k){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||0)+'" fill="'+c+'"'+(k?' stroke="'+k+'" stroke-width="1.6"':'')+'/>'; }
+function nm2(y,t,w){   /* nombre del ejercicio en una o dos lineas, segun el hueco */
+  var mx=Math.floor(w/7), l=['']; String(t).split(' ').forEach(function(p){ var c=l[l.length-1]; if(!c) l[l.length-1]=p; else if((c+' '+p).length<=mx) l[l.length-1]=c+' '+p; else l.push(p); });
+  if(l.length>2) l=[l[0],l.slice(1).join(' ')]; l=l.map(function(s){ return s.length>mx+1?s.slice(0,mx)+'…':s; });
+  return l.map(function(s,i){ return T(0,y+4+(l.length>1?(i?7:-7):0),q(s),{a:'start',s:l.length>1?11.5:12.5,w:700,c:INK}); }).join('');
+}
+function pack(n,c){ var r=Math.ceil(n/c), l=[], i; for(i=0;i<r;i++) l.push(Math.floor(n/r)+(i<n%r?1:0)); return l; }   /* n puntos en filas equilibradas de c como mucho: 4 -> 2+2, 5 -> 3+2 */
+function grid(n,c,cx,cy,g){ var o=[], l=pack(n,c); l.forEach(function(m,i){ for(var k=0;k<m;k++) o.push([cx+(k-(m-1)/2)*g,cy+(i-(l.length-1)/2)*g]); }); return o; }
+function cDot(x,y,r,c,tip){ return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width=".8"'+(tip?' data-tip="'+q(tip)+'"':'')+'/>'; }
+function chMap(R,D){   /* ejercicios en filas, series en columnas; cada circulo es un intento, todos del mismo tamano y centrados en su casilla (hasta 3 por fila) */
+  var sm=W<500, N=sm?88:136, E=sm?40:96, bw=(W-N-E)/R.S, y=24, bx=N+bw*R.S+(sm?10:14), bl=sm?0:E-38, tS=R.F.byS, tE=R.F.byE, mx=Math.max.apply(null,tE.concat([1])), ms=Math.max.apply(null,tS), i, o='';
+  var most=Math.max.apply(null,cat(R.ex.map(function(X){ return X.ser.map(function(z){ return z.tries.length; }); })).concat([1])), c=Math.min(3,most), rad=function(){ return Math.min(10,(bw-8)/c/2-.8); }; while(c>1 && rad()<7.5) c--;
+  var r=Math.max(5,rad()), g=2*r+(r<10?1.6:4);
+  for(i=0;i<R.S;i++) o+=T(N+bw*(i+.5),14,sName(i,bw),{s:12.5,w:700,c:INK}); o+=T(bx,14,L('Fallos',sm?'Fails':'Failures'),{a:'start',s:sm?11:12.5,w:700,c:INK});
+  R.ex.forEach(function(X,e){ var rh=Math.max.apply(null,X.ser.map(function(z){ return 32+(Math.max(1,Math.ceil(z.tries.length/c))-1)*g; })), cy=y+rh/2; o+=nm2(cy,X.name,N-4);
+    X.ser.forEach(function(z,i){ var x=N+bw*i, f=z.fails.length, p=grid(z.tries.length,c,x+bw/2,cy,g);
+      o+=Rc(x+2,y+2,bw-4,rh-4,f?(f>1?'#f3d3cc':'#f9e7e3'):'#f5f5f2',5,z.part?RED:null);
+      z.tries.forEach(function(a,k){ var ok=a.status==='completed', n=a.trials.length||(ok?'':1), s=(r<9?9:10.5)-(n>99?2:0); o+=cDot(p[k][0],p[k][1],r,ok?GD:RED,ok?L('Superado','Passed'):L('Falló en la respuesta ','Failed at response ')+n)+T(p[k][0].toFixed(1),(p[k][1]+s*.36).toFixed(1),n,{s:s,w:700,c:'#fff'}); }); });
+    var w=bl*tE[e]/mx; if(w) o+=Rc(bx,cy-6,w,12,RED,3); o+=T(bx+(w?w+7:0),cy+5,tE[e],{a:'start',s:14,w:700,c:tE[e]?INK:'#999'}); y+=rh; });
+  if(R.S>1){ o+=Ln(0,y+4,W,y+4,'#191919',1)+T(0,y+24,sm?L('Por serie','By set'):L('Fallos por serie','Failures by set'),{a:'start',s:12.5,w:700,c:INK}); tS.forEach(function(n,i){ o+=T(N+bw*(i+.5),y+25,n,{s:16,w:700,c:n===ms&&n?RED:n?INK:'#999'}); }); o+=T(bx,y+25,R.F.n,{a:'start',s:16,w:700,c:INK}); }
+  return svg(y+(R.S>1?34:4),L('Mapa de fallos por ejercicio y serie','Map of failures by exercise and set'),o);
+}
+function beads(l,cy){   /* l: [x, rojo]. Los de la misma x se apilan alrededor de la linea media, con los rojos en el centro */
+  var c={}, mx=1, o='', re=''; l.forEach(function(p){ var k=p[0].toFixed(1); (c[k]=c[k]||[]).push(p[1]); mx=Math.max(mx,c[k].length); }); var st=mx>1?Math.min(13,48/(mx-1)):13;
+  Object.keys(c).forEach(function(k){ var n=c[k].length, ys=c[k].map(function(_,i){ return (i-(n-1)/2)*st; }).sort(function(a,b){ return Math.abs(a)-Math.abs(b); }); c[k].sort(function(a,b){ return b-a; }).forEach(function(red,i){ var d=cDot(+k,cy+ys[i],6,red?RED:GD); if(red) re+=d; else o+=d; }); });
+  return o+re; }
+function third(v){ return v<=100/3?0:v<=200/3?1:2; }
+function chMom(D){   /* dos graficas: hasta donde llego cada intento y ritmo justo antes de acabar (en pantalla estrecha, una debajo de otra). Rojo, fallo; gris, superado */
+  var sm=W<640, A=sm?W:330, B=sm?0:360, w=W-B, o='', t=[0,0,0,D.ok.length], l=D.l, y=86, bw=A/4; l.forEach(function(x){ t[third(x.at)]++; }); var mt=Math.max(t[0],t[1],t[2]), big=Math.max(mt,t[3]), g=14;
+  while(g>5 && Math.floor((bw-8)/g)*Math.floor(58/g)<big) g-=.5;
+  o+=T(0,14,L('¿En qué momento del ejercicio falla?','At what point in the exercise?'),{a:'start',s:13,w:700,c:INK});
+  [L('Principio','Start'),L('Mitad','Middle'),L('Final','End'),L('Superado','Passed')].forEach(function(n,i){ var ok=i===3, on=!ok&&t[i]===mt, cm=Math.floor((bw-8)/g), rows=Math.min(Math.floor(58/g),Math.max(Math.ceil(t[i]/cm),Math.ceil(Math.sqrt(t[i]/2)))); o+=Rc(i*bw+1,24,bw-2,62,on?'#f9e7e3':'#f5f5f2',4);
+    if(t[i]) grid(t[i],Math.ceil(t[i]/rows),(i+.5)*bw,55,g).forEach(function(p){ o+=cDot(p[0],p[1],Math.min(6,g/2-.5),ok?GD:RED); });
+    o+=T((i+.5)*bw,y+16,n,{c:INK})+T((i+.5)*bw,y+33,plur(t[i],ok?L('intento','attempt'):L('fallo','failure')),{w:700,c:on?RED:G2}); });
+  var p=l.filter(function(x){ return isFinite(x.pace); }), pk=D.ok.filter(function(x){ return isFinite(x.pace); }), q0=sm?142:0, mid=B+w/2, n0=p.filter(function(x){ return x.pace<0; }).length; y+=q0;
+  var lim=Math.max(12,Math.min(30,1.08*Math.max.apply(null,p.concat(pk).map(function(x){ return Math.abs(x.pace); }).concat([0])))), nb=Math.floor((w/2-4)/13);   /* escala: del 12 al 30 % segun los datos, en columnas de un punto de ancho */
+  function px(x){ var k=Math.floor(x.pace/lim*nb); return mid+13*(Math.max(-nb,Math.min(nb-1,k))+.5); }
+  o+=T(B,q0+14,L('¿A qué ritmo iba justo antes de fallar?','At what pace, just before failing?'),{a:'start',s:13,w:700,c:INK})+Rc(B+1,q0+24,w/2-2,62,'#f5f5f2',4)+Rc(mid+1,q0+24,w/2-2,62,'#f5f5f2',4);
+  if(!p.length) o+=T(mid,y-26,L('No hay datos suficientes','Not enough data'),{s:13});
+  else o+=Ln(mid,q0+20,mid,y+4,INK,1.5)+beads(p.map(function(x){ return [px(x),1]; }).concat(pk.map(function(x){ return [px(x),0]; })),y-31)
+    +T(B+2,y+16,L('Más rápido','Faster'),{a:'start',c:INK})+T(mid,y+16,L('Su ritmo','Usual pace'),{w:700,c:INK})+T(W-2,y+16,L('Más lento','Slower'),{a:'end',c:INK})+T(B+2,y+33,plur(n0,L('fallo','failure')),{a:'start',w:700})+T(W-2,y+33,plur(p.length-n0,L('fallo','failure')),{a:'end',w:700});
+  return svg(y+40,L('Momento del ejercicio y ritmo antes de cada fallo','Point in the exercise and pace before each failure'),o)+(p.length&&pk.length?'<p class="cp">'+L('En el ritmo, los grises son las tres últimas respuestas de cada intento superado, para comparar.','In the pace chart, grey shows the last three responses of each passed attempt, for comparison.')+'</p>':'');
+}
+var WHY={early:['pulsar antes de la señal','responding before the signal'],nogo:['pulsar en un No-Go','responding on a No-Go'],wrong:['respuesta equivocada','wrong response'],slow:['no responder a tiempo','not responding in time'],lucky:['responder demasiado rápido','responding too fast'],guess:['responder demasiado rápido','responding too fast'],missed:['dejar escapar un estímulo','missing a stimulus'],time:['quedarse sin tiempo','running out of time'],multi:['tocar con varios dedos a la vez','touching with several fingers at once'],
+  fails:['quedarse sin vidas','running out of lives'],metralleta:['toques demasiado seguidos','taps too close together'],wrongdir:['dirección equivocada','wrong direction'],gap:['toques incompletos o demasiado lentos','incomplete or too slow taps'],sync:['no tocar con los dos dedos a la vez','not touching with both fingers at once'],extra:['toques de más','extra taps'],extrafinger:['dedos de más','extra fingers'],noswipe:['no deslizar','not swiping'],
+  overflow:['demasiados estímulos acumulados','too many stimuli piled up'],lift:['levantar el dedo','lifting the finger'],outside:['tocar fuera de la zona','touching outside the area'],onebyone:['mover los dedos de uno en uno','moving the fingers one at a time'],off:['salirse de la pista','leaving the track'],left:['salir de la app','leaving the app'],floor:['bola al suelo','ball on the floor'],anulado:['ejercicio anulado','exercise cancelled']};
+function cerca(p,uno){ return uno?L('Con '+uno+' no se puede saber si es casualidad.','With '+uno+' it is not possible to tell whether this is chance.'):p<ALFA?L('Es difícil que sea casualidad.','This is unlikely to be due to chance.'):L('Puede ser casualidad: conviene ver si se repite en otra sesión.','It may be due to chance: it is worth checking whether it happens again in another session.'); }
+function pattern(R){   /* -> [titulo, texto]: si los fallos se juntan (60 % o mas) en una serie o en un ejercicio */
+  if(EN) return patternE(R);
+  var F=R.F, D=R.D, is=top1(F.byS), ie=top1(F.byE), hs=R.S>1&&F.byS[is]/F.n>=.6, he=R.K>1&&F.byE[ie]/F.n>=.6, sn=is===R.S-1?'la última serie':is===0?'la primera serie':'la serie '+(is+1), nm=q(R.ex[ie].name), ne=D.M.filter(function(l){ return l[is]; }).length;
+  function all(n){ return n===F.n?'Sus '+F.n+' fallos están':n+' de sus '+F.n+' fallos están'; }
+  if(F.n<3) return ['Falla muy poco.',(F.n===1?'Solo tuvo un fallo':'Solo tuvo dos fallos')+': no se puede hablar de un patrón.'];
+  if(R.S===1&&R.K===1) return ['Falló '+F.n+' veces.','Con un solo ejercicio y una sola serie no se puede ver un patrón.'];
+  if(he&&hs&&D.M[ie][is]===F.n) return ['Solo falla en '+nm+', en '+sn+'.','Sus '+F.n+' fallos son seguidos, repitiendo ese ejercicio. Con una sola vez no se puede saber si se debe al ejercicio o al momento de la sesión.'];
+  if(he&&hs) return ['Falla en '+nm+' y en '+sn+'.',all(F.byE[ie])+' en ese ejercicio y '+F.byS[is]+' en esa serie. '+cerca(Math.max(D.pS,D.pE))];
+  if(hs) return [(F.byS[is]===F.n?'Solo falla':'Falla sobre todo')+' en '+sn+'.',all(F.byS[is])+' ahí'+(R.K>1?', repartidos en '+plur(ne,'ejercicio'):'')+'. '+(is===R.S-1?(R.K>1?'Apunta al momento de la sesión, no a un ejercicio: es':'Es')+' compatible con cansancio o pérdida de concentración. ':is===0?'Después '+(F.byS[is]===F.n?'no le vuelve a pasar':'casi no le pasa')+': es compatible con que necesita tiempo para entrar en ritmo. ':'')+cerca(D.pS,R.K>1?'':'un solo ejercicio')];
+  if(he) return [(F.byE[ie]===F.n?'Solo falla':'Falla sobre todo')+' en '+nm+'.',all(F.byE[ie])+' ahí'+(R.S>1?', en '+D.M[ie].filter(Boolean).length+' de las '+R.S+' series':'')+'. Apunta a una dificultad con lo que pide ese ejercicio'+md(R.ex[ie])+(R.S>1?', no al momento de la sesión':'')+'. '+cerca(D.pE,R.S>1?'':'una sola serie')];
+  return ['Sus fallos están repartidos.','Tuvo '+F.n+' y no se juntan en una serie ni en un ejercicio.'];
+}
+function failHTML(R){
+  var F=R.F, D=R.D, l=D.l; if(!F.n) return '<p><b>'+L('No falló ningún intento.','There were no failed attempts.')+'</b> '+L('Superó todo a la primera.','Everything was passed at the first attempt.')+'</p>';
+  var pt=pattern(R), t=[0,0,0]; l.forEach(function(x){ t[third(x.at)]++; });
+  var pc=l.filter(function(x){ return isFinite(x.pace); }), mp=mean(pc.map(function(x){ return x.pace; })), fs=pc.filter(function(x){ return x.pace<0; }).length, sg=pc.length>2&&Math.abs(mp)>=4&&(mp<0?fs:pc.length-fs)>=pc.length*.75;
+  var nx=l.filter(function(x){ return x.next; }), rec=nx.filter(function(x){ return x.next==='completed'; }).length, wy={}; l.forEach(function(x){ var k=(WHY[x.why]||['otros motivos','other reasons'])[EN?1:0]; wy[k]=(wy[k]||0)+1; });
+  var fin3=t[2]>=F.n*.6&&F.at>=60, ini=t[0]>=F.n*.6&&F.at<=40, big=(fin3?t[2]:t[0])>=F.n*.8, at=Math.round(F.at), m=F.n>2, kinds=join(Object.keys(wy).map(function(k){ return k+' ('+wy[k]+')'; }));
+  var cu=EN?(!m||!(fin3||ini)?(m?'At no particular point. ':'')+'On average, with '+at+'% of the exercise done.':(big?'Almost always':'Mostly')+(fin3?' towards the end':' at the start')+'. On average, with '+at+'% of the exercise done: '+(fin3?'a good start that is hard to sustain.':'it is hard to get going.'))
+    :(!m||!(fin3||ini)?(m?'En cualquier momento. ':'')+'Como media, con el '+at+' % del ejercicio hecho.':(big?'Casi siempre':'Sobre todo')+(fin3?' al final':' al principio')+'. Como media, con el '+at+' % del ejercicio hecho: '+(fin3?'empieza bien y le cuesta sostenerlo.':'le cuesta arrancar.'));
+  var co=pc.length<3?L('Muy pocos datos para saberlo.','Too little data to tell.'):!sg?L('A su ritmo normal: ni acelera ni frena de forma clara antes de fallar.','At the usual pace: no clear speeding up or slowing down before failing.')
+    :mp<0?L('Acelerado: sus tres respuestas anteriores al fallo son un '+dc1(-mp)+' % más rápidas que su media. Parece que se precipita.','Speeding up: the three responses before a failure are '+dc1(-mp)+'% faster than average. This looks like rushing.')
+    :L('Frenado: sus tres respuestas anteriores al fallo son un '+dc1(mp)+' % más lentas que su media. El fallo avisa antes de llegar.','Slowing down: the three responses before a failure are '+dc1(mp)+'% slower than average. The failure gives a warning.');
+  var af=(nx.length?L('En el intento siguiente lo supera '+rec+' de '+nx.length+(nx.length===1?' vez. ':' veces. '),'The next attempt was passed '+rec+' out of '+nx.length+(nx.length===1?' time. ':' times. ')):'')+(F.np.length?'<b>'+L('No superó:','Not passed:')+'</b> '+npTxt(R)+'.':L('Acabó superando '+(R.K===1?'el ejercicio.':'todos los ejercicios.'),(R.K===1?'The exercise was':'All exercises were')+' eventually passed.'));
+  var rows=[[L('Cuándo','When'),cu],[L('Cómo llega','Pace before'),co],[L('Tipo de fallo','Type of failure'),kinds.charAt(0).toUpperCase()+kinds.slice(1)+'.'],[L('Después del fallo','After a failure'),af]];
+  return '<div class="fh"><b>'+pt[0]+'</b> '+pt[1]+'</div><p class="cp">'+L('Cada círculo es un intento, con el número de respuestas que hizo:','Each circle is one attempt, with the number of responses given:')+' <span class="k r2 c"></span>'+L('fallo','failed')+' <span class="k g c"></span>'+L('superado.','passed.')+(F.np.length?L(' Con borde rojo, no lo superó.',' A red border means the exercise was not passed.'):'')+'</p>'+chMap(R,D)
+    +'<div class="gap"></div>'+chMom(D)+'<table class="dt fa">'+rows.map(function(r){ return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>'; }).join('')+'</table>';
 }
 
 /* ---------- textos ---------- */
@@ -2930,13 +3017,6 @@ function posTxt(R){
     +box(R.posSig?['Del primer puesto al último, los ejercicios salen un '+dc1(Math.abs(t.d))+' % '+(t.d>0?'peor':'mejor')+' <small>('+S0.pTxt(t.p)+', efecto '+S0.effLabel(t.r)+')</small>']:[],'Ninguna: ir el primero o el último de la serie no cambia su rendimiento de forma clara.');
 }
 function top1(l){ return l.indexOf(Math.max.apply(null,l)); }
-function failTxt(R){
-  if(EN) return failTxtE(R);
-  var F=R.F, me=top1(F.byE); if(!F.n) return '<p>Superó '+(R.K===1?'el ejercicio':'todos los ejercicios')+' a la primera.</p>';
-  return '<p>Superó a la primera '+F.first+' de los '+F.slots+' ejercicios. Falló '+plur(F.n,'intento')+' de '+F.tot+'. Como media, falla cuando lleva hecho el <b>'+Math.round(F.at)+' %</b> del ejercicio'+(F.at>60?': más bien hacia el final.':F.at<35?': más bien al principio.':'.')+'</p>'
-    +'<p>'+(R.K>1?'Donde más falla es en <b>'+q(R.ex[me].name)+'</b> ('+F.byE[me]+' de '+F.n+'). ':'')+(R.S>1?'Por series: '+join(F.byS.map(function(n,i){ return n+' en la '+(i+1); }))+'.':'')
-    +(F.np.length?' <b>Sin superar:</b> '+npTxt(R)+'.':'')+'</p>';
-}
 function npTxt(R){ return join(R.F.np.map(function(x){ return q(x.X.name)+(R.S>1?L(' en la serie ',' in set ')+x.z.s:''); })); }
 function lvs(R){ return R.ex.filter(function(X){ return X.lv && X.lv.ok; }).sort(function(a,b){ return b.lv.best-a.lv.best; }); }
 function md(X){ return X.mide?' ('+q(lc(X.mide))+')':''; }
@@ -2956,7 +3036,8 @@ function concl(R){
     var o=R.ex.map(function(X){ return {n:X.name,p:ends(X.pairs,R.S,X.ser[R.S-1].m-X.ser[0].m)}; }), up=o.filter(function(x){ return x.p&&x.p.d>0; }), dn=o.filter(function(x){ return x.p&&x.p.d<0; });
     if(R.K>1 && up.length+dn.length && (up.length+dn.length<R.K || (up.length&&dn.length))) l.push(['El cambio no es igual en todos los ejercicios.',(up.length?'Empeora con claridad en '+nl(up):'')+(up.length&&dn.length?' y mejora en '+nl(dn):dn.length?'Mejora con claridad en '+nl(dn):'')+'.'+(up.length+dn.length<R.K?' En el resto no hay un cambio claro.':'')]);
   }
-  if(F.np.length) l.push(['Se bloquea en '+npTxt(R)+'.',(R.K>1?q(R.ex[me].name)+' reúne '+F.byE[me]+' de los '+plur(F.n,'fallo'):'Tuvo '+plur(F.n,'fallo'))+(F.at>55?', casi siempre con el ejercicio avanzado: empieza bien y le cuesta sostenerlo.':F.at<35?', casi siempre al principio del ejercicio.':'.')]);
+  if(F.n>2){ var pt=pattern(R); l.push([pt[0],pt[1]+(F.np.length?' No superó '+npTxt(R)+'.':' Acabó superando '+(R.K===1?'el ejercicio.':'todos los ejercicios.'))]); }
+  else if(F.np.length) l.push(['Se bloquea en '+npTxt(R)+'.',(R.K>1?q(R.ex[me].name)+' reúne '+F.byE[me]+' de los '+plur(F.n,'fallo'):'Tuvo '+plur(F.n,'fallo'))+(F.at>55?', casi siempre con el ejercicio avanzado: empieza bien y le cuesta sostenerlo.':F.at<35?', casi siempre al principio del ejercicio.':'.')]);
   else if(F.n) l.push([F.n/F.tot>1/3?'Falla bastante, pero lo resuelve.':'Falla poco y lo resuelve.','Tuvo '+plur(F.n,'fallo')+' y acabó superando todos los ejercicios'+(R.K>1&&F.byE[me]>F.n/2&&F.n>2?'. La mayoría, en '+q(R.ex[me].name)+'.':'.')]);
   else l.push(['Muy fiable.','No falló ningún intento.']);
   if(R.posT) l.push(R.posSig?['El orden influye.','Los ejercicios le salen '+(R.posT.d>0?'peor':'mejor')+' cuando van al final de la serie.']:['No se ve efecto del orden.','Que un ejercicio vaya el primero o el último no explica sus resultados.']);
@@ -3004,11 +3085,16 @@ function posTxtE(R){
   return '<p>'+(R.bal?'Every exercise was done in every position the same number of times':'The exercises were not done in every position the same number of times, so this result is only a guide')+'. The effects of the exercise and of the set have already been removed, to show only what the order contributes.</p>'
     +box(R.posSig?['From first place to last, results are '+dc1(Math.abs(t.d))+'% '+(t.d>0?'worse':'better')+statE(t.p,t.r)]:[],'None: going first or last in the set does not clearly change performance.');
 }
-function failTxtE(R){
-  var F=R.F, me=top1(F.byE); if(!F.n) return '<p>'+(R.K===1?'The exercise was':'All exercises were')+' passed at the first attempt.</p>';
-  return '<p>'+F.first+' of '+F.slots+' exercises were passed at the first attempt. '+F.n+' of '+plur(F.tot,'attempt')+' failed. On average, a failure came when <b>'+Math.round(F.at)+'%</b> of the exercise had been completed'+(F.at>60?': more towards the end.':F.at<35?': more towards the start.':'.')+'</p>'
-    +'<p>'+(R.K>1?'Most failures were in <b>'+q(R.ex[me].name)+'</b> ('+F.byE[me]+' of '+F.n+'). ':'')+(R.S>1?'By set: '+join(F.byS.map(function(n,i){ return n+' in set '+(i+1); }))+'.':'')
-    +(F.np.length?' <b>Not passed:</b> '+npTxt(R)+'.':'')+'</p>';
+function patternE(R){
+  var F=R.F, D=R.D, is=top1(F.byS), ie=top1(F.byE), hs=R.S>1&&F.byS[is]/F.n>=.6, he=R.K>1&&F.byE[ie]/F.n>=.6, sn=is===R.S-1?'the last set':is===0?'the first set':'set '+(is+1), nm=q(R.ex[ie].name), ne=D.M.filter(function(l){ return l[is]; }).length;
+  function all(n){ return n===F.n?'All '+F.n+' failures were':n+' of the '+F.n+' failures were'; }
+  if(F.n<3) return ['Very few failures.',(F.n===1?'There was only one':'There were only two')+', so it is not possible to talk about a pattern.'];
+  if(R.S===1&&R.K===1) return [F.n+' failed attempts.','With a single exercise and a single set it is not possible to see a pattern.'];
+  if(he&&hs&&D.M[ie][is]===F.n) return ['Failures only in '+nm+', in '+sn+'.','All '+F.n+' failures were in a row, repeating that exercise. With a single occurrence it is not possible to tell whether the cause is the exercise or the moment of the session.'];
+  if(he&&hs) return ['Failures in '+nm+' and in '+sn+'.',all(F.byE[ie])+' in that exercise and '+F.byS[is]+' in that set. '+cerca(Math.max(D.pS,D.pE))];
+  if(hs) return ['Failures '+(F.byS[is]===F.n?'only':'mostly')+' in '+sn+'.',all(F.byS[is])+' there'+(R.K>1?', spread over '+plur(ne,'exercise'):'')+'. '+(is===R.S-1?(R.K>1?'This points to the moment of the session, not to one exercise: it is':'This is')+' consistent with fatigue or loss of concentration. ':is===0?'They '+(F.byS[is]===F.n?'did not happen':'hardly happened')+' afterwards: this is consistent with needing time to get up to speed. ':'')+cerca(D.pS,R.K>1?'':'a single exercise')];
+  if(he) return ['Failures '+(F.byE[ie]===F.n?'only':'mostly')+' in '+nm+'.',all(F.byE[ie])+' there'+(R.S>1?', in '+D.M[ie].filter(Boolean).length+' of the '+R.S+' sets':'')+'. This points to a difficulty with what that exercise demands'+md(R.ex[ie])+(R.S>1?', not to the moment of the session':'')+'. '+cerca(D.pE,R.S>1?'':'a single set')];
+  return ['Failures are spread out.','There were '+F.n+', and they are not concentrated in one set or one exercise.'];
 }
 function lvTxtE(R){ var l=lvs(R), a=l[0], b=l[l.length-1], all=R.ex.filter(function(X){ return X.lv; });
   return (l.length?'<p>The '+ord(a.lv.best)+' percentile means that the athlete’s '+(R.S>1?'best set':'result')+' beats the best score of '+a.lv.best+'% of the people in the ranking. '+(l.length>1&&a.lv.best>b.lv.best?'The strongest point is <b>'+q(a.name)+'</b>'+md(a)+', at '+aBand(a.lv.best)+' level, and the most room for improvement is in <b>'+q(b.name)+'</b>'+md(b)+', at '+aBand(b.lv.best)+' level.':'The level is '+bandE(a.lv.best)+'.')+'</p>':'<p>There are not enough people in the ranking for these modes to calculate a reliable percentile (minimum '+MIN_N+').</p>')
@@ -3024,7 +3110,8 @@ function conclE(R){
     var o=R.ex.map(function(X){ return {n:X.name,p:ends(X.pairs,R.S,X.ser[R.S-1].m-X.ser[0].m)}; }), up=o.filter(function(x){ return x.p&&x.p.d>0; }), dn=o.filter(function(x){ return x.p&&x.p.d<0; });
     if(R.K>1 && up.length+dn.length && (up.length+dn.length<R.K || (up.length&&dn.length))) l.push(['The change is not the same in every exercise.',(up.length?'There is a clear decline in '+nl(up):'')+(up.length&&dn.length?' and an improvement in '+nl(dn):dn.length?'There is a clear improvement in '+nl(dn):'')+'.'+(up.length+dn.length<R.K?' There is no clear change in the rest.':'')]);
   }
-  if(F.np.length) l.push(['Got stuck in '+npTxt(R)+'.',(R.K>1?q(R.ex[me].name)+' accounts for '+F.byE[me]+' of the '+fails(F.n):'There '+was+fails(F.n))+(F.at>55?', almost always well into the exercise: a good start that is hard to sustain.':F.at<35?', almost always at the start of the exercise.':'.')]);
+  if(F.n>2){ var pt=pattern(R); l.push([pt[0],pt[1]+(F.np.length?' Not passed: '+npTxt(R)+'.':' '+(R.K===1?'The exercise was':'All exercises were')+' eventually passed.')]); }
+  else if(F.np.length) l.push(['Got stuck in '+npTxt(R)+'.',(R.K>1?q(R.ex[me].name)+' accounts for '+F.byE[me]+' of the '+fails(F.n):'There '+was+fails(F.n))+(F.at>55?', almost always well into the exercise: a good start that is hard to sustain.':F.at<35?', almost always at the start of the exercise.':'.')]);
   else if(F.n) l.push([F.n/F.tot>1/3?'Frequent failures, but resolved.':'Few failures, all resolved.','There '+was+fails(F.n)+', and all exercises were eventually passed'+(R.K>1&&F.byE[me]>F.n/2&&F.n>2?'. Most of them were in '+q(R.ex[me].name)+'.':'.')]);
   else l.push(['Very reliable.','There were no failed attempts.']);
   if(R.posT) l.push(R.posSig?['Order matters.','Results are '+(R.posT.d>0?'worse':'better')+' when an exercise comes at the end of the set.']:['No order effect was found.','Whether an exercise comes first or last does not explain the results.']);
@@ -3032,39 +3119,39 @@ function conclE(R){
   return l;
 }
 function coverE(R,tr,min){ var K=R.K, S=R.S;
-  return '<h2>What was done</h2><p>The session had <b>'+plur(S,'set')+'</b> of <b>'+plur(K,'exercise')+'</b>'+(tr?', after a practice phase':'')+'. '+(S>1?(K>1?'The same exercises were done in every set'+(R.rot?', changing their order each time so that results do not depend on always going first or last':', in the same order'):'The same exercise was done in every set')+'. ':'')
+  return hs('What was done')+'<p>The session had <b>'+plur(S,'set')+'</b> of <b>'+plur(K,'exercise')+'</b>'+(tr?', after a practice phase':'')+'. '+(S>1?(K>1?'The same exercises were done in every set'+(R.rot?', changing their order each time so that results do not depend on always going first or last':', in the same order'):'The same exercise was done in every set')+'. ':'')
     +(R.max?'After a failed attempt the exercise was repeated, up to a maximum of '+plur(R.max,'attempt')+'.':'After a failed attempt the exercise was repeated.')+(min>0&&min<180?' The session lasted '+plur(min,'minute')+'.':'')+'</p>'
     +(R.missing||S<R.S0?'<p><b>The session was not finished:</b> this report only covers what was completed.</p>':''); }
-function readE(S,o){ return '<h2>How to read this report</h2><p class="nt">Times are for correct responses. A difference is significant when it is unlikely to be due to chance (p &lt; 0.05). Sets are compared with the Wilcoxon test, corrected for the number of comparisons (Holm); order is tested with a regression using one figure per exercise and set. The percentile compares the athlete’s '+(S>1?'best set':'result')+' with each person’s best score in the ranking for the same exercise and mode'+(o.refDate?' (ranking checked on '+q(dateE(o.refDate))+')':'')+'; it is not calculated with fewer than '+MIN_N+' people. These are data from one person in a single session: they help guide training, but cannot be generalised.</p>'; }
+function readE(S,o){ return hs('How to read this report')+'<p class="nt">Times are for correct responses. A difference is significant when it is unlikely to be due to chance (p &lt; 0.05). Sets are compared with the Wilcoxon test, corrected for the number of comparisons (Holm); order is tested with a regression using one figure per exercise and set. The percentile compares the athlete’s '+(S>1?'best set':'result')+' with each person’s best score in the ranking for the same exercise and mode'+(o.refDate?' (ranking checked on '+q(dateE(o.refDate))+')':'')+'; it is not calculated with fewer than '+MIN_N+' people. These are data from one person in a single session: they help guide training, but cannot be generalised.</p>'; }
 
 function report(ses, atts, o){
   W=o.W||690; EN=o.lang==='en';
   var R=calc(ses,atts,o), P='', n=0, lv=lvs(R), K=R.K, S=R.S, nInt=atts.filter(function(a){ return a.status==='interrupted'; }).length;
   var t0=Math.min.apply(null,fin(atts.map(function(a){ return a.tStart||NaN; }))), t1=Math.max.apply(null,fin(atts.map(function(a){ return a.tEnd||NaN; }))), min=Math.round((t1-t0)/60000), tr=atts.some(function(a){ return a.phase==='train'; });
   if(!R.ex.some(function(X){ return X.all.length; })) return '<div class="inf"><p>'+L('Esta sesión no tiene todavía respuestas del test: no hay nada que analizar.','This session has no test responses yet: there is nothing to analyse.')+'</p></div>';
-  function h2(t){ n++; return '<h2><i>'+n+'</i>'+t+'</h2>'; }
+  function h2(t){ n++; return '<h2 class="nu"><u></u><i>'+n+'</i><span>'+t+'</span></h2>'; }
   function tile(v,t){ return '<div><b>'+v+'</b><span>'+t+'</span></div>'; }
   function ib(h){ P+='<div class="ib">'+h+'</div>'; }
   P+='<div class="cv"><div class="id"><div><small>'+L('Deportista','Athlete')+'</small><b>'+q(o.who)+'</b></div><div><small>'+L('Protocolo','Protocol')+'</small><b>'+q(ses.proto.name)+'</b></div><div><small>'+L('Fecha','Date')+'</small><b>'+q(EN?dateE(o.fecha):o.fecha)+'</b></div></div>'
     +(ses.obs?'<p><b>'+L('Observaciones:','Notes:')+'</b> '+q(ses.obs)+'</p>':'')
-    +(EN?coverE(R,tr,min):'<h2>Qué se ha hecho</h2><p>La sesión tuvo <b>'+plur(S,'serie')+'</b> de <b>'+plur(K,'ejercicio')+'</b>'+(tr?', después de un entrenamiento previo':'')+'. '+(S>1?(K>1?'En todas las series se hicieron los mismos ejercicios'+(R.rot?', cambiando el orden en cada una para que el resultado no dependa de ir siempre el primero o el último':' y en el mismo orden'):'En todas se hizo el mismo ejercicio')+'. ':'')
+    +(EN?coverE(R,tr,min):hs('Qué se ha hecho')+'<p>La sesión tuvo <b>'+plur(S,'serie')+'</b> de <b>'+plur(K,'ejercicio')+'</b>'+(tr?', después de un entrenamiento previo':'')+'. '+(S>1?(K>1?'En todas las series se hicieron los mismos ejercicios'+(R.rot?', cambiando el orden en cada una para que el resultado no dependa de ir siempre el primero o el último':' y en el mismo orden'):'En todas se hizo el mismo ejercicio')+'. ':'')
     +(R.max?'Cuando fallaba, repetía el ejercicio, hasta un máximo de '+plur(R.max,'intento')+'.':'Cuando fallaba, repetía el ejercicio.')+(min>0&&min<180?' Duró '+plur(min,'minuto')+'.':'')+'</p>'
     +(R.missing||S<R.S0?'<p><b>La sesión no se terminó:</b> el informe solo cuenta lo que se llegó a hacer.</p>':''))
     +'<div class="ox"><table class="pt"><tr><th>'+L('Ejercicio</th><th>Qué mide</th><th>En qué consiste','Exercise</th><th>What it measures</th><th>What it involves')+'</th></tr>'+R.ex.map(function(X){ var x=o.ex[X.e]; return '<tr><td><b>'+q(x.name)+'</b><small>'+q(x.mode)+'</small></td><td><b>'+q(x.mide)+'</b></td><td>'+q(x.hace)+'</td></tr>'; }).join('')+'</table></div>'
-    +'<h2>'+L('Los datos principales','Key figures')+'</h2><div class="tl">'+(R.pu?'':tile(R.gf(R.gm),R.time?(R.G[0].sec?L('por vuelta, de media','average per lap'):L('tiempo medio de la sesión','average time in the session')):L('error medio de la sesión','average error in the session')))+(S>1?tile(pct(R.change),(EN?(R.time&&!R.pu?'in time':'change')+', from the first set to the last':(R.time&&!R.pu?'de tiempo':'de cambio')+', de la primera a la última serie')):'')+tile((R.F.slots-R.F.np.length)+L(' de ',' of ')+R.F.slots,L('ejercicios superados','exercises passed'))+(lv.length?tile(Math.round(mean(lv.map(function(X){ return X.lv.best; }))),lv.length>1?L('centil medio en el ranking','average percentile in the ranking'):L('centil en el ranking','percentile in the ranking')):'')+'</div>'
-    +'<h2>'+L('Conclusiones','Conclusions')+'</h2><ol class="cl">'+concl(R).map(function(x){ return '<li><b>'+x[0]+'</b> '+x[1]+'</li>'; }).join('')+'</ol><p class="nt">'+L('A continuación están las gráficas y los datos en que se apoya cada conclusión.','The charts and data behind each conclusion are shown below.')+'</p></div>';
+    +hs(L('Los datos principales','Key figures'))+'<div class="tl">'+(R.pu?'':tile(R.gf(R.gm),R.time?(R.G[0].sec?L('por vuelta, de media','average per lap'):L('tiempo medio de la sesión','average time in the session')):L('error medio de la sesión','average error in the session')))+(S>1?tile(pct(R.change),(EN?(R.time&&!R.pu?'in time':'change')+', from the first set to the last':(R.time&&!R.pu?'de tiempo':'de cambio')+', de la primera a la última serie')):'')+tile((R.F.slots-R.F.np.length)+L(' de ',' of ')+R.F.slots,L('ejercicios superados','exercises passed'))+(lv.length?tile(Math.round(mean(lv.map(function(X){ return X.lv.best; }))),lv.length>1?L('centil medio en el ranking','average percentile in the ranking'):L('centil en el ranking','percentile in the ranking')):'')+'</div>'
+    +hs(L('Conclusiones','Conclusions'))+'<ol class="cl">'+concl(R).map(function(x){ return '<li><b>'+x[0]+'</b> '+x[1]+'</li>'; }).join('')+'</ol><p class="nt">'+L('A continuación están las gráficas y los datos en que se apoya cada conclusión.','The charts and data behind each conclusion are shown below.')+'</p></div>';
   if(K>1 && S>1){
     ib(h2(R.out.length?L('Los ejercicios de reacción juntos','Reaction exercises together'):L('Todos los ejercicios juntos','All exercises together'))+(EN?'<p class="cp">Each point is the average of the '+(R.G.length===2?'two':R.G.length)+' exercises in that set, all with equal weight'+(R.pu?' and as a % of their average level':'')+'. The bar is the margin of error (95%). Lower is '+R.less+'.</p>':'<p class="cp">Cada punto es la media de '+(R.G.length===2?'los dos ejercicios':'los '+R.G.length+' ejercicios')+' en esa serie, todos con el mismo peso'+(R.pu?' y en % respecto a su nivel medio':'')+'. La barra es el margen de error (95 %). Más abajo, '+R.less+'.</p>')+chGlobal(R)+gTxt(R));
     ib(h2(L('Los ejercicios dentro de cada serie','The exercises within each set'))+'<p class="cp">'+L('Diferencia con su propia media: ','Difference from its own average: ')+'<span class="k b"></span>'+L('mejor','better')+' <span class="k r"></span>'+L('peor','worse')+'.'+(R.S>5||W<500?L(' Debajo, el puesto que ocupó en la serie.',' Below, its place in the set.'):'')+'</p>'+heat(R)+inTxt(R));
   }
+  ib(h2(R.F.n?L('Dónde, cuándo y cómo falla','Where, when and how failures happen'):L('Fallos','Failed attempts'))+failHTML(R));
   var first=h2(K>1?L('Ejercicio por ejercicio','Exercise by exercise'):L('El ejercicio, serie a serie','The exercise, set by set'))+'<p class="cp">'+L('Cada punto es una respuesta, en el orden en que las dio. La línea negra es la media de la serie.','Each point is one response, in the order they were given. The black line is the set average.')+(R.F.np.length?L(' Puntos huecos: ejercicio no superado.',' Hollow points: exercise not passed.'):'')+'</p>';
-  R.ex.forEach(function(X,i){ ib((i?'':first)+'<div class="ex"><h3>'+q(X.name)+(X.name.indexOf(X.mode)<0?' <small>'+q(X.mode)+'</small>':'')+'</h3>'+(X.mide?'<p class="cp">'+L('Mide: ','Measures: ')+q(lc(X.mide))+'.'+(X.err?L(' Cuanto menor es el error, mejor.',' The smaller the error, the better.'):'')+'</p>':'')+chEx(X)+exTxt(R,X)+'</div>'); });
-  ib(h2(L('Fallos','Failed attempts'))+'<p class="cp">'+L('Cada barra es un intento. Su largo indica hasta dónde llegó: ','Each bar is one attempt. Its length shows how far it got: ')+'<span class="k r2"></span>'+L('fallido','failed')+' <span class="k g"></span>'+L('completado','completed')+'.</p>'+chFail(R)+failTxt(R));
+  R.ex.forEach(function(X,i){ ib((i?'':first)+'<div class="ex"><h3>'+q(X.name)+(X.name.indexOf(X.mode)<0?' <small>'+q(X.mode)+'</small>':'')+(X.mide?' <small>· '+L('mide ','measures ')+q(lc(X.mide))+'</small>':'')+(X.err?' <small>· '+L('a menor error, mejor','the smaller the error, the better')+'</small>':'')+'</h3>'+chEx(X)+exTxt(R,X)+'</div>'); });
   if(K>1 && S>1) ib(h2(L('¿Influye el orden?','Does order matter?'))+(R.posT?'<p class="cp">'+L('Cada punto es un ejercicio de una serie, colocado según el lugar en que se hizo. La línea negra es la media. Cero es su nivel habitual; por encima, peor.','Each point is one exercise in one set, placed by its position. The black line is the average. Zero is the usual level; above it is worse.')+'</p>'+chPos(R):'')+posTxt(R));
   ib(h2(L('Nivel respecto al ranking','Level compared with the ranking'))+(lv.length?'<p class="cp"><span class="k r2" style="border-radius:50%;margin-left:0"></span>'+(S>1?L('su mejor serie','best set')+' <span class="k o"></span>'+L('su media en la sesión. ','session average. '):L('su resultado. ','result. '))+L('Escala de 0 a 100: más a la derecha, mejor.','Scale from 0 to 100: further right is better.')+'</p>':'')+chLevel(R)+lvTxt(R));
   ib(h2(L('Datos por serie','Data by set'))+'<div class="ox"><table class="dt"><tr><th>'+L('Media','Average')+'</th>'+R.g.map(function(_,i){ return '<th>'+(S>5||W<500?'S':L('Serie ','Set '))+(i+1)+'</th>'; }).join('')+'<th>'+L('Sesión','Session')+'</th></tr>'+R.ex.map(function(X){ var u=X.sec?'s':X.err?L('ms de error','ms error'):'ms'; return '<tr><td>'+q(X.name)+' <small>'+u+'</small></td>'+X.ser.map(function(z){ var d=S0.sd(z.v); return '<td>'+X.f0(z.m)+(z.part?'*':'')+(isFinite(d)?' <small>± '+X.f0(d)+'</small>':'')+(z.mark!=null?'<small class="bl">'+L('marca ','score ')+z.mark+'</small>':'')+'</td>'; }).join('')+'<td><b>'+X.f0(X.m)+'</b></td></tr>'; }).join('')
     +(K>1&&S>1&&!R.pu?'<tr class="t"><td><b>'+L('Juntos, mismo peso','Together, equal weight')+'</b></td>'+R.g.map(function(g){ return '<td><b>'+Math.round(g.m)+'</b></td>'; }).join('')+'<td><b>'+Math.round(R.gm)+'</b></td></tr>':'')+'</table></div><p class="nt">'+L('± desviación típica.','± standard deviation.')+(K>1&&S>1&&!R.pu?L(' «Mismo peso»: cada ejercicio cuenta igual; si no, mandaría el más lento.',' “Equal weight”: every exercise counts the same; otherwise the slowest would dominate.'):'')+(R.F.np.length?L(' * No superado: cuenta el intento que llegó más lejos.',' * Not passed: the attempt that got furthest is counted.'):'')+(nInt?' '+(nInt===1?L('Un intento interrumpido no cuenta.','One interrupted attempt is not counted.'):nInt+L(' intentos interrumpidos no cuentan.',' interrupted attempts are not counted.')):'')+'</p>');
-  ib((EN?readE(S,o):'<h2>Cómo leer este informe</h2><p class="nt">Los tiempos son de las respuestas correctas. Una diferencia es significativa cuando es poco probable que se deba al azar (p &lt; 0,05). Entre series se usa la prueba de Wilcoxon, corregida por el número de comparaciones (Holm); para el orden, una regresión con una cifra por ejercicio y serie. El centil compara '+(S>1?'su mejor serie':'su resultado')+' con la mejor marca de cada persona en el ranking del mismo ejercicio y modo'+(o.refDate?' (ranking consultado el '+q(o.refDate)+')':'')+'; con menos de '+MIN_N+' personas no se calcula. Son los datos de una persona en una sola sesión: orientan su trabajo, pero no se pueden generalizar.</p>')
+  ib((EN?readE(S,o):hs('Cómo leer este informe')+'<p class="nt">Los tiempos son de las respuestas correctas. Una diferencia es significativa cuando es poco probable que se deba al azar (p &lt; 0,05). Entre series se usa la prueba de Wilcoxon, corregida por el número de comparaciones (Holm); para el orden, una regresión con una cifra por ejercicio y serie. El centil compara '+(S>1?'su mejor serie':'su resultado')+' con la mejor marca de cada persona en el ranking del mismo ejercicio y modo'+(o.refDate?' (ranking consultado el '+q(o.refDate)+')':'')+'; con menos de '+MIN_N+' personas no se calcula. Son los datos de una persona en una sola sesión: orientan su trabajo, pero no se pueden generalizar.</p>')
     +(o.autor?'<div class="fi"><b>'+q(o.autor.nombre)+'</b><span>'+L('Para cualquier aclaración: ','For any questions: ')+q(o.autor.mail)+'</span></div>':''));
   return '<div class="inf">'+P.replace(/(\d|<\/b>) (%|ms|s)\b/g,'$1 $2').replace(/(\d) %/g,'$1 %')+'</div>';
 }
@@ -3086,7 +3173,7 @@ if(typeof module!=='undefined' && module.exports) module.exports=API; else root.
 var W4='278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,500,556,750,222,556,333,1000,556,556,333,1000,667,333,1000,750,611,750,750,222,222,333,333,350,556,1000,333,1000,500,333,944,750,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,0,737,552,400,549,333,333,333,576,537,333,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,549,611,556,556,556,556,500,556,500'.split(',').map(Number);
 var W7='278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,500,556,750,278,556,500,1000,556,556,333,1000,667,333,1000,750,611,750,750,278,278,500,500,350,556,1000,333,1000,556,333,944,750,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,0,737,552,400,549,333,333,333,576,556,333,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,549,611,611,611,611,611,556,611,556'.split(',').map(Number);
 var CP={'€':128,'‚':130,'„':132,'…':133,'Š':138,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'š':154,'œ':156,'ž':158,'−':150,' ':32,' ':32,' ':32};
-var K=0.75, PW=595.28, PH=841.89, MX=28.35, TOP=62.4, BOT=25.5, H=(PH-TOP-BOT)/K;   /* K: de px a pt. H: alto util de una pagina, en px */
+var K=0.75, PW=595.28, PH=841.89, MX=28.35, TOP=70, BOT=25.5, H=(PH-TOP-BOT)/K;   /* K: de px a pt. H: alto util de una pagina, en px */
 function n2(v){ return String(Math.round(v*100)/100); }
 /* texto -> trozos [{f:'sym'|'txt', s:'codigos', w:milesimas}] */
 function enc(t, bold){
@@ -3153,6 +3240,7 @@ function make(el, o){
     [].forEach.call(e.children,function(x){
       var g=x.tagName.toLowerCase();
       if(g==='line') add(top,function(Y){ var d=x.getAttribute('stroke-dasharray'), rd=x.getAttribute('stroke-linecap')==='round'; return st(x).p+(d?'['+d.split(/[ ,]+/).map(function(v){ return n2(v*s*K); }).join(' ')+'] 0 d ':'')+(rd?'1 J ':'')+P(A(x,'x1'),A(x,'y1'),Y)+' m '+P(A(x,'x2'),A(x,'y2'),Y)+' l S'+(d?' [] 0 d':'')+(rd?' 0 J':''); });
+      else if(g==='rect') add(top,function(Y){ var t=st(x), w=A(x,'width')*s, h=A(x,'height')*s, r=A(x,'rx',0)*s; return t.p+round(X(ox+A(x,'x')*s),Y(oy+A(x,'y')*s+h),w*K,h*K,Math.min(r,w/2,h/2)*K)+(t.f&&t.k?' B':t.f?' f':' S'); });
       else if(g==='circle') add(top,function(Y){ var t=st(x); return t.p+circ(X(ox+A(x,'cx')*s),Y(oy+A(x,'cy')*s),A(x,'r')*s*K)+(t.f&&t.k?' B':t.f?' f':' S'); });
       else if(g==='polyline') add(top,function(Y){ return st(x).p+(x.getAttribute('points')||'').trim().split(/\s+/).map(function(p,i){ p=p.split(','); return P(+p[0],+p[1],Y)+(i?' l':' m'); }).join(' ')+' S'; });
       else if(g==='text'){
@@ -3174,22 +3262,21 @@ function make(el, o){
   }
   walk(el);
 
-  /* paginas: los bloques (.cv, .ib) no se parten; si uno no cabe en una pagina, se parte entre sus hijos, sin dejar un titulo solo al final */
-  var at=[], end=R0.bottom-OY;
+  /* paginas: el informe va seguido. Titulo + explicacion + grafica no se separan; los textos de debajo pueden pasar a la hoja siguiente. La portada (.cv) va sola si cabe en una hoja */
+  var at=[], inf=el.querySelector('.inf'), start=[0];
   function T(e){ var r=e.getBoundingClientRect(); return {a:r.top-OY,b:r.bottom-OY}; }
-  function split(e){
-    var t=T(e); if(t.b-t.a<=H || !e.children.length || e.tagName.toLowerCase()==='svg' || e.tagName==='TR'){ at.push(t); return; }
-    var keep=null; [].forEach.call(e.children,function(c){ var k=T(c); if(k.b-k.a<=0) return; if(/^H[1-4]$/.test(c.tagName) || c.className==='cp'){ if(keep==null) keep=k.a; return; }
-      var n=at.length; split(c); if(keep!=null && at[n]){ at[n].a=Math.min(at[n].a,keep); keep=null; } });
-    if(keep!=null) at.push({a:keep,b:t.b});
-  }
-  var inf=el.querySelector('.inf'), start=[0]; [].forEach.call(inf.children,function(b,i){ var n=at.length; split(b); if(i && inf.children[i-1].className==='cv' && at[n]) at[n].brk=true; });
-  at.forEach(function(t){ if(t.brk || t.b-start[start.length-1]>H+1) if(t.a>start[start.length-1]+1) start.push(t.a); });
+  function split(e){ var keep=null; [].forEach.call(e.children,function(c){ var k=T(c); if(k.b-k.a<=0) return;
+      if(/^H[1-4]$/.test(c.tagName) || c.className==='cp' || c.className==='fh'){ if(keep==null) keep=k.a; return; }
+      var n=at.length; if(c.className==='ex' || c.className==='cl' || (k.b-k.a>H && c.children.length && !/^(svg|TR)$/.test(c.tagName))) split(c); else at.push(k);   /* solo se parte por dentro lo que no cabe en una hoja */
+      if(keep!=null && at[n]){ at[n].a=Math.min(at[n].a,keep); keep=null; } }); if(keep!=null) at.push({a:keep,b:T(e).b}); }
+  [].forEach.call(inf.children,function(b,i){ var n=at.length; split(b); if(!at[n]) return; at[n].blk=T(b); if(i && inf.children[i-1].className==='cv') at[n].brk=true; });
+  at.forEach(function(t){ var s=start[start.length-1]; if(t.a<=s+1) return;
+    if((t.brk && start.length===1) || t.b-s>H+1 || (t.blk && t.blk.b-s>H+1 && t.blk.a-s>H*.8)) start.push(t.a); });   /* si queda poco hueco, el apartado entero pasa a la hoja siguiente */
   var pg=start.map(function(){ return []; });
   ops.forEach(function(p){ var i=0; while(i+1<start.length && p.y>=start[i+1]-1) i++; pg[i].push(p.f(function(y){ return PH-TOP-(y-start[i])*K; })); });
 
   /* archivo */
-  var bn=o.banner, bh=39.7, bw=bn?bh*bn.w/bn.h:0, obj=[], L=[], len=0, off=[];
+  var bn=o.banner, bh=44, bw=bn?bh*bn.w/bn.h:0, obj=[], L=[], len=0, off=[];
   function bs(s){ var u=new Uint8Array(s.length); for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i)&255; return u; }
   function put(x){ if(typeof x==='string') x=bs(x); L.push(x); len+=x.length; }
   function ob(i,d,st){ off[i]=len; put(i+' 0 obj\n'+d); if(st!=null){ put('\nstream\n'); put(st); put('\nendstream'); } put('\nendobj\n'); }
@@ -3201,7 +3288,7 @@ function make(el, o){
   if(bn) ob(6,'<</Type/XObject/Subtype/Image/Width '+bn.w+'/Height '+bn.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+bn.bytes.length+'>>',bn.bytes); else ob(6,'null');
   ob(7,'<</Title '+esT+'/Producer(RDS Lab)>>');
   var res='<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R>>'+(bn?'/XObject<</Im 6 0 R>>':'')+'/ExtGState<<'+a.map(function(k){ var v=k.split('_'); return '/'+alphas[k]+'<</ca '+v[0]+'/CA '+v[1]+'>>'; }).join('')+'>>>>';
-  pg.forEach(function(l,i){ var s=bs((bn?'q '+n2(bw)+' 0 0 '+bh+' '+n2((PW-bw)/2)+' '+n2(PH-14.2-bh)+' cm /Im Do Q\n':'')+l.join('\n'));
+  pg.forEach(function(l,i){ var s=bs('q 0 0 0 rg 0 '+n2(PH-54)+' '+PW+' 54 re f Q\n'+(bn?'q '+n2(bw)+' 0 0 '+bh+' '+n2((PW-bw)/2)+' '+n2(PH-5-bh)+' cm /Im Do Q\n':'')+l.join('\n'));
     ob(8+2*i,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources'+res+'/Contents '+(9+2*i)+' 0 R>>'); ob(9+2*i,'<</Length '+s.length+'>>',s); });
   var x0=len, tot=8+2*N; put('xref\n0 '+tot+'\n0000000000 65535 f \n'); for(var i=1;i<tot;i++) put(('000000000'+off[i]).slice(-10)+' 00000 n \n');
   put('trailer\n<</Size '+tot+'/Root 1 0 R/Info 7 0 R>>\nstartxref\n'+x0+'\n%%EOF');
@@ -4009,7 +4096,7 @@ function results(id){
    El archivo lo crea LABPDF (_parches-inc/lab-pdf.js) y se guarda como el CSV: window.print() no hace nada en el movil con la app instalada (15-dic-2026).
    Desde el ordenador se puede seguir imprimiendo con Ctrl+P. */
 var rptY=0, BANNER=null;
-function loadBanner(){ if(BANNER) return; fetch('banner-blanco.jpg').then(function(r){ return r.ok?r.arrayBuffer():null; }).then(function(b){ if(b) BANNER={bytes:new Uint8Array(b),w:2200,h:254}; }).catch(function(){}); }
+function loadBanner(){ if(BANNER) return; fetch('banner.jpg').then(function(r){ return r.ok?r.arrayBuffer():null; }).then(function(b){ if(b) BANNER={bytes:new Uint8Array(b),w:1100,h:127}; }).catch(function(){}); }
 function pdfSave(){
   var b=document.getElementById('labPdfBtn'), hd=document.getElementById('labRptHead'), inf=document.querySelector('#rptBody .rpt-t .inf'); if(!b||!inf) return;
   var bx=document.createElement('div'), el=document.createElement('div'); bx.id='labPdfBox';
@@ -4026,7 +4113,7 @@ function pdf(id, lang){   /* lang 'en': todo el informe en ingles; los botones d
     var html=reportHTML(s, x.atts, x.ranks, 690, lang), en=lang==='en';
     var pg=document.createElement('style'); pg.id='labRptPage'; pg.textContent='@page{size:A4;margin:5mm 10mm 9mm}'; document.head.appendChild(pg);
     var bar=document.createElement('div'); bar.id='labRptBar'; bar.innerHTML='<button class="ghost" onclick="LAB.rptClose()">‹ Volver</button><button id="labPdfBtn" onclick="LAB.pdfSave()">Guardar PDF</button>';
-    var hd='<div id="labRptHead"><div class="lg"><img alt="RDS" src="banner-blanco.jpg"></div><div class="t1">RDS Lab</div><div class="t2">'+(en?'Session report':'Informe de sesión')+'</div><hr></div>';
+    var hd='<div id="labRptHead"><div class="lg"><img alt="RDS" src="banner.jpg"></div><div class="t1">RDS Lab</div><div class="t2">'+(en?'Session report':'Informe de sesión')+'</div><hr></div>';
     var bd=document.createElement('div'); bd.id='rptBody';
     bd.innerHTML='<table class="rpt-t"><thead><tr><td><div class="rpt-sp"></div></td></tr></thead><tbody><tr><td>'+hd+html+'</td></tr></tbody></table>';
     document.body.appendChild(bar); document.body.appendChild(bd); document.body.classList.add('lab-rpt'); document.documentElement.classList.add('lab-rpt'); window.scrollTo(0,0);
