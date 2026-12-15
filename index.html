@@ -401,6 +401,7 @@ if('serviceWorker' in navigator){
   #labRptBar button.ghost{background:transparent;border:1.5px solid #fff;}
   #rptBody{max-width:760px;margin:0 auto;padding:52px 14px 28px;box-sizing:border-box;color:#191919;font-family:Arial,Helvetica,sans-serif;}
   #rptBody .rpt-t{width:100%;border-collapse:collapse;} #rptBody .rpt-t>tbody>tr>td,#rptBody .rpt-t>thead>tr>td{padding:0;vertical-align:top;border:0;}
+  #labPdfBox{position:absolute;left:0;top:0;width:718px;height:0;overflow:hidden;opacity:0;pointer-events:none;} #labPdfBox>div{width:718px;-webkit-text-size-adjust:none;text-size-adjust:none;} #labPdfBox .inf{font-size:13.5px;} #labPdfBox .inf .ox{overflow:visible;}
   #labRptHead{text-align:center;padding:6px 0 4px;}
   #labRptHead .lg{display:flex;justify-content:center;margin-bottom:8px;} #labRptHead .lg img{height:56px;max-width:100%;object-fit:contain;}
   #labRptHead .t1{font-weight:900;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rojo);}
@@ -491,7 +492,7 @@ if('serviceWorker' in navigator){
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v92</div>
+    <div class="app-ver">v93</div>
   </footer>
 
 </div>
@@ -3072,6 +3073,144 @@ if(typeof module!=='undefined' && module.exports) module.exports=API; else root.
 })(typeof window!=='undefined'?window:this);
 </script>
 <!-- /RDS LAB INFORME -->
+<!-- RDS LAB PDF (generado desde _parches-inc/lab-pdf.js; no editar aqui) -->
+<script>
+/* ================= RDS LAB · PDF (v1, 2026-12-15) =================
+   Crea el archivo PDF del informe dentro de la app. Motivo: window.print() no hace nada en el movil con la app instalada.
+   Fuente unica: este archivo. Se incrusta con  node _parches-inc/lab-stats-aplicar.js  (no editar la copia).
+   LABPDF.make(el, { title, lang, banner:{bytes:Uint8Array,w,h} }) -> Blob
+     el = contenedor YA maquetado (en el documento) de 718 px de ancho: cabecera + .inf. Se leen las posiciones reales de cada texto, fondo, borde y
+     grafica, y se escriben en PDF vectorial (texto seleccionable, Helvetica). La banda va arriba en todas las paginas.
+   Solo entiende lo que usa el informe: texto, fondos, bordes, listas, y en los SVG line, circle, polyline, text y tspan. */
+(function(root){
+var W4='278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,500,556,750,222,556,333,1000,556,556,333,1000,667,333,1000,750,611,750,750,222,222,333,333,350,556,1000,333,1000,500,333,944,750,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,0,737,552,400,549,333,333,333,576,537,333,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,549,611,556,556,556,556,500,556,500'.split(',').map(Number);
+var W7='278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,500,556,750,278,556,500,1000,556,556,333,1000,667,333,1000,750,611,750,750,278,278,500,500,350,556,1000,333,1000,556,333,944,750,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,0,737,552,400,549,333,333,333,576,556,333,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,549,611,611,611,611,611,556,611,556'.split(',').map(Number);
+var CP={'€':128,'‚':130,'„':132,'…':133,'Š':138,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'š':154,'œ':156,'ž':158,'−':150,' ':32,' ':32,' ':32};
+var K=0.75, PW=595.28, PH=841.89, MX=28.35, TOP=62.4, BOT=25.5, H=(PH-TOP-BOT)/K;   /* K: de px a pt. H: alto util de una pagina, en px */
+function n2(v){ return String(Math.round(v*100)/100); }
+/* texto -> trozos [{f:'sym'|'txt', s:'codigos', w:milesimas}] */
+function enc(t, bold){
+  var out=[], w=bold?W7:W4;
+  Array.from(String(t).normalize('NFC')).forEach(function(c){
+    var sym=c==='→', k=sym?0xAE:CP[c]!=null?CP[c]:c.charCodeAt(0);
+    if(!sym && (c.length>1 || k>255 || k<32 || (k>126&&k<160&&CP[c]==null))){ var b=c.length>1?'':c.normalize('NFD').charAt(0); k=b&&b.charCodeAt(0)<256&&b.charCodeAt(0)>31?b.charCodeAt(0):0; if(!k) return; }   /* emojis y letras raras: fuera */
+    var l=out[out.length-1], f=sym?'sym':'txt'; if(!l||l.f!==f){ l={f:f,s:'',w:0,n:0}; out.push(l); }
+    l.s+=String.fromCharCode(k); l.w+=sym?987:w[k-32]; l.n++;
+  });
+  return out;
+}
+function esc(s){ return s.replace(/[\\()]/g,'\\$&'); }
+function rgb(c){
+  if(!c || c==='none' || c==='transparent') return null; var m;
+  if((m=/^#([0-9a-f]{3})$/i.exec(c))) return m[1].split('').map(function(x){ return parseInt(x+x,16); }).concat(1);
+  if((m=/^#([0-9a-f]{6})$/i.exec(c))) return [0,2,4].map(function(i){ return parseInt(m[1].substr(i,2),16); }).concat(1);
+  m=(c.match(/[\d.]+/g)||[]).map(Number); if(m.length<3) return null; if(m.length<4) m.push(1); return m[3]>0?m:null;
+}
+function col(c){ return c.slice(0,3).map(function(v){ return n2(v/255); }).join(' '); }
+
+function make(el, o){
+  var ops=[], R0=el.getBoundingClientRect(), alphas={}, OX=R0.left, OY=R0.top;
+  function gs(f,s){ var k=n2(f)+'_'+n2(s); if(!alphas[k]) alphas[k]='G'+(Object.keys(alphas).length+1); return '/'+alphas[k]+' gs '; }
+  function add(y, fn){ ops.push({y:y, f:fn}); }   /* fn(Y): Y(px) -> pt en su pagina */
+  function X(x){ return MX+x*K; }
+  function rect(x,y,w,h,c,r){ if(w<=0||h<=0) return; r=Math.min(r||0,w/2,h/2);
+    add(y,function(Y){ var s=gs(c[3],1)+col(c)+' rg '; if(!r) return s+n2(X(x))+' '+n2(Y(y+h))+' '+n2(w*K)+' '+n2(h*K)+' re f'; return s+round(X(x),Y(y+h),w*K,h*K,r*K)+' f'; }); }
+  function round(x,y,w,h,r){ var k=r*.4477; return [n2(x+r),n2(y),'m',n2(x+w-r),n2(y),'l',n2(x+w-k),n2(y),n2(x+w),n2(y+k),n2(x+w),n2(y+r),'c',n2(x+w),n2(y+h-r),'l',n2(x+w),n2(y+h-k),n2(x+w-k),n2(y+h),n2(x+w-r),n2(y+h),'c',n2(x+r),n2(y+h),'l',n2(x+k),n2(y+h),n2(x),n2(y+h-k),n2(x),n2(y+h-r),'c',n2(x),n2(y+r),'l',n2(x),n2(y+k),n2(x+k),n2(y),n2(x+r),n2(y),'c h'].join(' '); }
+  /* x,base en px; width = ancho medido (se ajusta la escala horizontal); halo = contorno blanco en px */
+  function text(t,x,base,size,bold,c,width,ls,halo,yref){
+    var p=enc(t,bold); if(!p.length) return 0; var w=0,n=0; p.forEach(function(q){ w+=q.w*size/1000; n+=q.n; }); ls=ls||0;
+    var z=width&&w?100*(width-ls*n)/w:100; if(!(z>50&&z<160)) z=100;
+    add(yref==null?base-size:yref,function(Y){
+      function run(){ return 'BT '+n2(z)+' Tz '+n2(ls*K*100/z)+' Tc 1 0 0 1 '+n2(X(x))+' '+n2(Y(base))+' Tm '+p.map(function(q){ return '/'+(q.f==='sym'?'F3':bold?'F2':'F1')+' '+n2(size*K)+' Tf ('+esc(q.s)+') Tj'; }).join(' ')+' ET'; }
+      return gs(c[3],1)+(halo?'1 1 1 RG '+n2(halo*K)+' w 1 j 1 Tr '+run()+' 0 j 0 Tr ':'')+col(c)+' rg '+run(); });
+    return w;
+  }
+  function box(e,cs,r){
+    var x=r.left-OX, y=r.top-OY, w=r.width, h=r.height, bg=rgb(cs.backgroundColor), rad=parseFloat(cs.borderTopLeftRadius)||0; if(/%/.test(cs.borderTopLeftRadius)) rad=rad/100*w;
+    if(e.parentNode && getComputedStyle(e.parentNode).overflowX==='hidden') rad=Math.max(rad,parseFloat(getComputedStyle(e.parentNode).borderTopLeftRadius)||0);
+    if(bg) rect(x,y,w,h,bg,rad);
+    var B=['Top','Right','Bottom','Left'].map(function(s){ return cs['border'+s+'Style']==='none'?0:parseFloat(cs['border'+s+'Width'])||0; }), C=['Top','Right','Bottom','Left'].map(function(s){ return rgb(cs['border'+s+'Color'])||[0,0,0,1]; });
+    if(B[0] && B[1] && rad>=w/2-.5){ add(y,function(Y){ return gs(1,C[0][3])+col(C[0])+' RG '+n2(B[0]*K)+' w '+circ(X(x+w/2),Y(y+h/2),(w-B[0])/2*K)+' S'; }); return; }
+    if(B[1]) rect(x+w-B[1],y,B[1],h,C[1]); if(B[2]) rect(x,y+h-B[2],w,B[2],C[2]); if(B[3]) rect(x,y,B[3],h,C[3]); if(B[0]) rect(x,y,w,B[0],C[0]);
+  }
+  function circ(x,y,r){ var k=r*.5523; return [n2(x+r),n2(y),'m',n2(x+r),n2(y+k),n2(x+k),n2(y+r),n2(x),n2(y+r),'c',n2(x-k),n2(y+r),n2(x-r),n2(y+k),n2(x-r),n2(y),'c',n2(x-r),n2(y-k),n2(x-k),n2(y-r),n2(x),n2(y-r),'c',n2(x+k),n2(y-r),n2(x+r),n2(y-k),n2(x+r),n2(y),'c h'].join(' '); }
+  function bold(cs){ return (parseInt(cs.fontWeight,10)||(cs.fontWeight==='bold'?700:400))>=600; }
+  function words(nd){   /* texto tal como ha quedado en pantalla: una linea, un trozo */
+    var t=nd.nodeValue, cs=getComputedStyle(nd.parentNode), re=/[^ \t\r\n]+/g, m, rg=document.createRange(), cur=null, size=parseFloat(cs.fontSize), b=bold(cs), c=rgb(cs.color)||[0,0,0,1], ls=parseFloat(cs.letterSpacing)||0, up=cs.textTransform==='uppercase';
+    function out(){ if(cur) text(up?cur.t.toUpperCase():cur.t,cur.l-OX,cur.b-(cur.b-cur.a)*.19-OY,size,b,c,cur.r-cur.l,ls,0,cur.a-OY); cur=null; }
+    function put(i,j){ rg.setStart(nd,i); rg.setEnd(nd,j); var rs=[].filter.call(rg.getClientRects(),function(r){ return r.width>0; }); if(!rs.length) return;
+      if(rs.length>1 && j-i>1 && Math.abs(rs[rs.length-1].top-rs[0].top)>2){ for(var k=i;k<j;k++) put(k,k+1); return; }   /* palabra partida en dos lineas */
+      var r=rs[0], rr=rs[rs.length-1].right, gl=cur&&Math.abs(cur.a-r.top)<2;
+      if(gl){ cur.t+=(i>cur.j?' ':'')+t.slice(i,j); cur.r=rr; cur.j=j; } else { out(); cur={t:t.slice(i,j),l:r.left,r:rr,a:r.top,b:r.bottom,j:j}; } }
+    while((m=re.exec(t))) put(m.index,m.index+m[0].length);
+    out();
+  }
+  function svg(e){
+    var r=e.getBoundingClientRect(), vb=(e.getAttribute('viewBox')||'0 0 1 1').split(/[ ,]+/).map(Number), s=r.width/vb[2], ox=r.left-OX, oy=r.top-OY, top=oy;
+    function A(x,k,d){ var v=x.getAttribute(k); return v==null?d:parseFloat(v); }
+    function P(x,y,Y){ return n2(X(ox+x*s))+' '+n2(Y(oy+y*s)); }
+    function st(x,Y){ var f=rgb(x.getAttribute('fill')), k=rgb(x.getAttribute('stroke')), op=A(x,'opacity',1); return {f:f,k:k,p:gs(op*A(x,'fill-opacity',1),op*A(x,'stroke-opacity',1))+(f?col(f)+' rg ':'')+(k?col(k)+' RG '+n2(A(x,'stroke-width',1)*s*K)+' w ':'')}; }
+    [].forEach.call(e.children,function(x){
+      var g=x.tagName.toLowerCase();
+      if(g==='line') add(top,function(Y){ var d=x.getAttribute('stroke-dasharray'), rd=x.getAttribute('stroke-linecap')==='round'; return st(x).p+(d?'['+d.split(/[ ,]+/).map(function(v){ return n2(v*s*K); }).join(' ')+'] 0 d ':'')+(rd?'1 J ':'')+P(A(x,'x1'),A(x,'y1'),Y)+' m '+P(A(x,'x2'),A(x,'y2'),Y)+' l S'+(d?' [] 0 d':'')+(rd?' 0 J':''); });
+      else if(g==='circle') add(top,function(Y){ var t=st(x); return t.p+circ(X(ox+A(x,'cx')*s),Y(oy+A(x,'cy')*s),A(x,'r')*s*K)+(t.f&&t.k?' B':t.f?' f':' S'); });
+      else if(g==='polyline') add(top,function(Y){ return st(x).p+(x.getAttribute('points')||'').trim().split(/\s+/).map(function(p,i){ p=p.split(','); return P(+p[0],+p[1],Y)+(i?' l':' m'); }).join(' ')+' S'; });
+      else if(g==='text'){
+        var ps=[].map.call(x.childNodes,function(nd){ var z=nd.nodeType===1?nd:x; return {t:nd.textContent.replace(/\s+/g,' '),s:parseFloat(z.getAttribute('font-size')||x.getAttribute('font-size'))*s,b:parseInt(z.getAttribute('font-weight')||x.getAttribute('font-weight')||400,10)>=600,c:rgb(z.getAttribute('fill')||x.getAttribute('fill'))||[0,0,0,1]}; });
+        ps.forEach(function(p){ p.w=enc(p.t,p.b).reduce(function(a,q){ return a+q.w; },0)*p.s/1000; });
+        var tot=ps.reduce(function(a,p){ return a+p.w; },0), an=x.getAttribute('text-anchor'), xx=ox+A(x,'x',0)*s-(an==='end'?tot:an==='middle'?tot/2:0);
+        ps.forEach(function(p){ text(p.t,xx,oy+A(x,'y',0)*s,p.s,p.b,p.c,0,0,x.getAttribute('stroke')?A(x,'stroke-width',0)*s:0,top); xx+=p.w; });
+      }
+    });
+  }
+  function walk(e){
+    if(e.nodeType===3){ if(/\S/.test(e.nodeValue)) words(e); return; } if(e.nodeType!==1) return;
+    if(e.tagName.toLowerCase()==='svg') return svg(e);
+    var cs=getComputedStyle(e); if(cs.display==='none') return; var r=e.getBoundingClientRect(); if(r.width && r.height && cs.display!=='contents') box(e,cs,r);
+    if(e.tagName==='LI'){   /* numero o punto de la lista: no es texto del documento */
+      var rg=document.createRange(); rg.selectNodeContents(e); var q=rg.getClientRects()[0], sz=parseFloat(cs.fontSize), ol=e.parentNode.tagName==='OL', mk=ol?([].indexOf.call(e.parentNode.children,e)+1)+'.':'•';
+      if(q){ var w=enc(mk,false).reduce(function(a,p){ return a+p.w; },0)*sz/1000, lh=parseFloat(cs.lineHeight)||sz*1.5; text(mk,r.left-OX-w-(ol?5:8),r.top-OY+lh/2+sz*.35,sz,false,rgb(cs.color)||[0,0,0,1],0,0,0,r.top-OY); } }
+    [].forEach.call(e.childNodes,walk);
+  }
+  walk(el);
+
+  /* paginas: los bloques (.cv, .ib) no se parten; si uno no cabe en una pagina, se parte entre sus hijos, sin dejar un titulo solo al final */
+  var at=[], end=R0.bottom-OY;
+  function T(e){ var r=e.getBoundingClientRect(); return {a:r.top-OY,b:r.bottom-OY}; }
+  function split(e){
+    var t=T(e); if(t.b-t.a<=H || !e.children.length || e.tagName.toLowerCase()==='svg' || e.tagName==='TR'){ at.push(t); return; }
+    var keep=null; [].forEach.call(e.children,function(c){ var k=T(c); if(k.b-k.a<=0) return; if(/^H[1-4]$/.test(c.tagName) || c.className==='cp'){ if(keep==null) keep=k.a; return; }
+      var n=at.length; split(c); if(keep!=null && at[n]){ at[n].a=Math.min(at[n].a,keep); keep=null; } });
+    if(keep!=null) at.push({a:keep,b:t.b});
+  }
+  var inf=el.querySelector('.inf'), start=[0]; [].forEach.call(inf.children,function(b,i){ var n=at.length; split(b); if(i && inf.children[i-1].className==='cv' && at[n]) at[n].brk=true; });
+  at.forEach(function(t){ if(t.brk || t.b-start[start.length-1]>H+1) if(t.a>start[start.length-1]+1) start.push(t.a); });
+  var pg=start.map(function(){ return []; });
+  ops.forEach(function(p){ var i=0; while(i+1<start.length && p.y>=start[i+1]-1) i++; pg[i].push(p.f(function(y){ return PH-TOP-(y-start[i])*K; })); });
+
+  /* archivo */
+  var bn=o.banner, bh=39.7, bw=bn?bh*bn.w/bn.h:0, obj=[], L=[], len=0, off=[];
+  function bs(s){ var u=new Uint8Array(s.length); for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i)&255; return u; }
+  function put(x){ if(typeof x==='string') x=bs(x); L.push(x); len+=x.length; }
+  function ob(i,d,st){ off[i]=len; put(i+' 0 obj\n'+d); if(st!=null){ put('\nstream\n'); put(st); put('\nendstream'); } put('\nendobj\n'); }
+  var N=pg.length, a=Object.keys(alphas), esT='<FEFF'+String(o.title||'').split('').map(function(c){ return ('000'+c.charCodeAt(0).toString(16)).slice(-4); }).join('')+'>';
+  put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  ob(1,'<</Type/Catalog/Pages 2 0 R/Lang('+(o.lang||'es')+')/ViewerPreferences<</DisplayDocTitle true>>>>');
+  ob(2,'<</Type/Pages/Count '+N+'/Kids['+pg.map(function(_,i){ return (8+2*i)+' 0 R'; }).join(' ')+']>>');
+  ob(3,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>'); ob(4,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'); ob(5,'<</Type/Font/Subtype/Type1/BaseFont/Symbol>>');
+  if(bn) ob(6,'<</Type/XObject/Subtype/Image/Width '+bn.w+'/Height '+bn.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+bn.bytes.length+'>>',bn.bytes); else ob(6,'null');
+  ob(7,'<</Title '+esT+'/Producer(RDS Lab)>>');
+  var res='<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R>>'+(bn?'/XObject<</Im 6 0 R>>':'')+'/ExtGState<<'+a.map(function(k){ var v=k.split('_'); return '/'+alphas[k]+'<</ca '+v[0]+'/CA '+v[1]+'>>'; }).join('')+'>>>>';
+  pg.forEach(function(l,i){ var s=bs((bn?'q '+n2(bw)+' 0 0 '+bh+' '+n2((PW-bw)/2)+' '+n2(PH-14.2-bh)+' cm /Im Do Q\n':'')+l.join('\n'));
+    ob(8+2*i,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources'+res+'/Contents '+(9+2*i)+' 0 R>>'); ob(9+2*i,'<</Length '+s.length+'>>',s); });
+  var x0=len, tot=8+2*N; put('xref\n0 '+tot+'\n0000000000 65535 f \n'); for(var i=1;i<tot;i++) put(('000000000'+off[i]).slice(-10)+' 00000 n \n');
+  put('trailer\n<</Size '+tot+'/Root 1 0 R/Info 7 0 R>>\nstartxref\n'+x0+'\n%%EOF');
+  var bl=new Blob(L,{type:'application/pdf'}); bl.pages=N; return bl;
+}
+root.LABPDF={make:make};
+})(window);
+</script>
+<!-- /RDS LAB PDF -->
 <script>
 /* ===================== LAB (2026-12-11, paso 3 del BRIEF-rds-lab.md) =====================
    Pestana de investigacion: protocolos (huecos app + modo, series, orden fijo/rotado, entrenamiento) y preparar sesion.
@@ -3866,22 +4005,33 @@ function results(id){
 }
 /* ==================== INFORME PDF (paso 8, 2026-12-11) ====================
    Mismo esquema que rptOpen() de RDS Activacion: barra Volver / Imprimir, cabecera (banner, "RDS Lab", titulo, deportista, fecha)
-   y una tabla cuyo thead se repite en cada pagina impresa (deja el hueco del banner, que va fijo arriba). El PDF sale de window.print()
-   (en iPad: Compartir > Imprimir > pellizcar la vista previa > Compartir > Guardar en Archivos). */
-var rptY=0;
+   y una tabla cuyo thead se repite en cada pagina impresa (deja el hueco del banner, que va fijo arriba). 
+   El archivo lo crea LABPDF (_parches-inc/lab-pdf.js) y se guarda como el CSV: window.print() no hace nada en el movil con la app instalada (15-dic-2026).
+   Desde el ordenador se puede seguir imprimiendo con Ctrl+P. */
+var rptY=0, BANNER=null;
+function loadBanner(){ if(BANNER) return; fetch('banner-blanco.jpg').then(function(r){ return r.ok?r.arrayBuffer():null; }).then(function(b){ if(b) BANNER={bytes:new Uint8Array(b),w:2200,h:254}; }).catch(function(){}); }
+function pdfSave(){
+  var b=document.getElementById('labPdfBtn'), hd=document.getElementById('labRptHead'), inf=document.querySelector('#rptBody .rpt-t .inf'); if(!b||!inf) return;
+  var bx=document.createElement('div'), el=document.createElement('div'); bx.id='labPdfBox';
+  try{
+    el.appendChild(hd.cloneNode(true)); el.firstChild.removeChild(el.firstChild.querySelector('.lg')); el.appendChild(inf.cloneNode(true)); bx.appendChild(el); document.getElementById('rptBody').appendChild(bx);
+    var blob=LABPDF.make(el,{title:document.title,lang:document.documentElement.lang,banner:BANNER}); bx.parentNode.removeChild(bx);
+    saveFile(document.title.replace('RDS Lab - ','').replace(' - ','_')+'.pdf', blob, 'application/pdf').then(function(ok){ if(!ok) return; b.textContent='PDF guardado'; setTimeout(function(){ b.textContent='Guardar PDF'; },3000); },function(e){ alert('No se ha podido guardar el PDF: '+(e&&e.message||e)); });
+  }catch(e){ if(bx.parentNode) bx.parentNode.removeChild(bx); alert('No se ha podido crear el PDF: '+(e&&e.message||e)); }
+}
 function pdf(id, lang){   /* lang 'en': todo el informe en ingles; los botones de la barra siguen en espanol */
   loadReport(id).then(function(x){
     if(!x) return; var s=x.s;
-    rptClose(true); rptY=window.scrollY;
+    rptClose(true); rptY=window.scrollY; loadBanner();
     var html=reportHTML(s, x.atts, x.ranks, 690, lang), en=lang==='en';
     var pg=document.createElement('style'); pg.id='labRptPage'; pg.textContent='@page{size:A4;margin:5mm 10mm 9mm}'; document.head.appendChild(pg);
-    var bar=document.createElement('div'); bar.id='labRptBar'; bar.innerHTML='<button class="ghost" onclick="LAB.rptClose()">‹ Volver</button><button onclick="window.print()">Imprimir / Guardar PDF</button>';
-    var hd='<div id="labRptHead"><div class="lg"><img alt="RDS" src="banner.jpg"></div><div class="t1">RDS Lab</div><div class="t2">'+(en?'Session report':'Informe de sesión')+'</div><hr></div>';
+    var bar=document.createElement('div'); bar.id='labRptBar'; bar.innerHTML='<button class="ghost" onclick="LAB.rptClose()">‹ Volver</button><button id="labPdfBtn" onclick="LAB.pdfSave()">Guardar PDF</button>';
+    var hd='<div id="labRptHead"><div class="lg"><img alt="RDS" src="banner-blanco.jpg"></div><div class="t1">RDS Lab</div><div class="t2">'+(en?'Session report':'Informe de sesión')+'</div><hr></div>';
     var bd=document.createElement('div'); bd.id='rptBody';
     bd.innerHTML='<table class="rpt-t"><thead><tr><td><div class="rpt-sp"></div></td></tr></thead><tbody><tr><td>'+hd+html+'</td></tr></tbody></table>';
     document.body.appendChild(bar); document.body.appendChild(bd); document.body.classList.add('lab-rpt'); document.documentElement.classList.add('lab-rpt'); window.scrollTo(0,0);
-    document.documentElement.lang=en?'en':'es'; document.title='RDS Lab - '+fileBase(s)+(en?' - EN':'');   /* nombre que propone el navegador al guardar el PDF */
-  });
+    document.documentElement.lang=en?'en':'es'; document.title='RDS Lab - '+fileBase(s)+(en?' - EN':'');   /* tambien es el nombre del archivo */
+  }).catch(function(e){ alert('No se ha podido abrir el informe: '+(e&&e.message||e)); });
 }
 function rptClose(silent){
   if(!document.body.classList.contains('lab-rpt')) return;
@@ -3904,7 +4054,7 @@ function restart(id){
 
 window.LAB={ logout:logout,
   home:home, edit:edit, dup:dup, del:del, session:session, start:start, warm:warm,
-  go:go, nav:nav, reload:reload, toTest:toTest, _freshen:freshen, _savedCopy:savedCopy, exit:exit, resume:resume, restart:restart, closeRun:closeRun, exp:exp, expAll:expAll, imp:importFiles, _csvSessions:csvSessions, _rankRule:rankRule, _loadRefs:loadRefs, _queMide:queMide, _queMideE:queMideE, _modeTxtE:modeTxtE, _apps:LAB_APPS, results:results, pdf:pdf, rptClose:function(){ rptClose(); },
+  go:go, nav:nav, reload:reload, toTest:toTest, _freshen:freshen, _savedCopy:savedCopy, exit:exit, resume:resume, restart:restart, closeRun:closeRun, exp:exp, expAll:expAll, imp:importFiles, _csvSessions:csvSessions, _rankRule:rankRule, _loadRefs:loadRefs, _queMide:queMide, _queMideE:queMideE, _modeTxtE:modeTxtE, _apps:LAB_APPS, results:results, pdf:pdf, pdfSave:pdfSave, rptClose:function(){ rptClose(); },
   _noRank:false, _onFrame:null, _csvCols:CSV_COLS, _R:function(){ return R; }, _db:{allSes:allSes, attsOf:attsOf},
   setName:function(v){ EDIT.p.name=v; chkSave(); },
   setApp:function(j,slug){ var a=appBy(slug); if(!a||!a.ready) return; EDIT.p.ex[j]={app:slug,cfg:defCfg(a)}; EDIT.open=j; rEdit(); },
