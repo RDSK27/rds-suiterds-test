@@ -493,7 +493,7 @@ if('serviceWorker' in navigator){
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v94</div>
+    <div class="app-ver">v95</div>
   </footer>
 
 </div>
@@ -2925,21 +2925,21 @@ function beads(l,cy){   /* l: [x, rojo]. Los de la misma x se apilan alrededor d
   Object.keys(c).forEach(function(k){ var n=c[k].length, ys=c[k].map(function(_,i){ return (i-(n-1)/2)*st; }).sort(function(a,b){ return Math.abs(a)-Math.abs(b); }); c[k].sort(function(a,b){ return b-a; }).forEach(function(red,i){ var d=cDot(+k,cy+ys[i],6,red?RED:GD); if(red) re+=d; else o+=d; }); });
   return o+re; }
 function third(v){ return v<=100/3?0:v<=200/3?1:2; }
-function chMom(D){   /* dos graficas: hasta donde llego cada intento y ritmo justo antes de acabar (en pantalla estrecha, una debajo de otra). Rojo, fallo; gris, superado */
-  var sm=W<640, A=sm?W:330, B=sm?0:360, w=W-B, o='', t=[0,0,0,D.ok.length], l=D.l, y=86, bw=A/4; l.forEach(function(x){ t[third(x.at)]++; }); var mt=Math.max(t[0],t[1],t[2]), big=Math.max(mt,t[3]), g=14;
-  while(g>5 && Math.floor((bw-8)/g)*Math.floor(58/g)<big) g-=.5;
+function chMom(D){   /* dos graficas: en que momento falla y a que ritmo iba justo antes, con los intentos superados en gris para comparar (en pantalla estrecha, una debajo de otra) */
+  var sm=W<640, A=sm?W:330, B=sm?0:360, w=W-B, o='', t=[0,0,0], l=D.l, y=86, bw=A/3; l.forEach(function(x){ t[third(x.at)]++; }); var mt=Math.max(t[0],t[1],t[2]), g=14;
+  while(g>5 && Math.floor((bw-8)/g)*Math.floor(58/g)<mt) g-=.5;
   o+=T(0,14,L('¿En qué momento del ejercicio falla?','At what point in the exercise?'),{a:'start',s:13,w:700,c:INK});
-  [L('Principio','Start'),L('Mitad','Middle'),L('Final','End'),L('Superado','Passed')].forEach(function(n,i){ var ok=i===3, on=!ok&&t[i]===mt, cm=Math.floor((bw-8)/g), rows=Math.min(Math.floor(58/g),Math.max(Math.ceil(t[i]/cm),Math.ceil(Math.sqrt(t[i]/2)))); o+=Rc(i*bw+1,24,bw-2,62,on?'#f9e7e3':'#f5f5f2',4);
-    if(t[i]) grid(t[i],Math.ceil(t[i]/rows),(i+.5)*bw,55,g).forEach(function(p){ o+=cDot(p[0],p[1],Math.min(6,g/2-.5),ok?GD:RED); });
-    o+=T((i+.5)*bw,y+16,n,{c:INK})+T((i+.5)*bw,y+33,plur(t[i],ok?L('intento','attempt'):L('fallo','failure')),{w:700,c:on?RED:G2}); });
+  [L('Principio','Start'),L('Mitad','Middle'),L('Final','End')].forEach(function(n,i){ var on=t[i]===mt, cm=Math.floor((bw-8)/g), rows=Math.min(Math.floor(58/g),Math.max(Math.ceil(t[i]/cm),Math.ceil(Math.sqrt(t[i]/2)))); o+=Rc(i*bw+1,24,bw-2,62,on?'#f9e7e3':'#f5f5f2',4);
+    if(t[i]) grid(t[i],Math.ceil(t[i]/rows),(i+.5)*bw,55,g).forEach(function(p){ o+=cDot(p[0],p[1],Math.min(6,g/2-.5),RED); });
+    o+=T((i+.5)*bw,y+16,n,{c:INK})+T((i+.5)*bw,y+33,plur(t[i],L('fallo','failure')),{w:700,c:on?RED:G2}); });
   var p=l.filter(function(x){ return isFinite(x.pace); }), pk=D.ok.filter(function(x){ return isFinite(x.pace); }), q0=sm?142:0, mid=B+w/2, n0=p.filter(function(x){ return x.pace<0; }).length; y+=q0;
   var lim=Math.max(12,Math.min(30,1.08*Math.max.apply(null,p.concat(pk).map(function(x){ return Math.abs(x.pace); }).concat([0])))), nb=Math.floor((w/2-4)/13);   /* escala: del 12 al 30 % segun los datos, en columnas de un punto de ancho */
   function px(x){ var k=Math.floor(x.pace/lim*nb); return mid+13*(Math.max(-nb,Math.min(nb-1,k))+.5); }
   o+=T(B,q0+14,L('¿A qué ritmo iba justo antes de fallar?','At what pace, just before failing?'),{a:'start',s:13,w:700,c:INK})+Rc(B+1,q0+24,w/2-2,62,'#f5f5f2',4)+Rc(mid+1,q0+24,w/2-2,62,'#f5f5f2',4);
   if(!p.length) o+=T(mid,y-26,L('No hay datos suficientes','Not enough data'),{s:13});
   else o+=Ln(mid,q0+20,mid,y+4,INK,1.5)+beads(p.map(function(x){ return [px(x),1]; }).concat(pk.map(function(x){ return [px(x),0]; })),y-31)
-    +T(B+2,y+16,L('Más rápido','Faster'),{a:'start',c:INK})+T(mid,y+16,L('Su ritmo','Usual pace'),{w:700,c:INK})+T(W-2,y+16,L('Más lento','Slower'),{a:'end',c:INK})+T(B+2,y+33,plur(n0,L('fallo','failure')),{a:'start',w:700})+T(W-2,y+33,plur(p.length-n0,L('fallo','failure')),{a:'end',w:700});
-  return svg(y+40,L('Momento del ejercicio y ritmo antes de cada fallo','Point in the exercise and pace before each failure'),o)+(p.length&&pk.length?'<p class="cp">'+L('En el ritmo, los grises son las tres últimas respuestas de cada intento superado, para comparar.','In the pace chart, grey shows the last three responses of each passed attempt, for comparison.')+'</p>':'');
+    +T(B+2,y+16,L('Más rápido','Faster'),{a:'start',c:INK})+T(mid,y+16,L('Ritmo promedio','Average pace'),{w:700,c:INK})+T(W-2,y+16,L('Más lento','Slower'),{a:'end',c:INK})+T(B+2,y+33,plur(n0,L('fallo','failure')),{a:'start',w:700})+T(W-2,y+33,plur(p.length-n0,L('fallo','failure')),{a:'end',w:700});
+  return svg(y+40,L('Momento del ejercicio y ritmo antes de cada fallo','Point in the exercise and pace before each failure'),o)+(p.length&&pk.length?'<p class="cp">'+L('Ritmo de las tres últimas respuestas, comparado con el promedio de esa serie. En gris, los intentos superados.','Pace of the last three responses, compared with the average of that set. Grey: passed attempts.')+'</p>':'');
 }
 var WHY={early:['pulsar antes de la señal','responding before the signal'],nogo:['pulsar en un No-Go','responding on a No-Go'],wrong:['respuesta equivocada','wrong response'],slow:['no responder a tiempo','not responding in time'],lucky:['responder demasiado rápido','responding too fast'],guess:['responder demasiado rápido','responding too fast'],missed:['dejar escapar un estímulo','missing a stimulus'],time:['quedarse sin tiempo','running out of time'],multi:['tocar con varios dedos a la vez','touching with several fingers at once'],
   fails:['quedarse sin vidas','running out of lives'],metralleta:['toques demasiado seguidos','taps too close together'],wrongdir:['dirección equivocada','wrong direction'],gap:['toques incompletos o demasiado lentos','incomplete or too slow taps'],sync:['no tocar con los dos dedos a la vez','not touching with both fingers at once'],extra:['toques de más','extra taps'],extrafinger:['dedos de más','extra fingers'],noswipe:['no deslizar','not swiping'],
@@ -2965,7 +2965,7 @@ function failHTML(R){
   var fin3=t[2]>=F.n*.6&&F.at>=60, ini=t[0]>=F.n*.6&&F.at<=40, big=(fin3?t[2]:t[0])>=F.n*.8, at=Math.round(F.at), m=F.n>2, kinds=join(Object.keys(wy).map(function(k){ return k+' ('+wy[k]+')'; }));
   var cu=EN?(!m||!(fin3||ini)?(m?'At no particular point. ':'')+'On average, with '+at+'% of the exercise done.':(big?'Almost always':'Mostly')+(fin3?' towards the end':' at the start')+'. On average, with '+at+'% of the exercise done: '+(fin3?'a good start that is hard to sustain.':'it is hard to get going.'))
     :(!m||!(fin3||ini)?(m?'En cualquier momento. ':'')+'Como media, con el '+at+' % del ejercicio hecho.':(big?'Casi siempre':'Sobre todo')+(fin3?' al final':' al principio')+'. Como media, con el '+at+' % del ejercicio hecho: '+(fin3?'empieza bien y le cuesta sostenerlo.':'le cuesta arrancar.'));
-  var co=pc.length<3?L('Muy pocos datos para saberlo.','Too little data to tell.'):!sg?L('A su ritmo normal: ni acelera ni frena de forma clara antes de fallar.','At the usual pace: no clear speeding up or slowing down before failing.')
+  var co=pc.length<3?L('Muy pocos datos para saberlo.','Too little data to tell.'):!sg?L('A su ritmo promedio: ni acelera ni frena de forma clara antes de fallar.','At average pace: no clear speeding up or slowing down before failing.')
     :mp<0?L('Acelerado: sus tres respuestas anteriores al fallo son un '+dc1(-mp)+' % más rápidas que su media. Parece que se precipita.','Speeding up: the three responses before a failure are '+dc1(-mp)+'% faster than average. This looks like rushing.')
     :L('Frenado: sus tres respuestas anteriores al fallo son un '+dc1(mp)+' % más lentas que su media. El fallo avisa antes de llegar.','Slowing down: the three responses before a failure are '+dc1(mp)+'% slower than average. The failure gives a warning.');
   var af=(nx.length?L('En el intento siguiente lo supera '+rec+' de '+nx.length+(nx.length===1?' vez. ':' veces. '),'The next attempt was passed '+rec+' out of '+nx.length+(nx.length===1?' time. ':' times. ')):'')+(F.np.length?'<b>'+L('No superó:','Not passed:')+'</b> '+npTxt(R)+'.':L('Acabó superando '+(R.K===1?'el ejercicio.':'todos los ejercicios.'),(R.K===1?'The exercise was':'All exercises were')+' eventually passed.'));
