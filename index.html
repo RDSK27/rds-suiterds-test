@@ -332,6 +332,15 @@ if('serviceWorker' in navigator){
   #labRun .lr-btns button.red{background:var(--rojo);}
   #labRun .lr-btns button.light{background:#e4e4e4;color:#333;}
   #labRun .lr-btns button:disabled{opacity:.35;}
+  /* entrenamiento: Anterior / Empezar-Repetir / Siguiente en una fila siempre a la vista; Empezar test, apartado al final */
+  #labRun .lr-nav{position:sticky;bottom:10px;z-index:3;display:flex;gap:8px;width:100%;max-width:480px;margin-top:8px;background:#fff;box-shadow:0 0 0 8px #fff;}
+  #labRun .lr-nav button{flex:1;min-width:0;margin:0;padding:17px 4px;border:0;border-radius:10px;background:#111;color:#fff;font:900 12px Arial,sans-serif;letter-spacing:0;white-space:nowrap;text-transform:uppercase;cursor:pointer;}
+  #labRun .lr-nav #lrGo{position:static;flex:1.25;background:var(--rojo);box-shadow:none;font-size:15px;}
+  #labRun .lr-nav button:disabled{background:#ccc;color:#fff;} #labRun .lr-nav #lrGo:disabled{background:#bbb;}
+  @media (max-width:350px){ #labRun .lr-nav{gap:6px;} #labRun .lr-nav button{font-size:10.5px;} #labRun .lr-nav #lrGo{font-size:12px;} }
+  #labRun .lr-test{width:100%;max-width:480px;margin-top:auto;padding-top:90px;}
+  #labRun .lr-test div{border-top:1px solid #ddd;padding-top:14px;font-size:12px;color:#666;line-height:1.45;}
+  #labRun .lr-test button{margin:10px 0 4px;padding:11px 18px;border:1.5px solid #999;border-radius:8px;background:#fff;color:#444;font:700 13px Arial,sans-serif;cursor:pointer;}
   #labRun .lr-wait{padding:18px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:100%;}
   #labRun .lr-phase{font:900 12px Arial,sans-serif;letter-spacing:.14em;color:var(--rojo);text-transform:uppercase;}
   #labRun .lr-exn{font:900 26px Arial,sans-serif;}
@@ -493,7 +502,7 @@ if('serviceWorker' in navigator){
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v97</div>
+    <div class="app-ver">v98</div>
   </footer>
 
 </div>
@@ -3182,6 +3191,7 @@ if(typeof module!=='undefined' && module.exports) module.exports=API; else root.
    LABPDF.make(el, { title, lang, banner:{bytes:Uint8Array,w,h} }) -> Blob
      el = contenedor YA maquetado (en el documento) de 718 px de ancho: cabecera + .inf. Se leen las posiciones reales de cada texto, fondo, borde y
      grafica, y se escriben en PDF vectorial (texto seleccionable, Helvetica). La banda va arriba en todas las paginas.
+   cover (opcional) = { logo:{bytes,w,h}, tag, title:[2 lineas], rows:[[nombre,valor]...], by:[nombre, cargo] }: primera hoja, sin banda.
    Solo entiende lo que usa el informe: texto, fondos, bordes, listas, y en los SVG line, circle, polyline, text y tspan. */
 (function(root){
 var W4='278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,500,556,750,222,556,333,1000,556,556,333,1000,667,333,1000,750,611,750,750,222,222,333,333,350,556,1000,333,1000,500,333,944,750,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,0,737,552,400,549,333,333,333,576,537,333,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,549,611,556,556,556,556,500,556,500'.split(',').map(Number);
@@ -3289,6 +3299,21 @@ function make(el, o){
   var pg=start.map(function(){ return []; });
   ops.forEach(function(p){ var i=0; while(i+1<start.length && p.y>=start[i+1]-1) i++; pg[i].push(p.f(function(y){ return PH-TOP-(y-start[i])*K; })); });
 
+  /* portada: medidas en mm desde arriba, hoja 210 x 297 */
+  function front(c){
+    var mm=PW/210, o=[], R='.753 .224 .169', q=function(x,y){ return n2(x*mm)+' '+n2(PH-y*mm); };
+    function poly(p,k){ o.push(k+' rg '+p.map(function(a,i){ return q(a[0],a[1])+(i?' l':' m'); }).join(' ')+' h f'); }
+    function t(s,x,y,h,b,k,end,max,ls){ var p=enc(s,b), w=p.reduce(function(a,z){ return a+z.w; },0)/1000; if(max && w*h>max) h=Math.max(h*.55,max/w);
+      o.push(k+' rg BT '+n2((ls||0)*mm)+' Tc '+(max&&w*h>max?n2(100*max/(w*h)):100)+' Tz 1 0 0 1 '+q(end?x-w*h:x,y)+' Tm '+p.map(function(z){ return '/'+(z.f==='sym'?'F3':b?'F2':'F1')+' '+n2(h*mm)+' Tf ('+esc(z.s)+') Tj'; }).join(' ')+' ET'); }
+    poly([[0,0],[210,0],[210,121],[0,181]],'0 0 0'); poly([[0,180.8],[210,120.8],[210,130],[0,190]],R); poly([[0,194],[210,134],[210,136.5],[0,196.5]],'0 0 0');
+    t(c.tag,20,34,5,1,'.878 .376 .31',0,0,2.4); c.title.forEach(function(s,i){ t(s,20,55+20*i,19,1,'1 1 1',0,170); });
+    o.push('1 1 1 rg '+circ(137*mm,PH-144*mm,58*mm)+' f'); if(c.logo) o.push('q '+circ(137*mm,PH-144*mm,58*mm)+' W n '+n2(108*mm)+' 0 0 '+n2(108*mm)+' '+q(82.79,198.84)+' cm /Im2 Do Q');
+    poly([[20,219],[21.6,219],[21.6,274],[20,274]],R);
+    c.rows.forEach(function(r,i){ t(r[0],27,223+20*i,3.5,0,'.4 .4 .4'); t(r[1],27,230+20*i,5.4,1,'.08 .08 .08',0,i<2?163:90); });
+    t(c.by[0],190,264,4.4,1,'.08 .08 .08',1); t(c.by[1],190,270,3.8,0,'.4 .4 .4',1); return o;
+  }
+  var cv=o.cover; if(cv) pg.unshift(front(cv));
+
   /* archivo */
   var bn=o.banner, bh=44, bw=bn?bh*bn.w/bn.h:0, obj=[], L=[], len=0, off=[];
   function bs(s){ var u=new Uint8Array(s.length); for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i)&255; return u; }
@@ -3301,10 +3326,11 @@ function make(el, o){
   ob(3,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>'); ob(4,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'); ob(5,'<</Type/Font/Subtype/Type1/BaseFont/Symbol>>');
   if(bn) ob(6,'<</Type/XObject/Subtype/Image/Width '+bn.w+'/Height '+bn.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+bn.bytes.length+'>>',bn.bytes); else ob(6,'null');
   ob(7,'<</Title '+esT+'/Producer(RDS Lab)>>');
-  var res='<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R>>'+(bn?'/XObject<</Im 6 0 R>>':'')+'/ExtGState<<'+a.map(function(k){ var v=k.split('_'); return '/'+alphas[k]+'<</ca '+v[0]+'/CA '+v[1]+'>>'; }).join('')+'>>>>';
-  pg.forEach(function(l,i){ var s=bs('q 0 0 0 rg 0 '+n2(PH-54)+' '+PW+' 54 re f Q\n'+(bn?'q '+n2(bw)+' 0 0 '+bh+' '+n2((PW-bw)/2)+' '+n2(PH-5-bh)+' cm /Im Do Q\n':'')+l.join('\n'));
+  var res='<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R>>'+'/XObject<<'+(bn?'/Im 6 0 R':'')+(cv&&cv.logo?'/Im2 '+(8+2*N)+' 0 R':'')+'>>'+'/ExtGState<<'+a.map(function(k){ var v=k.split('_'); return '/'+alphas[k]+'<</ca '+v[0]+'/CA '+v[1]+'>>'; }).join('')+'>>>>';
+  pg.forEach(function(l,i){ var s=bs((cv&&!i?'':'q 0 0 0 rg 0 '+n2(PH-54)+' '+PW+' 54 re f Q\n'+(bn?'q '+n2(bw)+' 0 0 '+bh+' '+n2((PW-bw)/2)+' '+n2(PH-5-bh)+' cm /Im Do Q\n':''))+l.join('\n'));
     ob(8+2*i,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources'+res+'/Contents '+(9+2*i)+' 0 R>>'); ob(9+2*i,'<</Length '+s.length+'>>',s); });
-  var x0=len, tot=8+2*N; put('xref\n0 '+tot+'\n0000000000 65535 f \n'); for(var i=1;i<tot;i++) put(('000000000'+off[i]).slice(-10)+' 00000 n \n');
+  if(cv&&cv.logo) ob(8+2*N,'<</Type/XObject/Subtype/Image/Width '+cv.logo.w+'/Height '+cv.logo.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Interpolate true/Filter/DCTDecode/Length '+cv.logo.bytes.length+'>>',cv.logo.bytes);
+  var x0=len, tot=8+2*N+(cv&&cv.logo?1:0); put('xref\n0 '+tot+'\n0000000000 65535 f \n'); for(var i=1;i<tot;i++) put(('000000000'+off[i]).slice(-10)+' 00000 n \n');
   put('trailer\n<</Size '+tot+'/Root 1 0 R/Info 7 0 R>>\nstartxref\n'+x0+'\n%%EOF');
   var bl=new Blob(L,{type:'application/pdf'}); bl.pages=N; return bl;
 }
@@ -3584,8 +3610,8 @@ function rEdit(keep){
   if(p.series>1) h+='<label class="lb">Orden entre series</label><div class="lab-seg2"><button'+(p.order==='fix'?' class="on"':'')+' onclick="LAB.set(\'order\',\'fix\')">Fijo</button><button'+(p.order==='rot'?' class="on"':'')+' onclick="LAB.set(\'order\',\'rot\')">Rotado</button></div>';
   if(p.series>1) h+='<div class="lab-note">'+(p.order==='rot'?'Rotado: cada serie empieza por un ejercicio distinto (cuadrado latino), para poder ver el efecto de la posición.':'Fijo: todas las series siguen el orden de arriba.')+'</div>';
   if(p.order==='rot' && p.series>1 && p.series<k) h+='<div class="lab-warn">Con '+p.series+' series y '+k+' ejercicios, no todos los ejercicios pasan por todas las posiciones. Para que cada uno vaya una vez en cada puesto hacen falta tantas series como ejercicios.</div>';
-  h+='<label class="lb">Intentos por ejercicio</label><div class="lab-seg2">'+[[2,'2'],[3,'3'],[5,'5'],[0,'Sin límite']].map(function(x){ return '<button'+(maxF(p)===x[0]?' class="on"':'')+' onclick="LAB.set(\'maxFails\','+x[0]+')">'+x[1]+'</button>'; }).join('')+'</div>';
-  h+='<div class="lab-note">'+(maxF(p)?'Si los falla todos, el ejercicio queda como no superado y se pasa al siguiente.':'Se repite hasta que lo supere. Si se bloquea, la sesión no avanza.')+'</div>';
+  h+='<label class="lb">Intentos por ejercicio en el test</label><div class="lab-seg2">'+[[2,'2'],[3,'3'],[5,'5'],[0,'Sin límite']].map(function(x){ return '<button'+(maxF(p)===x[0]?' class="on"':'')+' onclick="LAB.set(\'maxFails\','+x[0]+')">'+x[1]+'</button>'; }).join('')+'</div>';
+  h+='<div class="lab-note">'+(maxF(p)?'Si los falla todos, el ejercicio queda como no superado y se pasa al siguiente.':'Se repite hasta que lo supere. Si se bloquea, la sesión no avanza.')+(p.training?' En el entrenamiento no hay límite.':'')+'</div>';
   h+='<label class="lb">Fase de entrenamiento al inicio</label><div class="lab-seg2"><button'+(p.training?' class="on"':'')+' onclick="LAB.set(\'training\',true)">Sí</button><button'+(!p.training?' class="on"':'')+' onclick="LAB.set(\'training\',false)">No</button></div>';
   h+='<div class="lab-note">'+(p.training?'Bloque libre antes del test (Anterior / Repetir / Siguiente). Se pasa al test con «Empezar test».':'La sesión empieza directamente por la serie 1 del test.')+'</div>';
   var ord=seriesOrder(k,p.series,p.order==='rot');
@@ -3768,24 +3794,25 @@ function lastBox(){
   var a=R.last; if(!a) return '';
   var ok=a.status==='completed', sm=a.summary||{}, ap=appBy(a.app)||{}, mt=ap.metric||{}, w;
   if(ok) w='Completado'+(sm.avg!=null?(mt.err?' · error medio ':' · media ')+uv(sm.avg,mt):'')+(a.reason==='limit'?' · límite en el ensayo '+(sm.completedR||'?'):(a.reason?' · '+(LIM_TXT[a.reason]||FAIL_TXT[a.reason]||a.reason):'')+(sm.score?' · '+sm.score:sm.completedR!=null?' · marca '+sm.completedR:''));
-  else { var mx=maxF(R.ses.proto), nf=nFails(a), left=mx-nf, i, dots='';
-    w='Fallido · '+(FAIL_TXT[a.reason]||a.reason||'')+(a.out?'':!mx?' · hay que repetirlo':'');
-    if(mx){ for(i=0;i<mx;i++) dots+='<i'+(i<nf?' class="x"':'')+'></i>'; dots='<div class="lr-dots">'+dots+'</div>'+(a.out?'<b>'+(mx===3?'Tres':mx===2?'Dos':mx===5?'Cinco':mx)+' intentos hechos.</b>'+(R.ses.phase==='done'?'':a.phase==='train'&&a.exIdx===K()-1?' Puedes empezar el test.':' Seguimos con el siguiente.'):'<b>'+(left===1?'Queda 1 intento':'Quedan '+left+' intentos')+'</b>'); } }
+  else { var mx=a.phase==='train'?0:maxF(R.ses.proto), nf=nFails(a), left=mx-nf, i, dots='';
+    w='Fallido · '+(FAIL_TXT[a.reason]||a.reason||'')+(a.out||a.phase==='train'?'':!mx?' · hay que repetirlo':'');
+    if(mx){ for(i=0;i<mx;i++) dots+='<i'+(i<nf?' class="x"':'')+'></i>'; dots='<div class="lr-dots">'+dots+'</div>'+(a.out?'<b>'+(mx===3?'Tres':mx===2?'Dos':mx===5?'Cinco':mx)+' intentos hechos.</b>'+(R.ses.phase==='done'?'':' Seguimos con el siguiente.'):'<b>'+(left===1?'Queda 1 intento':'Quedan '+left+' intentos')+'</b>'); } }
   return '<div class="lr-last '+(ok?'ok':'ko')+'"><b>'+q(ap.name||a.app)+'</b> · '+q(w)+(dots||'')+'</div>';
 }
 function vBoard(){
   dropFrame(); R.cur=null; title();
   var s=R.ses, p=pos(), ex=s.proto.ex[p.exIdx], a=appBy(ex.app), n=attemptN(p), tr=s.phase==='train', r=R, tok=++R.tok;
   var fail=!!R.last && R.last.status==='failed' && R.last.phase===p.phase && R.last.exIdx===p.exIdx && R.last.serie===p.serie && !R.last.out;
-  R.goTxt=(fail||(tr&&n>1))?'Repetir ejercicio':(R.last||R.serDone)&&!tr?(p.pos===1?'Empezar serie '+p.serie:'Siguiente ejercicio'):tr&&R.last?'Siguiente ejercicio':'Empezar';
+  R.goTxt=tr?(n>1?'Repetir':'Empezar'):fail?'Repetir ejercicio':(R.last||R.serDone)?(p.pos===1?'Empezar serie '+p.serie:'Siguiente ejercicio'):'Empezar';
   var h='<div class="lr-wait">'+(R.note?'<div class="lr-msg">'+q(R.note)+'</div>':'')+lastBox()
     +(R.serDone?'<div class="lr-exn">Serie '+R.serDone+' terminada</div>':'')
     +'<div class="lr-phase">'+(tr?'Entrenamiento':'Serie '+p.serie+' de '+s.proto.series+' · ejercicio '+p.pos+' de '+K())+'</div>'
     +grid(p)
-    +'<div class="lr-next"><div class="lr-app">'+q(a?a.name:ex.app)+'</div><div class="lr-mode">'+q(modeTxt(ex))+'</div>'+(n>1?'<div class="lr-att">Intento '+n+'</div>':'')+'</div>'
-    +'<button class="lr-go" id="lrGo" onclick="LAB.go()" disabled>Cargando…</button><div id="lrWarn"></div>'
-    +(tr?'<div class="lr-btns"><button class="light" onclick="LAB.nav(-1)"'+(p.exIdx===0?' disabled':'')+'>‹ Anterior</button><button class="light" onclick="LAB.nav(1)"'+(p.exIdx===K()-1?' disabled':'')+'>Siguiente ›</button></div><div class="lr-btns"><button onclick="LAB.toTest()">Empezar test</button></div>':'')
-    +'<div class="lr-who">'+q(who(s))+'</div></div>';
+    +'<div class="lr-next"><div class="lr-app">'+q(a?a.name:ex.app)+'</div><div class="lr-mode">'+q(modeTxt(ex))+'</div>'+(n>1?(tr?'<div class="lr-who">'+(n===2?'Hecho 1 vez':'Hecho '+(n-1)+' veces')+'</div>':'<div class="lr-att">Intento '+n+'</div>'):'')+'</div><div id="lrWarn"></div>'
+    +(tr?'<div class="lr-nav"><button onclick="LAB.nav(-1)"'+(p.exIdx===0?' disabled':'')+'>‹ Anterior</button><button id="lrGo" onclick="LAB.go()" disabled>Cargando…</button><button onclick="LAB.nav(1)"'+(p.exIdx===K()-1?' disabled':'')+'>Siguiente ›</button></div>'
+      :'<button class="lr-go" id="lrGo" onclick="LAB.go()" disabled>Cargando…</button>')
+    +'<div class="lr-who">'+q(who(s))+'</div>'
+    +(tr?'<div class="lr-test"><div>Cuando termine el entrenamiento:<br><button onclick="LAB.toTest()">Empezar test</button></div></div>':'')+'</div>';
   R.note=''; R.serDone=0; R.tries=0; R.shownAt=Date.now();
   over(h);
   r.saving.then(function(){ if(R===r && R.tok===tok) loadApp(); });
@@ -3872,11 +3899,11 @@ function record(c, status, reason, extra){
 function endAttempt(m){
   var s=R.ses, r=R, ok=m.status==='completed', a=record(R.cur, m.status, m.reason, {t:m.t, summary:m.summary, trials:m.trials, dur:m.dur});
   R.atts.push(a); R.last=a; R.cur=null; s.current=null; s.lastEndAt=m.t;
-  if(!ok && maxF(s.proto) && nFails(a)>=maxF(s.proto)) a.out=true;   /* no superado: no se repite mas */
+  if(!ok && a.phase!=='train' && maxF(s.proto) && nFails(a)>=maxF(s.proto)) a.out=true;   /* no superado: no se repite mas */
   /* la sesion ya apunta al paso siguiente: si se cierra aqui, se continua por donde toca */
-  if(ok || a.out){
-    if(s.phase==='train'){ if(s.train.idx<K()-1) s.train.idx++; }
-    else if(s.test.pos<K()-1) s.test.pos++;
+  /* entrenamiento (16-dic-2026): se queda en el ejercicio hasta pulsar Anterior o Siguiente, sin limite de fallos */
+  if(s.phase!=='train' && (ok || a.out)){
+    if(s.test.pos<K()-1) s.test.pos++;
     else { R.serDone=s.test.s+1; if(s.test.s<s.proto.series-1) s.test={s:s.test.s+1,pos:0}; else { s.phase='done'; s.status='done'; s.endedAt=Date.now(); } }
   }
   putSes(s);
@@ -3896,7 +3923,7 @@ function save(r, a){
     try{ f.contentWindow.postMessage({src:'rds-lab-host', cmd:'save'}, location.origin); }catch(e){ clearTimeout(t); r.saveWait=null; a.rank='error'; res(); }
   }).then(function(){ return putAtt(a); });
 }
-function nav(d){ var s=R.ses, i=s.train.idx+d; if(s.phase!=='train' || i<0 || i>=K()) return; s.train.idx=i; R.last=null; putSes(s); hop(); }
+function nav(d){ var s=R.ses, i=s.train.idx+d; if(s.phase!=='train' || i<0 || i>=K() || Date.now()-R.shownAt<400) return;   /* el ultimo toque del ejercicio no debe cambiar de ejercicio */ s.train.idx=i; R.last=null; putSes(s); hop(); }
 /* cambia de ejercicio sin cortar un guardado en marcha (el marco de la app anterior se quita al terminar) */
 function hop(){ var r=R; r.saving.then(function(){ if(R===r) vBoard(); }); }
 function toTest(){
@@ -4112,25 +4139,33 @@ function results(id){
    y una tabla cuyo thead se repite en cada pagina impresa (deja el hueco del banner, que va fijo arriba). 
    El archivo lo crea LABPDF (_parches-inc/lab-pdf.js) y se guarda como el CSV: window.print() no hace nada en el movil con la app instalada (15-dic-2026).
    Desde el ordenador se puede seguir imprimiendo con Ctrl+P. */
-var rptY=0, BANNER=null;
-function loadBanner(){ if(BANNER) return; fetch('banner.jpg').then(function(r){ return r.ok?r.arrayBuffer():null; }).then(function(b){ if(b) BANNER={bytes:new Uint8Array(b),w:1100,h:127}; }).catch(function(){}); }
+var rptY=0, BANNER=null, COVLOGO=null, RPT=null;
+function loadBanner(){ if(!COVLOGO) fetch('portada-logo.jpg').then(function(r){ return r.ok?r.arrayBuffer():null; }).then(function(b){ if(b) COVLOGO={bytes:new Uint8Array(b),w:1200,h:1200}; }).catch(function(){});
+  if(BANNER) return; fetch('banner.jpg').then(function(r){ return r.ok?r.arrayBuffer():null; }).then(function(b){ if(b) BANNER={bytes:new Uint8Array(b),w:1100,h:127}; }).catch(function(){}); }
+/* Portada del PDF (16-dic-2026): hoja sin banda, corte diagonal y logo. Los datos salen de la sesion */
+function cover(){
+  var s=RPT.s, en=RPT.en, f=String(s.fecha||'').split('-').map(Number), M=en?'January February March April May June July August September October November December':'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre', m;
+  if(f.length!==3 || !f[1]){ var d=new Date(s.createdAt); f=[d.getFullYear(),d.getMonth()+1,d.getDate()]; } m=M.split(' ')[f[1]-1];
+  return { logo:COVLOGO, tag:'RDS LAB', title:en?['Assessment','report']:['Informe','de evaluación'], rows:[[en?'Athlete':'Deportista',who(s)],[en?'Protocol':'Protocolo',s.proto.name],[en?'Date':'Fecha',en?f[2]+' '+m+' '+f[0]:f[2]+' de '+m+' de '+f[0]]], by:[AUTOR.nombre,en?'Sport psychology':'Psicología deportiva'] };
+}
 function pdfSave(){
-  var b=document.getElementById('labPdfBtn'), hd=document.getElementById('labRptHead'), inf=document.querySelector('#rptBody .rpt-t .inf'); if(!b||!inf) return;
+  var b=document.getElementById('labPdfBtn'), inf=document.querySelector('#rptBody .rpt-t .inf'); if(!b||!inf) return;
   var bx=document.createElement('div'), el=document.createElement('div'); bx.id='labPdfBox';
   try{
-    el.appendChild(hd.cloneNode(true)); el.firstChild.removeChild(el.firstChild.querySelector('.lg')); el.appendChild(inf.cloneNode(true)); bx.appendChild(el); document.getElementById('rptBody').appendChild(bx);
-    var blob=LABPDF.make(el,{title:document.title,lang:document.documentElement.lang,banner:BANNER}); bx.parentNode.removeChild(bx);
+    el.appendChild(inf.cloneNode(true)); var id=el.querySelector('.cv .id'); if(id) id.parentNode.removeChild(id);   /* titulo, deportista, protocolo y fecha van en la portada */
+    bx.appendChild(el); document.getElementById('rptBody').appendChild(bx);
+    var blob=LABPDF.make(el,{title:document.title,lang:document.documentElement.lang,banner:BANNER,cover:cover()}); bx.parentNode.removeChild(bx);
     saveFile(document.title.replace('RDS Lab - ','').replace(' - ','_')+'.pdf', blob, 'application/pdf').then(function(ok){ if(!ok) return; b.textContent='PDF guardado'; setTimeout(function(){ b.textContent='Guardar PDF'; },3000); },function(e){ alert('No se ha podido guardar el PDF: '+(e&&e.message||e)); });
   }catch(e){ if(bx.parentNode) bx.parentNode.removeChild(bx); alert('No se ha podido crear el PDF: '+(e&&e.message||e)); }
 }
 function pdf(id, lang){   /* lang 'en': todo el informe en ingles; los botones de la barra siguen en espanol */
   loadReport(id).then(function(x){
     if(!x) return; var s=x.s;
-    rptClose(true); rptY=window.scrollY; loadBanner();
+    rptClose(true); rptY=window.scrollY; RPT={s:s,en:lang==='en'}; loadBanner();
     var html=reportHTML(s, x.atts, x.ranks, 690, lang), en=lang==='en';
     var pg=document.createElement('style'); pg.id='labRptPage'; pg.textContent='@page{size:A4;margin:5mm 10mm 9mm}'; document.head.appendChild(pg);
     var bar=document.createElement('div'); bar.id='labRptBar'; bar.innerHTML='<button class="ghost" onclick="LAB.rptClose()">‹ Volver</button><button id="labPdfBtn" onclick="LAB.pdfSave()">Guardar PDF</button>';
-    var hd='<div id="labRptHead"><div class="lg"><img alt="RDS" src="banner.jpg"></div><div class="t1">RDS Lab</div><div class="t2">'+(en?'Session report':'Informe de sesión')+'</div><hr></div>';
+    var hd='<div id="labRptHead"><div class="lg"><img alt="RDS" src="banner.jpg"></div><div class="t1">RDS Lab</div><div class="t2">'+(en?'Assessment report':'Informe de evaluación')+'</div><hr></div>';
     var bd=document.createElement('div'); bd.id='rptBody';
     bd.innerHTML='<table class="rpt-t"><thead><tr><td><div class="rpt-sp"></div></td></tr></thead><tbody><tr><td>'+hd+html+'</td></tr></tbody></table>';
     document.body.appendChild(bar); document.body.appendChild(bd); document.body.classList.add('lab-rpt'); document.documentElement.classList.add('lab-rpt'); window.scrollTo(0,0);

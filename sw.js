@@ -1,5 +1,5 @@
 /* SuiteRDS - Service Worker */
-var CACHE = 'suiterds-v97';
+var CACHE = 'suiterds-v98';
 var ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ var ASSETS = [
   './icon-512.png',
   './apple-touch-icon.png',
   './banner.jpg',
+  './portada-logo.jpg',
   './logo.png',
   /* iconos de la pestana Apps: se precargan al instalar (antes se guardaban al verlos; al cambiar de version la cache se vaciaba y, si el movil estaba sin red, salian sin icono) */
   './icons/rds-reaction-test.png',
