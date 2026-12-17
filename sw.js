@@ -1,5 +1,5 @@
 /* SuiteRDS - Service Worker */
-var CACHE = 'suiterds-v99';
+var CACHE = 'suiterds-v100';
 var ASSETS = [
   './',
   './index.html',
@@ -31,7 +31,8 @@ var ASSETS = [
   './icons/rds-gimnasia-test.png',
   './icons/rds-squares-test.png',
   './icons/rds-memorytouch-test.png',
-  './icons/rds-memorytest-test.png'
+  './icons/rds-memorytest-test.png',
+  './icons/rds-timesense-test.png'
 ];
 
 self.addEventListener('install', function(e){
