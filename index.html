@@ -502,7 +502,7 @@ if('serviceWorker' in navigator){
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v101</div>
+    <div class="app-ver">v102</div>
   </footer>
 
 </div>
@@ -1423,11 +1423,11 @@ var APP_ADAPTERS=[
     buildMatch:function(v){ return { mode:v.mode||'normal', stim:'a', total:'a' }; } },
   { slug:'rds-timesense-test', name:'Time Sense',
     collection:'scores_timesense', match:{mode:'normal', stim:'std', total:'15'},
-    metric:'tt', better:'lower', unidad:'ms', inClasif:true,
-    /* v100 (2026-12-17): app nueva (soltar justo cuando se cierra el aro). Clasificacion = Normal, 15 saltos; puntua por el DESFASE total en ms (tt, menos = mejor), como el
-       ranking de la app. Limite: tiempo aguantado (ensayos, en ms) con 5 s de credito. stim siempre 'std'; total '15'/'25'/'50' (Limite '5'). Perfil: Coordinacion 1. */
-    clasifMetric:'tt',
-    clasifFmt:function(d){ return ((d.tt||0)/1000).toFixed(3).replace('.',',')+' s de desfase'; },
+    metric:tsenseVal, better:'lower', unidad:'seg3', inClasif:true,
+    /* v102 (Roberto, 17-dic-2026): puntua por el desfase MEDIO (avg) y a igualdad de ms gana el salto medio mas rapido (jmp).
+       v100: app nueva (soltar justo cuando se cierra el aro). Clasificacion = Normal, 15 saltos; Limite: tiempo aguantado (ensayos, en ms) con 5 s de credito. stim siempre 'std'; total '15'/'25'/'50' (Limite '5'). Perfil: Coordinacion 1. */
+    clasifMetric:tsenseVal,
+    clasifFmt:function(d){ return seg3(d.avg)+' s \u00b7 salto '+(d.jmp?seg3(d.jmp):'--'); },
     dims:[
       { key:'mode', label:'Modo', def:'normal', options:[ {value:'normal',label:'Normal'},{value:'extremo',label:'Extremo'} ] },
       { key:'total', label:'Saltos', def:'15', options:[ {value:'15',label:'15'},{value:'25',label:'25'},{value:'50',label:'50'} ] }
@@ -1543,7 +1543,7 @@ var CLASIF_MODES={
   'rds-memorycards-test':{ extremo:clMode({modo:'extremo'}), limite:clMode({modo:'limite'}) },
   'rds-reactiontrial-test':{ extremo:clMode({s1:'limite',s2:'15',s3:'nonstop'}), limite:clMode({s1:'extremo',s2:'15',s3:'nonstop'}) },
   'rds-900coordination-test':{ extremo:clMode({mode:'extremo',stim:'a',total:'a'}), limite:clMode({mode:'limite',stim:'a',total:'a'}) },
-  'rds-timesense-test':{ extremo:clMode({mode:'extremo',stim:'std',total:'15'}), limite:clMode({mode:'limite',stim:'std',total:'5'},{ metric:'ensayos', better:'higher', unidad:'segundos',
+  'rds-timesense-test':{ extremo:clMode({mode:'extremo',stim:'std',total:'15'}), limite:clMode({mode:'limite',stim:'std',total:'5'},{ metric:function(d){ return (d.ensayos||0)-Math.min(d.jmp||99999,99999)/1e5; }, better:'higher', unidad:'segundos',
     fmt:function(d){ return ((d.ensayos||0)/1000).toFixed(1).replace('.',',')+' s aguantados'; } }) },   /* v100: Limite = tiempo aguantado con 5 s de credito */
   'rds-memorytouch-test':{ extremo:clMode({mode:'extremo',stim:'a',total:'a'}), limite:clMode({mode:'limite',stim:'a',total:'a'}) },
   'rds-memorytest-test':{ extremo:clMode({mode:'extremo',stim:'vis',total:'f3'}), limite:clMode({mode:'limite',stim:'vis',total:'30'},CL_ENS) }   /* v99: Limite = cuadrados acertados en 30 s */
@@ -1563,6 +1563,9 @@ function clasifLista(mo){
 }
 /* Mejor marca de cada persona (por nombre exacto, tal como lo escribio
    -- INI o INI-DEPORTE) dentro de un ranking, sin repetidos. */
+/* Time Sense: desfase medio en ms; el salto medio va en los decimales y solo desempata */
+function seg3(ms){ return ((ms||0)/1000).toFixed(3).replace('.',','); }
+function tsenseVal(d){ return d.avg==null?null:d.avg+Math.min(d.jmp||99999,99999)/1e5; }
 function dedupeBest(docs, metric, better){
   var map={};
   docs.forEach(function(d){
@@ -2001,7 +2004,7 @@ function paintPerfil(name){
     var tot=a.items.length, det=a.items.map(function(it){
       var nm=perfilAppName(it.slug), w=it.w<1 ? ' <span style="color:#999">(peso '+it.w+')</span>' : '';
       if(!it.done) return '<div class="l no"><span>'+esc(nm)+w+'</span><span>sin hacer</span></div>';
-      var mt=it.cfg.clasifMetric||it.cfg.metric, val=(typeof mt==='string') ? (' · '+fmtVal(it.val,it.cfg)) : '';
+      var mt=it.cfg.clasifMetric||it.cfg.metric, val=(typeof mt==='string' || it.cfg.unidad==='seg3') ? (' · '+fmtVal(it.val,it.cfg)) : '';
       return '<div class="l"><span>'+esc(nm)+w+'</span><span>percentil '+Math.round(it.p)+val+' · de '+it.N+(it.N<PERFIL_MIN_N?' (pocos datos)':'')+'</span></div>';
     }).join('');
     html+='<div class="pf-area"><div class="pf-area-top"><div class="pf-name">'+esc(a.ar.label)+'<small>'+(a.done?a.done+' de '+tot+' apps':'ninguna app hecha todavía')+'</small></div>'
@@ -2172,6 +2175,7 @@ async function loadChamps(){
    esa prueba (escala MotoGP, igual que Clasificacion) -- asi se puede
    comparar aunque se mezclen columnas de posicion y de valor. */
 function fmtVal(val, adapter){
+  if(adapter.unidad==='seg3') return seg3(Math.floor(val))+' s';
   if(adapter.unidad==='puntos') return Math.round(val)+' pts';
   if(adapter.unidad==='ms') return Math.round(val)+' ms';
   if(adapter.unidad==='s') return val.toFixed(2)+' s';
