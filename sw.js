@@ -1,5 +1,5 @@
 /* SuiteRDS - Service Worker */
-var CACHE = 'suiterds-v105';
+var CACHE = 'suiterds-v106';
 var ASSETS = [
   './',
   './index.html',

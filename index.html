@@ -502,7 +502,7 @@ if('serviceWorker' in navigator){
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v105</div>
+    <div class="app-ver">v106</div>
   </footer>
 
 </div>
@@ -3254,6 +3254,10 @@ function coverE(R,tr,min){ var K=R.K, S=R.S;
     +(R.missing||S<R.S0?'<p><b>The session was not finished:</b> this report only covers what was completed.</p>':''); }
 function readE(S,o,hi){ return hs('How to read this report')+'<p class="nt">Times are for correct responses. '+(hi?'':'A difference is significant when it is unlikely to be due to chance (p &lt; 0.05). Sets are compared with the Wilcoxon test, corrected for the number of comparisons (Holm); order is tested with a regression using one figure per exercise and set. ')+'The percentile compares the athlete’s '+(S>1?'best set':'result')+' with each person’s best score in the ranking for the same exercise and mode'+(o.refDate?' (ranking checked on '+q(dateE(o.refDate))+')':'')+'; it is not calculated with fewer than '+MIN_N+' people. These are data from one person in a single session: they help guide training, but cannot be generalised.</p>'; }
 
+/* textos escritos en Lab (v106): explicacion del protocolo y que se hace entre series. Se respetan los saltos de linea; no se traducen */
+function own(p){ function P(t,x){ x=String(x||'').trim(); return x?'<p><b>'+t+'</b> '+x.split(/\n+/).map(function(l){ return q(l.trim()); }).join('</p><p>')+'</p>':''; }
+  return P(L('Explicación:','Description:'),p.expl)+(p.series>1?P(L('Entre series:','Between sets:'),p.inter):''); }
+
 function report(ses, atts, o){
   W=o.W||690; EN=o.lang==='en';
   var R=calc(ses,atts,o), P='', n=0, lv=lvs(R), K=R.K, S=R.S, nInt=atts.filter(function(a){ return a.status==='interrupted'; }).length;
@@ -3266,7 +3270,7 @@ function report(ses, atts, o){
     +(ses.obs?'<p><b>'+L('Observaciones:','Notes:')+'</b> '+q(ses.obs)+'</p>':'')
     +(EN?coverE(R,tr,min):hs('Qué se ha hecho')+'<p>La sesión tuvo <b>'+plur(S,'serie')+'</b> de <b>'+plur(K,'ejercicio')+'</b>'+(tr?', después de un entrenamiento previo':'')+'. '+(S>1?(K>1?'En todas las series se hicieron los mismos ejercicios'+(R.rot?', cambiando el orden en cada una para que el resultado no dependa de ir siempre el primero o el último':' y en el mismo orden'):'En todas se hizo el mismo ejercicio')+'. ':'')
     +(R.max?'Cuando fallaba, repetía el ejercicio, hasta un máximo de '+plur(R.max,'intento')+'.':'Cuando fallaba, repetía el ejercicio.')+(min>0&&min<180?' Duró '+plur(min,'minuto')+'.':'')+'</p>'
-    +(R.missing||S<R.S0?'<p><b>La sesión no se terminó:</b> el informe solo cuenta lo que se llegó a hacer.</p>':''))
+    +(R.missing||S<R.S0?'<p><b>La sesión no se terminó:</b> el informe solo cuenta lo que se llegó a hacer.</p>':''))+own(ses.proto)
     +'<div class="ox"><table class="pt"><tr><th>'+L('Ejercicio</th><th>Qué mide</th><th>En qué consiste','Exercise</th><th>What it measures</th><th>What it involves')+'</th></tr>'+R.ex.map(function(X){ var x=o.ex[X.e]; return '<tr><td><b>'+q(x.name)+'</b><small>'+q(x.mode)+'</small></td><td><b>'+q(x.mide)+'</b></td><td>'+q(x.hace)+'</td></tr>'; }).join('')+'</table></div>'
     +hs(L('Los datos principales','Key figures'))+'<div class="tl">'+(R.hi?'':R.pu?'':tile(R.gf(R.gm),(R.time?(R.G[0].sec?L('por vuelta, de media','average per lap'):L('tiempo medio de la sesión','average time in the session')):L('error medio de la sesión','average error in the session'))+(R.one?L(' en ',' in ')+q(R.G[0].name):'')))+R.lv.slice(0,2).map(function(X){ return X.has?tile(X.lvl==='span'?X.f((X.best||X).m):n1(X.m),(X.lvl==='span'?(S>1?L('mejor resultado (ronda, aciertos)','best result (round, correct)'):L('resultado (ronda, aciertos)','result (round, correct)')):L('cuadrados acertados','squares correct')+(S>1?L(', de media',', on average'):''))+(K>1?L(' en ',' in ')+q(X.name):'')):''; }).join('')+(S>1&&K===1&&R.hi&&lvTrend(R.ex[0])?tile(R.ex[0].f0(R.ex[0].ser[0].m)+' → '+R.ex[0].f0(R.ex[0].ser[S-1].m),L('de la primera a la última serie','from the first set to the last')):'')+(S>1&&!R.hi?tile(pct(R.change),(EN?(R.time&&!R.pu?'in time':'change')+', from the first set to the last':(R.time&&!R.pu?'de tiempo':'de cambio')+', de la primera a la última serie')):'')+tile((R.F.slots-R.F.np.length)+L(' de ',' of ')+R.F.slots,L('ejercicios superados','exercises passed'))+(R.F.n&&R.V.nOk?tile(rat(R.V.nT,R.V.nOk),L('intentos por cada uno terminado','attempts for each one passed')):'')+(lv.length?tile(Math.round(mean(lv.map(function(X){ return X.lv.best; }))),lv.length>1?L('centil medio en el ranking','average percentile in the ranking'):L('centil en el ranking','percentile in the ranking')):'')+'</div>'
     +hs(L('Conclusiones','Conclusions'))+'<ol class="cl">'+concl(R).map(function(x){ return '<li><b>'+x[0]+'</b> '+x[1]+'</li>'; }).join('')+'</ol></div>';
@@ -3735,6 +3739,7 @@ function rEdit(keep){
   h+='<div class="lab-note">'+(maxF(p)?'Si los falla todos, el ejercicio queda como no superado y se pasa al siguiente.':'Se repite hasta que lo supere. Si se bloquea, la sesión no avanza.')+(p.training?' En el entrenamiento no hay límite.':'')+'</div>';
   h+='<label class="lb">Fase de entrenamiento al inicio</label><div class="lab-seg2"><button'+(p.training?' class="on"':'')+' onclick="LAB.set(\'training\',true)">Sí</button><button'+(!p.training?' class="on"':'')+' onclick="LAB.set(\'training\',false)">No</button></div>';
   h+='<div class="lab-note">'+(p.training?'Bloque libre antes del test (Anterior / Repetir / Siguiente). Se pasa al test con «Empezar test».':'La sesión empieza directamente por la serie 1 del test.')+'</div>';
+  h+=txtFields(p.expl,p.inter,p.series,'LAB.setTxt')+'<div class="lab-note">Opcionales. Salen en el informe, en «Qué se ha hecho». Se pueden cambiar al preparar cada sesión y también después, en Resultados.</div>';
   var ord=seriesOrder(k,p.series,p.order==='rot');
   h+='<label class="lb">Así se lanzará</label><table class="lab-ord"><tr><th></th>'+p.ex.map(function(e,j){ return '<th>'+(j+1)+'º</th>'; }).join('')+'</tr>';
   if(p.training) h+='<tr><td class="s">Entr.</td><td class="tr" colspan="'+k+'">libre, ejercicios 1 a '+k+'</td></tr>';
@@ -3742,13 +3747,18 @@ function rEdit(keep){
   h+='</table><div class="lab-acts"><button class="cancel" onclick="LAB.home()">Cancelar</button><button class="save" id="labSaveP" onclick="LAB.save()">Guardar protocolo</button></div></div>';
   paint(h, keep); chkSave();
 }
+/* v106 (Roberto, 17-dic-2026): textos libres para el informe. Viven en el protocolo (p.expl, p.inter) y cada sesion guarda su copia */
+function txtFields(expl,inter,series,fn){
+  return '<label class="lb">Explicación del ejercicio · para el informe</label><textarea rows="4" placeholder="En qué consiste el trabajo completo: objetivo, cómo se hace, material..." oninput="'+fn+'(\'expl\',this.value)">'+q(expl)+'</textarea>'
+    +(series>1?'<label class="lb">Qué se hace entre series · para el informe</label><textarea rows="3" placeholder="p. ej. 2 minutos de bicicleta a ritmo alto y 30 segundos de descanso" oninput="'+fn+'(\'inter\',this.value)">'+q(inter)+'</textarea>':'');
+}
 function chkSave(){ var b=document.getElementById('labSaveP'); if(b) b.disabled=!EDIT.p.name.trim(); }
 
 /* ---------- Preparar sesion ---------- */
 function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function session(i){
   var me=(typeof getMe==='function'?getMe():'')||'', parts=me?me.split('-'):[];
-  SES={ p:PROTOS[i], ini:parts[0]||'', dep:parts.slice(1).join('-')||'OTR', show:'code', nombre:'', apellidos:'', fecha:today(), obs:'' };
+  SES={ p:PROTOS[i], ini:parts[0]||'', dep:parts.slice(1).join('-')||'OTR', show:'code', nombre:'', apellidos:'', fecha:today(), obs:'', expl:PROTOS[i].expl||'', inter:PROTOS[i].inter||'' };
   rSession(false);
 }
 function rSession(keep){
@@ -3763,6 +3773,7 @@ function rSession(keep){
     +'<div class="lab-note">El nombre y apellidos solo se guardan en este dispositivo. Nunca se suben a internet.</div>';
   h+='<label class="lb">Fecha</label><input type="date" value="'+q(s.fecha)+'" onchange="LAB.ses(\'fecha\',this.value)">';
   h+='<label class="lb">Observaciones</label><textarea placeholder="Estado del deportista, condiciones, incidencias..." oninput="LAB.ses(\'obs\',this.value)">'+q(s.obs)+'</textarea>';
+  h+=txtFields(s.expl,s.inter,p.series,'LAB.ses')+'<div class="lab-note">Si los cambias aquí, solo cambian en esta sesión.</div>';
   var slugs=[]; p.ex.forEach(function(e){ if(slugs.indexOf(e.app)<0) slugs.push(e.app); });
   h+='<label class="lb">Listo para usar sin conexión</label><div id="labOffline">'+slugs.map(function(sl){ var a=appBy(sl); return '<div class="lab-chk" data-slug="'+q(sl)+'">… '+q(a?a.name:sl)+'</div>'; }).join('')+'</div>';
   h+='<div style="height:14px"></div><button class="lab-red" id="labStart" onclick="LAB.start()">Empezar sesión</button></div>';
@@ -3851,7 +3862,7 @@ function fillSessions(){
 
 /* Empezar sesion (desde Preparar sesion) */
 function start(){
-  var s=SES, p=JSON.parse(JSON.stringify(s.p)), now=Date.now(); p.maxFails=maxF(p);
+  var s=SES, p=JSON.parse(JSON.stringify(s.p)), now=Date.now(); p.maxFails=maxF(p); if(s.expl!=null) p.expl=s.expl.trim(); if(s.inter!=null) p.inter=s.inter.trim();
   var ses={ id:'L'+now.toString(36)+Math.random().toString(36).slice(2,6), v:1, protoId:p.id, proto:p,
     athlete:{ ini:s.ini, dep:s.dep, show:s.show, nombre:s.show==='name'?s.nombre.trim():'', apellidos:s.show==='name'?s.apellidos.trim():'' },
     fecha:s.fecha, obs:s.obs, device:devId(), ua:navigator.userAgent, t0:now, createdAt:now, status:'running',
@@ -3931,6 +3942,7 @@ function vBoard(){
   R.goTxt=tr?(n>1?'Repetir':'Empezar'):fail?'Repetir ejercicio':(R.last||R.serDone)?(p.pos===1?'Empezar serie '+p.serie:'Siguiente ejercicio'):'Empezar';
   var h='<div class="lr-wait">'+(R.note?'<div class="lr-msg">'+q(R.note)+'</div>':'')+lastBox()
     +(R.serDone?'<div class="lr-exn">Serie '+R.serDone+' terminada</div>':'')
+    +(!tr && p.pos===1 && p.serie>1 && n===1 && s.proto.inter?'<div class="lr-msg"><b>Entre series:</b> '+q(s.proto.inter).replace(/\n/g,'<br>')+'</div>':'')
     +'<div class="lr-phase">'+(tr?'Entrenamiento':'Serie '+p.serie+' de '+s.proto.series+' · ejercicio '+p.pos+' de '+K())+'</div>'
     +grid(p)
     +'<div class="lr-next"><div class="lr-app">'+q(a?a.name:ex.app)+'</div><div class="lr-mode">'+q(modeTxt(ex))+'</div>'+(n>1?(tr?'<div class="lr-who">'+(n===2?'Hecho 1 vez':'Hecho '+(n-1)+' veces')+'</div>':'<div class="lr-att">Intento '+n+'</div>'):'')+'</div><div id="lrWarn"></div>'
@@ -4115,7 +4127,7 @@ var CSV_COLS=['sesion','dispositivo','protocolo_id','protocolo','fecha','inicio_
   'fase','serie','posicion','ejercicio','app','modo','modo_cfg','intento_id','intento_n','intento_estado','motivo','intento_inicio_s',
   'intento_dur_ms','pausa_previa_ms','intento_media_ms','intento_mejor_ms','intento_peor_ms','rondas_limite','ranking','no_superado','intentos_max','observaciones',
   'ensayo','ensayo_n_serie','ensayo_n_sesion','ensayo_tipo','ensayo_ok','ensayo_error','ensayo_tr_ms','ensayo_limite_ms','ensayo_pasado',
-  'ensayo_t_intento_ms','ensayo_t_sesion_ms','ensayo_cuadrados','ensayo_orden','ensayo_respuesta','ensayo_numeros'];   /* las 4 ultimas, solo Memory Test (cuadrados numerados del 1 al 9) */
+  'ensayo_t_intento_ms','ensayo_t_sesion_ms','ensayo_cuadrados','ensayo_orden','ensayo_respuesta','ensayo_numeros','explicacion','entre_series'];   /* las 4 de antes de los textos, solo Memory Test (cuadrados numerados del 1 al 9) */
 var EST={completed:'completado', failed:'fallido', interrupted:'interrumpido'};
 function iso(t){ return t?new Date(t).toISOString():''; }
 function csvCell(v){ if(v==null) return ''; var s=String(v); return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
@@ -4128,12 +4140,12 @@ function csvRows(s, atts){
       a.phase==='train'?'entrenamiento':'test', a.serie, a.pos, 'E'+(a.exIdx+1), ap?ap.name:a.app, modeTxt({app:a.app,cfg:a.cfg||ex.cfg}),
       Object.keys(a.cfg||{}).map(function(k){ return k+'='+a.cfg[k]; }).join('|'), a.aid, a.attemptN, EST[a.status]||a.status, a.reason,
       a.tSession!=null?(a.tSession/1000).toFixed(1):'', a.dur, a.pauseBefore, sm.avg, sm.best, sm.worst, sm.completedR, a.rank, a.out?1:'', s.proto.maxFails==null?'':s.proto.maxFails, s.obs||''];
-    var tr=a.trials||[];
-    if(!tr.length){ rows.push(base.concat(new Array(15).join(',').split(','))); return; }
+    var tr=a.trials||[], tx2=[s.proto.expl||'',s.proto.inter||''];
+    if(!tr.length){ rows.push(base.concat(new Array(15).join(',').split(','),tx2)); return; }
     tr.forEach(function(t){
       nSes++; nSer[sk]=(nSer[sk]||0)+1;
       rows.push(base.concat([t.i, nSer[sk], nSes, t.kind, t.ok?1:0, t.err, t.rt, t.lim, t.overLimit?1:'', t.tRel,
-        (a.tSession!=null && t.tRel!=null)?a.tSession+t.tRel:'', t.len, t.orden, t.resp, t.nums]));
+        (a.tSession!=null && t.tRel!=null)?a.tSession+t.tRel:'', t.len, t.orden, t.resp, t.nums],tx2));
     });
   });
   return rows;
@@ -4201,6 +4213,7 @@ function csvSessions(text){
     var done=orders.every(function(o,j){ return o.every(function(e){ return L.some(function(a){ return a.phase==='test' && a.serie===j+1 && a.exIdx===e && (a.status==='completed' || a.out); }); }); });
     var proto={ id:r.protocolo_id||'imp', name:r.protocolo||'Importado', series:S, order:orders.some(function(o){ return o.join()!==orders[0].join(); })?'rot':'fix', training:L.some(function(a){ return a.phase==='train'; }), ex:ex };
     if(r.intentos_max!=null && r.intentos_max!=='') proto.maxFails=n(r.intentos_max);
+    if(r.explicacion) proto.expl=r.explicacion; if(r.entre_series) proto.inter=r.entre_series;
     return { s:{ id:id, v:1, protoId:proto.id, proto:proto, athlete:{ini:cod[0]||'?',dep:cod.slice(1).join('-'),show:r.deportista_nombre?'name':'code',nombre:r.deportista_nombre||'',apellidos:''}, fecha:r.fecha, obs:r.observaciones||'', device:r.dispositivo, t0:t0, createdAt:t0,
       status:done?'done':'incomplete', phase:'done', train:{idx:0}, test:{s:0,pos:0}, orders:orders, attemptSeq:L.length, interruptions:[], current:null }, a:L };
   });
@@ -4249,12 +4262,17 @@ function reportHTML(s, atts, ranks, w, lang){
 function noFail(e){ var mo=(e.cfg||{}).mo, s=e.app;
   return /^rds-(pointtopoint|900coordination|timesense|memorytouch|memorytest|reactionkarate|schulte)-test$/.test(s) || (s==='rds-memorycards-test' && mo!=='limite') || (mo==='limite' && /^rds-(processing3|perception2|squares|ballcoordination)-test$/.test(s)); }
 function loadReport(id){ return Promise.all([getSes(id), attsOf(id)]).then(function(x){ if(!x[0]) return null; return loadRefs(x[0]).then(function(k){ return { s:x[0], atts:x[1]||[], ranks:k }; }); }); }
+var TXT=null;
+function txtSave(){ var t=TXT; if(!t) return; getSes(t.id).then(function(s){ if(!s) return; s.proto.expl=t.expl.trim(); s.proto.inter=t.inter.trim(); s.obs=t.obs.trim(); return putSes(s).then(function(){ results(t.id); }); }).catch(function(e){ alert('No se han podido guardar los textos: '+(e&&e.message||e)); }); }
 function results(id){
   var P=document.getElementById('panel-lab'); if(!P) return;
   P.innerHTML='<div class="lab-note">Calculando…</div>';
   loadReport(id).then(function(x){
     if(!x){ home(); return; } var s=x.s, cs=getComputedStyle(P), w=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
     var h='<div class="lab-head"><button class="lab-back" onclick="LAB.home()">‹ Lab</button><h2>Resultados</h2></div>'+reportHTML(s, x.atts, x.ranks, Math.round(Math.max(300,Math.min(690,w||520))));
+    TXT={ id:s.id, expl:s.proto.expl||'', inter:s.proto.inter||'', obs:s.obs||'' };
+    h+='<details class="lab-pcard" id="labTxt"><summary style="font-weight:900;font-size:14px;cursor:pointer">Textos del informe'+(TXT.expl||TXT.inter?'':' · sin escribir')+'</summary><div class="lab-form" style="margin-top:10px">'+txtFields(TXT.expl,TXT.inter,s.proto.series,'LAB.txt')
+      +'<label class="lb">Observaciones</label><textarea oninput="LAB.txt(\'obs\',this.value)">'+q(TXT.obs)+'</textarea><div class="lab-note">Solo cambian en esta sesión. En el PDF en inglés salen tal como los escribas.</div><button class="lab-red" onclick="LAB.txtSave()">Guardar textos</button></div></details>';
     h+='<div class="lab-pcard"><div class="acts"><button class="use" onclick="LAB.pdf(\''+q(s.id)+'\')">PDF español</button><button class="use" onclick="LAB.pdf(\''+q(s.id)+'\',\'en\')">PDF English</button></div><div class="acts" style="margin-top:6px"><button onclick="LAB.exp(\''+q(s.id)+'\',\'csv\')">CSV</button><button onclick="LAB.exp(\''+q(s.id)+'\',\'json\')">JSON</button><button onclick="LAB.home()">Volver</button></div></div>';
     P.innerHTML=h; chartTips(P); window.scrollTo(0,0);
   }).catch(function(e){ P.innerHTML='<div class="lab-warn">Error en el análisis: '+q(e&&e.message||e)+'</div>'; });
@@ -4320,6 +4338,7 @@ window.LAB={ logout:logout,
   home:home, edit:edit, dup:dup, del:del, session:session, start:start, warm:warm,
   go:go, nav:nav, reload:reload, toTest:toTest, _freshen:freshen, _savedCopy:savedCopy, exit:exit, resume:resume, restart:restart, closeRun:closeRun, exp:exp, expAll:expAll, imp:importFiles, _csvSessions:csvSessions, _rankRule:rankRule, _loadRefs:loadRefs, _queMide:queMide, _queMideE:queMideE, _modeTxtE:modeTxtE, _apps:LAB_APPS, results:results, pdf:pdf, pdfSave:pdfSave, rptClose:function(){ rptClose(); },
   _noRank:false, _onFrame:null, _csvCols:CSV_COLS, _R:function(){ return R; }, _db:{allSes:allSes, attsOf:attsOf},
+  txt:function(k,v){ TXT[k]=v; }, txtSave:txtSave, setTxt:function(k,v){ EDIT.p[k]=v; },
   setName:function(v){ EDIT.p.name=v; chkSave(); },
   setApp:function(j,slug){ var a=appBy(slug); if(!a||!a.ready) return; EDIT.p.ex[j]={app:slug,cfg:defCfg(a)}; EDIT.open=j; rEdit(); },
   setOpt:function(j,k,v){ var e=EDIT.p.ex[j], a=appBy(e.app); e.cfg[k]=v; if(a&&a.fix) e.cfg=a.fix(e.cfg); rEdit(); },
@@ -4329,7 +4348,7 @@ window.LAB={ logout:logout,
   add:function(){ var last=EDIT.p.ex[EDIT.p.ex.length-1]; EDIT.p.ex.push({app:last.app,cfg:JSON.parse(JSON.stringify(last.cfg))}); EDIT.open=EDIT.p.ex.length-1; rEdit(); },
   set:function(k,v){ EDIT.p[k]=v; rEdit(); },
   ser:function(d){ EDIT.p.series=Math.max(1,(+EDIT.p.series||1)+d); rEdit(); },
-  save:function(){ var p=EDIT.p; p.name=p.name.trim(); if(!p.name) return; p.updated=Date.now(); PROTOS=load(); if(EDIT.idx<0) PROTOS.unshift(p); else PROTOS[EDIT.idx]=p; store(); home(); },
+  save:function(){ var p=EDIT.p; p.name=p.name.trim(); if(!p.name) return; p.expl=(p.expl||'').trim(); p.inter=(p.inter||'').trim(); p.updated=Date.now(); PROTOS=load(); if(EDIT.idx<0) PROTOS.unshift(p); else PROTOS[EDIT.idx]=p; store(); home(); },
   ses:function(k,v,redraw){ SES[k]=v; if(redraw) rSession(); else chkStart(); },
   _apps:LAB_APPS, _order:seriesOrder
 };
