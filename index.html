@@ -502,7 +502,7 @@ if('serviceWorker' in navigator){
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v103</div>
+    <div class="app-ver">v104</div>
   </footer>
 
 </div>
@@ -2809,45 +2809,52 @@ function lc(s){ return s.charAt(0).toLowerCase()+s.slice(1); }
 function ticks(lo,hi,n){ if(!(hi>lo)){ lo-=1; hi+=1; } var st=Math.pow(10,Math.floor(Math.log10((hi-lo)/n))), e=(hi-lo)/n/st; st*=e>=5?10:e>=2?5:e>=1?2:1; var a=Math.floor(lo/st)*st,t=[]; for(var v=a;v<hi+st*0.999;v+=st) t.push(Math.round(v*1e6)/1e6); return t; }
 function valid(a){ return (a.trials||[]).filter(function(t){ return t.ok && t.rt!=null && t.kind!=='nogo'; }).map(function(t){ return t.rt; }); }
 
-/* ---------- ejercicios que miden nivel (Memory Test): span o cuadrados acertados ---------- */
+/* ---------- ejercicios que miden nivel (Memory Test): 'ronda,aciertos' (clave interna 'span') o cuadrados acertados ---------- */
 function n1(v){ return isFinite(v)?dc1(v).replace(/[.,]0$/,''):'–'; }
-function lvOf(a,k){   /* cifra del intento: aciertos = la marca; span = la secuencia acertada mas larga */
+/* v104 (Roberto, 17-dic-2026): el informe usa el resultado de la app, 'ronda,aciertos en ella' (12,11), no el span.
+   Por dentro es un numero seguido, L + c/L, para poder hacer medias y compararlo; rd() lo vuelve a escribir como 'L,c'. */
+function rdV(L0,c){ return L0+c/L0; }
+function rdM(v){ return v<100?v+1:rdV(Math.floor(v/100),v%100); }   /* desde la marca: 1211; las de la v15 (<100) son el span */
+function rd(v){ if(v==null||!isFinite(v)) return '–'; var l=Math.floor(v+1e-9), c=Math.round((v-l)*l); if(l>36) return '36,36'; return c>=l?(l+1)+',0':l+','+c; }   /* al resultado posible mas cercano; 36 = tope de la app */
+function sT(ms){ return (ms/1000).toFixed(3).replace('.',L(',','.')); }
+function lvOf(a,k){   /* cifra del intento */
   if(!a || a.status!=='completed') return NaN; var s=a.summary||{};
   if(k==='aciertos') return s.completedR!=null?+s.completedR:NaN;
-  if(s.span!=null) return +s.span; var m=0, any=false; (a.trials||[]).forEach(function(t){ if(t.len){ any=true; if(t.ok) m=Math.max(m,t.len); } }); return any?m:NaN;
+  if(s.completedR>=100) return rdM(+s.completedR);
+  var t=(a.trials||[]).filter(function(x){ return x.len && x.err!=='time'; }).pop();   /* sesiones anteriores a la v16: se saca de la ultima secuencia */
+  if(t) return rdV(t.len, t.ok?t.len:t.errPos?t.errPos-1:0);
+  return s.span!=null?+s.span+1:NaN;
 }
 function lvSeq(X){ var n=0, ok=0; X.ser.forEach(function(z){ z.q.forEach(function(t){ if(t.err==='time') return; n++; if(t.ok) ok++; }); }); return {n:n,ok:ok}; }
-function chLv(X){   /* cada circulo es una secuencia, a la altura de sus cuadrados: lleno = acertada, hueco = fallada. El rojo es el span */
+function chLv(X){   /* cada circulo es una secuencia, a la altura de sus cuadrados: lleno = acertada, hueco = fallada. La linea roja es la ronda en que termino */
   var bw=(W-56)/X.ser.length, sm=bw<110, mx=Math.max.apply(null,[4].concat(cat(X.ser.map(function(z){ return z.q.map(function(t){ return t.len||0; }); })))), tk=[], y, o, sp=X.lvl==='span', k;
   for(k=mx%2;k<=mx+1;k+=2) tk.push(k); if(tk[tk.length-1]<mx) tk.push(mx); y=scale(tk,sm?40:24,146); o=tk.map(function(v){ return Ln(48,y(v),W-8,y(v),GR,1)+T(42,y(v)+4,v,{a:'end',s:11}); }).join('')+T(0,sm?16:12,L('Cuadrados','Squares'),{a:'start',s:11});
   var cx=function(i){ return 48+bw*(i+.5)-(sm?0:16); };
   X.ser.forEach(function(z,i){ var n=z.q.length, hw=sm?bw/2-8:Math.min(50,bw/2-30), r=n>14?Math.max(2.2,Math.min(4,hw/n*1.1)):4; if(i) o+=Ln(48+bw*i,16,48+bw*i,150,'#e4e4e0',1);
+    if(sp&&isFinite(z.m)) o+=Ln(cx(i)-hw,y(Math.floor(z.m)),cx(i)+hw,y(Math.floor(z.m)),RED,2.5);
     z.q.forEach(function(t,k){ o+='<circle cx="'+(cx(i)-hw+2*hw*(n>1?k/(n-1):.5)).toFixed(1)+'" cy="'+y(t.len||0).toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+(t.ok?GD:'#fff')+'" stroke="'+GD+'" stroke-width="1.2" data-tip="'+L('Serie ','Set ')+z.s+' · '+plur(t.len||0,L('cuadrado','square'))+' · '+(t.ok?L('acertada','correct'):t.err==='time'?L('sin tiempo','out of time'):L('fallada','wrong'))+'"/>'; }); });
   X.ser.forEach(function(z,i){ var c0=48+bw*(i+.5), x=cx(i);
-    if(isFinite(z.m)){ if(sp) o+=Ln(x-(sm?bw/2-8:Math.min(50,bw/2-30)),y(z.m),x+(sm?bw/2-8:Math.min(50,bw/2-30)),y(z.m),RED,2.5);
-      o+=sm?T(c0,26,X.f0(z.m),{s:15,w:700,c:RED}):T(48+bw*(i+1)-4,sp?y(z.m)+6:30,X.f0(z.m),{a:'end',s:18,w:700,c:RED,h:1}); }
-    o+=T(sm?c0:x,166,sName(i,bw),{s:13,w:700,c:INK})+T(sm?c0:x,180,z.none||!isFinite(z.m)?L('Sin hacer','Not done'):sp&&z.mark!=null?rdTxt(z.mark).replace(/^resultado |^result /,''):'',{s:11}); });
+    if(isFinite(z.m)){ o+=sm?T(c0,26,X.f0(z.m),{s:15,w:700,c:RED}):T(48+bw*(i+1)-4,sp?y(Math.floor(z.m))+6:30,X.f0(z.m),{a:'end',s:18,w:700,c:RED,h:1}); }
+    o+=T(sm?c0:x,166,sName(i,bw),{s:13,w:700,c:INK})+T(sm?c0:x,180,z.none||!isFinite(z.m)?L('Sin hacer','Not done'):'',{s:11}); });
   return svg(186,L('Secuencias de '+X.name+' en cada serie','Sequences in '+X.name+' in each set'),o);
 }
-function lvCap(X){ var sp=X.lvl==='span'; return '<p class="cp">'+L('Cada círculo es una secuencia, a la altura de los cuadrados que tenía: lleno, acertada; hueco, fallada. ','Each circle is one sequence, placed at its number of squares: filled, correct; hollow, wrong. ')+(sp?L('La línea roja es el span: la secuencia más larga que recordó.','The red line is the span: the longest sequence recalled.'):L('El número rojo son los cuadrados acertados en la serie.','The red number is the squares correct in the set.'))+'</p>'; }
-/* Memory Test: ronda*100+aciertos -> '12,11'; una media de varias series no es un resultado: solo la ronda. Antes de la v16 era el span (<100) */
-function rdTxt(v){ if(v==null||!isFinite(v)) return '–'; var a=Math.floor(v/100), c=v%100; return v<100?L('ronda ','round ')+(Math.floor(v)+1):(v===Math.floor(v)&&c<=a)?L('resultado ','result ')+a+','+c:L('hacia la ronda ','around round ')+a; }
+function lvCap(X){ var sp=X.lvl==='span'; return '<p class="cp">'+L('Cada círculo es una secuencia, a la altura de los cuadrados que tenía: lleno, acertada; hueco, fallada. ','Each circle is one sequence, placed at its number of squares: filled, correct; hollow, wrong. ')+(sp?L('La línea roja marca la ronda en que terminó, y el número es su resultado: ronda y cuadrados acertados en ella.','The red line marks the round where the exercise ended, and the number is the result: round and squares correct in it.'):L('El número rojo son los cuadrados acertados en la serie.','The red number is the squares correct in the set.'))+'</p>'; }
 function lvTrend(X){ var a=X.ser[0].m, b=X.ser[X.ser.length-1].m; return isFinite(a)&&isFinite(b)?{a:a,b:b}:null; }
-function lvTrTxt(X){ var t=lvTrend(X); if(!t || X.ser.length<2) return ''; var v=n1(t.a)+' → '+n1(t.b);
-  return t.a===t.b?L('Igual en la primera serie y en la última ('+n1(t.a)+'). ','The same in the first set and the last ('+n1(t.a)+'). '):L((t.b>t.a?'Sube':'Baja')+' de la primera serie a la última ('+v+'). ',(t.b>t.a?'Up':'Down')+' from the first set to the last ('+v+'). '); }
+function lvTrTxt(X){ var t=lvTrend(X); if(!t || X.ser.length<2) return ''; var v=X.f0(t.a)+' → '+X.f0(t.b);
+  return t.a===t.b?L('Igual en la primera serie y en la última ('+X.f0(t.a)+'). ','The same in the first set and the last ('+X.f0(t.a)+'). '):L((t.b>t.a?'Sube':'Baja')+' de la primera serie a la última ('+v+'). ',(t.b>t.a?'Up':'Down')+' from the first set to the last ('+v+'). '); }
 function lvEx(R,X){
   if(!X.has) return '<p>'+L('No hay resultados en este ejercicio.','There are no results in this exercise.')+'</p>';
   var sp=X.lvl==='span', q0=lvSeq(X), rt=mean(X.ser.map(function(z){ return z.rt; })), b=X.best, one=R.S<2;
-  var h='<p>'+(sp?(one?L('Span de ','Span: '):L('Span medio de ','Average span: '))+'<b>'+n1(X.m)+'</b>'+'. ':L('Acertó ','Squares correct: ')+'<b>'+n1(X.m)+'</b>'+(one?L(' cuadrados. ','. '):L(' cuadrados por serie, de media. ',' per set, on average. ')))
-    +(!one&&b?L('Su mejor serie fue la '+b.s+' ('+X.fv(b.mark)+'). ','The best set was set '+b.s+' ('+X.fv(b.mark)+'). '):'')+lvTrTxt(X)
-    +(q0.n?L('Recordó bien '+q0.ok+' de '+q0.n+' secuencias','Recalled '+q0.ok+' of '+q0.n+' sequences correctly')+(isFinite(rt)?L(', con '+Math.round(rt)+' ms por toque de media',', at '+Math.round(rt)+' ms per tap on average'):'')+'. ':'')
-    +(isFinite(X.tr.m)?L('En el entrenamiento '+(sp?'su span fue ':'acertó ')+n1(X.tr.m)+(X.tr.n>1?' de media':'')+'. ','In practice: '+n1(X.tr.m)+(X.tr.n>1?' on average':'')+'. '):'')
+  var h='<p>'+(sp?(one||!b?L('Resultado: ','Result: ')+'<b>'+X.f(X.m)+'</b>. ':L('Su mejor resultado fue <b>'+X.f(b.m)+'</b>, en la serie '+b.s+'. De media, '+X.f(X.m)+'. ','The best result was <b>'+X.f(b.m)+'</b>, in set '+b.s+'. On average, '+X.f(X.m)+'. ')):L('Acertó ','Squares correct: ')+'<b>'+n1(X.m)+'</b>'+(one?L(' cuadrados. ','. '):L(' cuadrados por serie, de media. ',' per set, on average. ')))
+    +(!one&&b&&!sp?L('Su mejor serie fue la '+b.s+' ('+X.fv(b.mark)+'). ','The best set was set '+b.s+' ('+X.fv(b.mark)+'). '):'')+lvTrTxt(X)
+    +(q0.n?L('Recordó bien '+q0.ok+' de '+q0.n+' secuencias','Recalled '+q0.ok+' of '+q0.n+' sequences correctly')+(isFinite(rt)?L(', con '+sT(rt)+' s por toque de media',', at '+sT(rt)+' s per tap on average'):'')+'. ':'')
+    +(isFinite(X.tr.m)?L('En el entrenamiento '+(sp?'su resultado fue ':'acertó ')+X.f0(X.tr.m)+(X.tr.n>1?' de media':'')+'. ','In practice: '+X.f0(X.tr.m)+(X.tr.n>1?' on average':'')+'. '):'')
     +(X.lv&&X.lv.ok?(EN?(R.S>1?'The best set':'The result')+' is at the <b>'+ord(X.lv.best)+' percentile</b> ('+bandE(X.lv.best)+' level) among '+X.lv.N+' people.':(R.S>1?'Su mejor serie':'Su resultado')+' está en el <b>centil '+X.lv.best+'</b> (nivel '+band(X.lv.best)+') entre '+X.lv.N+' personas.'):'')+'</p>';
   return h+(one?'':'<p class="nt">'+L('Hay una sola cifra por serie, así que no se puede comprobar si un cambio se debe al azar.','There is only one figure per set, so it is not possible to test whether a change is due to chance.')+'</p>');
 }
 function lvConcl(R,X){ var sp=X.lvl==='span', t=lvTrend(X); if(!X.has) return null;
-  return [L(sp?(R.S>1?'Span medio de ':'Span de ')+n1(X.m):n1(X.m)+' cuadrados acertados'+(R.S>1?' por serie':''),sp?(R.S>1?'Average span of ':'Span of ')+n1(X.m):n1(X.m)+' squares correct'+(R.S>1?' per set':''))+(R.K>1?L(' en ',' in ')+q(X.name):'')+'.',
-    (lvTrTxt(X)+(t&&R.S>1&&t.a!==t.b?L('Con una sola cifra por serie puede deberse al azar.','With one figure per set, this may be due to chance.'):'')).trim()]; }
+  return [L(sp?(R.S>1?'Mejor resultado: ':'Resultado: ')+X.f((X.best||X).m):n1(X.m)+' cuadrados acertados'+(R.S>1?' por serie':''),sp?(R.S>1?'Best result: ':'Result: ')+X.f((X.best||X).m):n1(X.m)+' squares correct'+(R.S>1?' per set':''))+(R.K>1?L(' en ',' in ')+q(X.name):'')+'.',
+    ((sp&&R.S>1?L('De media, '+X.f(X.m)+'. ','On average, '+X.f(X.m)+'. '):'')+lvTrTxt(X)+(t&&R.S>1&&t.a!==t.b?L('Con una sola cifra por serie puede deberse al azar.','With one figure per set, this may be due to chance.'):'')).trim()]; }
 
 /* ---------- calculo ---------- */
 function pairs(get,S){   /* Wilcoxon entre series, corregido por Holm. get(i,j) -> [[xi,xj],...] */
@@ -2874,7 +2881,7 @@ function calc(ses, atts, o){
     X.more=X.err?L('más impreciso','less accurate'):L('más lento','slower'); X.less=X.err?L('más preciso','more accurate'):L('más rápido','faster'); X.W=X.err?L('Error medio','Average error'):L('Tiempo medio','Average time');
     X.f=inf.sec?function(v){ return isFinite(v)?dc1(v/1000)+' s':'–'; }:function(v){ return isFinite(v)?Math.round(v)+' ms':'–'; };
     X.f0=inf.sec?function(v){ return isFinite(v)?dc1(v/1000):'–'; }:function(v){ return isFinite(v)?String(Math.round(v)):'–'; };
-    if(X.lvl){ X.more=L('peor','worse'); X.less=L('mejor','better'); X.W=X.lvl==='span'?L('Span medio','Average span'):L('Aciertos de media','Average squares correct'); X.f=X.f0=n1; }
+    if(X.lvl){ X.more=L('peor','worse'); X.less=L('mejor','better'); X.W=X.lvl==='span'?L('Resultado medio','Average result'):L('Aciertos de media','Average squares correct'); X.f=X.f0=X.lvl==='span'?rd:n1; }
     var okl=mine.filter(function(a){ return a.status==='completed'; });
     X.mark=okl.some(function(a){ return a.summary && a.summary.completedR!=null; });
     X.n=Math.max.apply(null,[0].concat(mine.map(function(a){ return (a.summary&&+a.summary.total)||0; })))||(X.mark?0:Math.max.apply(null,[0].concat(okl.map(function(a){ return a.trials.length; }))));
@@ -2894,9 +2901,10 @@ function calc(ses, atts, o){
     X.tr={n:tr.length,fails:tr.filter(function(x){ return x.status==='failed'; }).length,m:X.lvl?mean(tr.filter(function(x){ return x.status==='completed'; }).map(function(x){ return lvOf(x,X.lvl); })):mean(trV)};
     /* nivel: la mejor serie se elige con la misma regla que el ranking */
     var ref=o.refs&&o.refs[e], by=ref?ref.by:(X.mark?'mark':'avg'), hi=ref?ref.better==='higher':X.mark, gv=(function(by){ return function(z){ return z.part||z.none?NaN:by==='mark'?(z.mark==null?NaN:z.mark):by==='sum'?z.sum:z.m; }; })(by);   /* by se fija aqui: es de este ejercicio */
+    if(X.lvl==='span'){ gv=function(z){ return z.part||z.none?NaN:z.m; }; hi=true; if(ref&&ref.vals) ref={better:ref.better,by:ref.by,vals:ref.vals.map(rdM)}; }
     var c=X.ser.filter(function(z){ return isFinite(gv(z)); }).sort(function(p,r){ return (hi?gv(r)-gv(p):gv(p)-gv(r)) || (X.lvl?(p.rt-r.rt||0):p.m-r.m); });
     X.best=c[0]||null; X.fv=by==='mark'?function(v){ return L('marca ','score ')+(Math.round(v*10)/10+'').replace('.',L(',','.')); }:by==='sum'?function(v){ return dc1(v)+' s'; }:X.f; X.gv=gv;
-    if(X.lvl) X.fv=(function(l){ return function(v){ return l==='span'?rdTxt(v):n1(v)+L(' aciertos',' correct'); }; })(X.lvl);
+    if(X.lvl) X.fv=(function(l){ return function(v){ return l==='span'?rd(v):n1(v)+L(' aciertos',' correct'); }; })(X.lvl);
     if(ref && ref.vals && ref.vals.length && X.best){ var bv=by==='avg'?Math.round(gv(X.best)):gv(X.best), mv=mean(X.ser.map(gv)), lo=ref.better==='lower';
       X.lv={N:ref.vals.length,best:cent(ref,bv),mean:cent(ref,by==='avg'?Math.round(mv):mv),rank:1+ref.vals.filter(function(r){ return lo?r<bv:r>bv; }).length,top:ref.vals[0],bv:bv,mv:mv,ok:ref.vals.length>=MIN_N}; }
     R.ex.push(X);
@@ -2968,7 +2976,7 @@ function chEx(X){ if(X.lvl) return X.has?chLv(X):'';   /* media en rojo con su m
     if(z.v.length){ var a=y(Math.max(0,z.m-ci[i])), b=y(z.m+ci[i]); if(ci[i]) o+=Ln(x,a,x,b,RED,2)+Ln(x-7,a,x+7,a,RED,2)+Ln(x-7,b,x+7,b,RED,2);
       o+=z.part?'<circle cx="'+x+'" cy="'+y(z.m)+'" r="6.5" fill="#fff" stroke="'+RED+'" stroke-width="2.5"/>':dot(x,y(z.m),7);
       o+=sm?T(c0,26,X.f0(z.m),{s:14,w:700,c:INK}):T(48+bw*(i+1)-4,y(z.m)+5,X.f0(z.m),{a:'end',s:15,w:700,c:INK,h:1}); }
-    var st=z.none?L('Sin hacer','Not done'):z.part?(bw<76?L('No sup.','Not p.'):L('No superado','Not passed')):z.mark!=null?(bw<76?L('m. ','s. '):L('marca ','score '))+String(z.mark).replace('.',L(',','.')):z.fails.length?(bw<76?z.fails.length+' f.':(EN&&!sm?'after ':'')+plur(z.fails.length,L('fallo','fail'))+(sm||EN?'':' antes')):(sm||X.noFail?'':L('A la primera','First attempt'));
+    var st=z.none?L('Sin hacer','Not done'):z.part?(bw<76?L('No sup.','Not p.'):L('No superado','Not passed')):z.mark!=null?(bw<76?L('m. ','s. '):L('marca ','score '))+(X.lvl==='span'?X.f0(z.m):String(z.mark).replace('.',L(',','.'))):z.fails.length?(bw<76?z.fails.length+' f.':(EN&&!sm?'after ':'')+plur(z.fails.length,L('fallo','fail'))+(sm||EN?'':' antes')):(sm||X.noFail?'':L('A la primera','First attempt'));
     o+=T(sm?c0:x,166,sName(i,bw),{s:13,w:700,c:INK})+T(sm?c0:x,180,st,{s:11,w:z.part?700:400,c:z.part?RED:G2}); });
   return svg(186,L('Respuestas de '+X.name+' en cada serie','Responses in '+X.name+' in each set'),o);
 }
@@ -3260,7 +3268,7 @@ function report(ses, atts, o){
     +(R.max?'Cuando fallaba, repetía el ejercicio, hasta un máximo de '+plur(R.max,'intento')+'.':'Cuando fallaba, repetía el ejercicio.')+(min>0&&min<180?' Duró '+plur(min,'minuto')+'.':'')+'</p>'
     +(R.missing||S<R.S0?'<p><b>La sesión no se terminó:</b> el informe solo cuenta lo que se llegó a hacer.</p>':''))
     +'<div class="ox"><table class="pt"><tr><th>'+L('Ejercicio</th><th>Qué mide</th><th>En qué consiste','Exercise</th><th>What it measures</th><th>What it involves')+'</th></tr>'+R.ex.map(function(X){ var x=o.ex[X.e]; return '<tr><td><b>'+q(x.name)+'</b><small>'+q(x.mode)+'</small></td><td><b>'+q(x.mide)+'</b></td><td>'+q(x.hace)+'</td></tr>'; }).join('')+'</table></div>'
-    +hs(L('Los datos principales','Key figures'))+'<div class="tl">'+(R.hi?'':R.pu?'':tile(R.gf(R.gm),(R.time?(R.G[0].sec?L('por vuelta, de media','average per lap'):L('tiempo medio de la sesión','average time in the session')):L('error medio de la sesión','average error in the session'))+(R.one?L(' en ',' in ')+q(R.G[0].name):'')))+R.lv.slice(0,2).map(function(X){ return X.has?tile(n1(X.m),(X.lvl==='span'?(S>1?L('span medio','average span'):'span'):L('cuadrados acertados','squares correct')+(S>1?L(', de media',', on average'):''))+(K>1?L(' en ',' in ')+q(X.name):'')):''; }).join('')+(S>1&&K===1&&R.hi&&lvTrend(R.ex[0])?tile(n1(R.ex[0].ser[0].m)+' → '+n1(R.ex[0].ser[S-1].m),L('de la primera a la última serie','from the first set to the last')):'')+(S>1&&!R.hi?tile(pct(R.change),(EN?(R.time&&!R.pu?'in time':'change')+', from the first set to the last':(R.time&&!R.pu?'de tiempo':'de cambio')+', de la primera a la última serie')):'')+tile((R.F.slots-R.F.np.length)+L(' de ',' of ')+R.F.slots,L('ejercicios superados','exercises passed'))+(R.F.n&&R.V.nOk?tile(rat(R.V.nT,R.V.nOk),L('intentos por cada uno terminado','attempts for each one passed')):'')+(lv.length?tile(Math.round(mean(lv.map(function(X){ return X.lv.best; }))),lv.length>1?L('centil medio en el ranking','average percentile in the ranking'):L('centil en el ranking','percentile in the ranking')):'')+'</div>'
+    +hs(L('Los datos principales','Key figures'))+'<div class="tl">'+(R.hi?'':R.pu?'':tile(R.gf(R.gm),(R.time?(R.G[0].sec?L('por vuelta, de media','average per lap'):L('tiempo medio de la sesión','average time in the session')):L('error medio de la sesión','average error in the session'))+(R.one?L(' en ',' in ')+q(R.G[0].name):'')))+R.lv.slice(0,2).map(function(X){ return X.has?tile(X.lvl==='span'?X.f((X.best||X).m):n1(X.m),(X.lvl==='span'?(S>1?L('mejor resultado (ronda, aciertos)','best result (round, correct)'):L('resultado (ronda, aciertos)','result (round, correct)')):L('cuadrados acertados','squares correct')+(S>1?L(', de media',', on average'):''))+(K>1?L(' en ',' in ')+q(X.name):'')):''; }).join('')+(S>1&&K===1&&R.hi&&lvTrend(R.ex[0])?tile(R.ex[0].f0(R.ex[0].ser[0].m)+' → '+R.ex[0].f0(R.ex[0].ser[S-1].m),L('de la primera a la última serie','from the first set to the last')):'')+(S>1&&!R.hi?tile(pct(R.change),(EN?(R.time&&!R.pu?'in time':'change')+', from the first set to the last':(R.time&&!R.pu?'de tiempo':'de cambio')+', de la primera a la última serie')):'')+tile((R.F.slots-R.F.np.length)+L(' de ',' of ')+R.F.slots,L('ejercicios superados','exercises passed'))+(R.F.n&&R.V.nOk?tile(rat(R.V.nT,R.V.nOk),L('intentos por cada uno terminado','attempts for each one passed')):'')+(lv.length?tile(Math.round(mean(lv.map(function(X){ return X.lv.best; }))),lv.length>1?L('centil medio en el ranking','average percentile in the ranking'):L('centil en el ranking','percentile in the ranking')):'')+'</div>'
     +hs(L('Conclusiones','Conclusions'))+'<ol class="cl">'+concl(R).map(function(x){ return '<li><b>'+x[0]+'</b> '+x[1]+'</li>'; }).join('')+'</ol></div>';
   if(K>1 && S>1){
     if(!R.one) ib(h2(R.out.length?L('Los ejercicios de reacción juntos','Reaction exercises together'):L('Todos los ejercicios juntos','All exercises together'))+(EN?'<p class="cp">Each point is the average of the '+(R.G.length===2?'two':R.G.length)+' exercises in that set, all with equal weight'+(R.pu?' and as a % of their average level':'')+'. '+(R.hi?'Higher':'The bar is the margin of error (95%). Lower')+' is '+R.less+'.</p>':'<p class="cp">Cada punto es la media de '+(R.G.length===2?'los dos ejercicios':'los '+R.G.length+' ejercicios')+' en esa serie, todos con el mismo peso'+(R.pu?' y en % respecto a su nivel medio':'')+'. '+(R.hi?'Más arriba':'La barra es el margen de error (95 %). Más abajo')+', '+R.less+'.</p>')+chGlobal(R)+gTxt(R));
@@ -3271,9 +3279,9 @@ function report(ses, atts, o){
   R.ex.forEach(function(X,i){ ib((i?'':first)+'<div class="ex"><h3>'+q(X.name)+(X.name.indexOf(X.mode)<0?' <small>'+q(X.mode)+'</small>':'')+(X.mide?' <small>· '+L('mide ','measures ')+q(lc(X.mide))+'</small>':'')+(X.err?' <small>· '+L('a menor error, mejor','the smaller the error, the better')+'</small>':'')+'</h3>'+(X.lvl&&X.has?lvCap(X):'')+chEx(X)+exTxt(R,X)+'</div>'); });
   if(K>1 && S>1) ib(h2(L('¿Influye el orden?','Does order matter?'))+(R.posT?'<p class="cp">'+L('Cada punto es un ejercicio de una serie, colocado según el lugar en que se hizo. La línea negra es la media. Cero es su nivel habitual; por encima, peor.','Each point is one exercise in one set, placed by its position. The black line is the average. Zero is the usual level; above it is worse.')+'</p>'+chPos(R):'')+posTxt(R));
   ib(h2(L('Nivel respecto al ranking','Level compared with the ranking'))+(lv.length?'<p class="cp"><span class="k r2" style="border-radius:50%;margin-left:0"></span>'+(S>1?L('su mejor serie','best set')+' <span class="k o"></span>'+L('su media en la sesión. ','session average. '):L('su resultado. ','result. '))+L('Escala de 0 a 100: más a la derecha, mejor.','Scale from 0 to 100: further right is better.')+'</p>':'')+chLevel(R)+lvTxt(R));
-  ib(h2(L('Datos por serie','Data by set'))+'<div class="ox"><table class="dt"><tr><th>'+L('Media','Average')+'</th>'+R.g.map(function(_,i){ return '<th>'+(S>5||W<500?'S':L('Serie ','Set '))+(i+1)+'</th>'; }).join('')+'<th>'+L('Sesión','Session')+'</th></tr>'+R.ex.map(function(X){ var u=X.lvl?(X.lvl==='span'?'span':L('aciertos','correct')):X.sec?'s':X.err?L('ms de error','ms error'):'ms'; return '<tr><td>'+q(X.name)+' <small>'+u+'</small></td>'+X.ser.map(function(z){ var d=S0.sd(z.v); return '<td>'+X.f0(z.m)+(z.part?'*':'')+(isFinite(d)?' <small>± '+X.f0(d)+'</small>':'')+(X.lvl?(isFinite(z.rt)?'<small class="bl">'+Math.round(z.rt)+L(' ms/toque',' ms/tap')+'</small>':''):z.mark!=null?'<small class="bl">'+L('marca ','score ')+String(z.mark).replace('.',L(',','.'))+'</small>':'')+'</td>'; }).join('')+'<td><b>'+X.f0(X.m)+'</b></td></tr>'; }).join('')
+  ib(h2(L('Datos por serie','Data by set'))+'<div class="ox"><table class="dt"><tr><th>'+L('Media','Average')+'</th>'+R.g.map(function(_,i){ return '<th>'+(S>5||W<500?'S':L('Serie ','Set '))+(i+1)+'</th>'; }).join('')+'<th>'+L('Sesión','Session')+'</th></tr>'+R.ex.map(function(X){ var u=X.lvl?(X.lvl==='span'?L('ronda, aciertos','round, correct'):L('aciertos','correct')):X.sec?'s':X.err?L('ms de error','ms error'):'ms'; return '<tr><td>'+q(X.name)+' <small>'+u+'</small></td>'+X.ser.map(function(z){ var d=S0.sd(z.v); return '<td>'+X.f0(z.m)+(z.part?'*':'')+(isFinite(d)?' <small>± '+X.f0(d)+'</small>':'')+(X.lvl?(isFinite(z.rt)?'<small class="bl">'+sT(z.rt)+L(' s/toque',' s/tap')+'</small>':''):z.mark!=null?'<small class="bl">'+L('marca ','score ')+String(z.mark).replace('.',L(',','.'))+'</small>':'')+'</td>'; }).join('')+'<td><b>'+X.f0(X.m)+'</b></td></tr>'; }).join('')
     +(K>1&&S>1&&!R.pu&&!R.one?'<tr class="t"><td><b>'+L('Juntos, mismo peso','Together, equal weight')+'</b></td>'+R.g.map(function(g){ return '<td><b>'+Math.round(g.m)+'</b></td>'; }).join('')+'<td><b>'+Math.round(R.gm)+'</b></td></tr>':'')+'</table></div><p class="nt">'+L('± desviación típica.','± standard deviation.')+(K>1&&S>1&&!R.pu&&!R.one?L(' «Mismo peso»: cada ejercicio cuenta igual; si no, mandaría el más lento.',' “Equal weight”: every exercise counts the same; otherwise the slowest would dominate.'):'')+(R.F.np.length?L(' * No superado: cuenta el intento que llegó más lejos.',' * Not passed: the attempt that got furthest is counted.'):'')+(nInt?' '+(nInt===1?L('Un intento interrumpido no cuenta.','One interrupted attempt is not counted.'):nInt+L(' intentos interrumpidos no cuentan.',' interrupted attempts are not counted.')):'')+'</p>');
-  ib((EN?readE(S,o,R.hi)+(R.lv.some(function(X){ return X.lvl==='span'; })?'<p class="nt">The span is the number of squares in the longest sequence recalled. A result such as 12,11 means the exercise ended in the 12-square round with 11 of them correct.</p>':''):hs('Cómo leer este informe')+'<p class="nt">Los tiempos son de las respuestas correctas. '+(R.hi?'':'Una diferencia es significativa cuando es poco probable que se deba al azar (p &lt; 0,05). Entre series se usa la prueba de Wilcoxon, corregida por el número de comparaciones (Holm); para el orden, una regresión con una cifra por ejercicio y serie. ')+'El centil compara '+(S>1?'su mejor serie':'su resultado')+' con la mejor marca de cada persona en el ranking del mismo ejercicio y modo'+(o.refDate?' (ranking consultado el '+q(o.refDate)+')':'')+'; con menos de '+MIN_N+' personas no se calcula. Son los datos de una persona en una sola sesión: orientan su trabajo, pero no se pueden generalizar.'+(R.lv.some(function(X){ return X.lvl==='span'; })?' El span es el número de cuadrados de la secuencia más larga que recordó entera. Un resultado como 12,11 quiere decir que terminó en la ronda de 12 cuadrados con 11 acertados.':'')+'</p>')
+  ib((EN?readE(S,o,R.hi)+(R.lv.some(function(X){ return X.lvl==='span'; })?'<p class="nt">In Memory Test, a result of 12,11 means that the exercise ended in the 12-square round with 11 squares correct. In the average of several sets, the squares correct count as part of the round.</p>':''):hs('Cómo leer este informe')+'<p class="nt">Los tiempos son de las respuestas correctas. '+(R.hi?'':'Una diferencia es significativa cuando es poco probable que se deba al azar (p &lt; 0,05). Entre series se usa la prueba de Wilcoxon, corregida por el número de comparaciones (Holm); para el orden, una regresión con una cifra por ejercicio y serie. ')+'El centil compara '+(S>1?'su mejor serie':'su resultado')+' con la mejor marca de cada persona en el ranking del mismo ejercicio y modo'+(o.refDate?' (ranking consultado el '+q(o.refDate)+')':'')+'; con menos de '+MIN_N+' personas no se calcula. Son los datos de una persona en una sola sesión: orientan su trabajo, pero no se pueden generalizar.'+(R.lv.some(function(X){ return X.lvl==='span'; })?' En Memory Test, un resultado de 12,11 quiere decir que terminó en la ronda de 12 cuadrados con 11 acertados. En la media de varias series, los cuadrados acertados cuentan como parte de la ronda.':'')+'</p>')
     +(o.autor?'<div class="fi"><b>'+q(o.autor.nombre)+'</b><span>'+L('Para cualquier aclaración: ','For any questions: ')+q(o.autor.mail)+'</span></div>':''));
   return '<div class="inf">'+P.replace(/(\d|<\/b>) (%|ms|s)\b/g,'$1 $2').replace(/(\d) %/g,'$1 %')+'</div>';
 }
@@ -3516,7 +3524,7 @@ var LAB_APPS=[
     blocked:function(c,k,v){ return k==='nc' && c.mo!=='limite' && v!=='8'; } },
   { slug:'rds-memorytouch-test', name:'Memory Touch', ready:true,
     opts:[ {k:'mo',label:'Modo',def:'normal',items:[['normal','Normal'],['extremo','Extremo'],['limite','Límite']]} ] },
-  { slug:'rds-memorytest-test', name:'Memory Test', ready:true, noRT:true, lvl:true,   /* mide span (Limite: aciertos), no tiempo: una cifra por serie, mas = mejor */
+  { slug:'rds-memorytest-test', name:'Memory Test', ready:true, noRT:true, lvl:true,   /* mide 'ronda,aciertos' (Limite: aciertos), no tiempo: una cifra por serie, mas = mejor */
     opts:[ {k:'mo',label:'Modo',def:'normal',items:[['normal','Normal'],['extremo','Extremo'],['limite','Límite']]},
            {k:'ve',label:'Versión',def:'vis',items:[['vis','Visual'],['num','Numérica']]} ] },
   { slug:'rds-reactiontrial-test', name:'Reaction Trial', ready:true,
@@ -3875,7 +3883,7 @@ function pos(){ var s=R.ses; if(s.phase==='train') return { phase:'train', exIdx
 function attsFor(phase, exIdx, serie){ return R.atts.filter(function(a){ return a.phase===phase && a.exIdx===exIdx && a.serie===serie && a.status!=='interrupted'; }); }
 function nFails(p){ return attsFor(p.phase, p.exIdx, p.serie).filter(function(a){ return a.status==='failed'; }).length; }
 function attemptN(p){ return attsFor(p.phase, p.exIdx, p.serie).length+1; }
-/* Memory Test: resultado en span (o aciertos), no en tiempo */
+/* Memory Test: resultado 'ronda,aciertos' (o aciertos), no en tiempo */
 function lvRes(sm,cfg){ var l=(cfg||{}).mo==='limite'; return l?[sm.completedR+' aciertos',sm.avg!=null?seg3(sm.avg)+' s por toque':'']:['Resultado '+(sm.completedR!=null?mtestRd(sm.completedR):'–'),sm.avg!=null?seg3(sm.avg)+' s por toque':'']; }
 function title(){ var s=R.ses, p=pos();
   el('lrTitle').textContent = s.phase==='train' ? 'Entrenamiento · ejercicio '+(p.exIdx+1)+' de '+K() : 'Serie '+p.serie+' de '+s.proto.series+' · ejercicio '+p.pos+' de '+K(); }
