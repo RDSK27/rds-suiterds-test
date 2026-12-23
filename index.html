@@ -502,7 +502,7 @@ if('serviceWorker' in navigator){
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v106</div>
+    <div class="app-ver">v107</div>
   </footer>
 
 </div>
@@ -646,27 +646,33 @@ var STATIC_BASE=(location.hostname==='localhost'||location.hostname==='127.0.0.1
 var STATIC_COLS=['scores_ballcoordination','scores_900coordination','scores_memorytouch','scores_memorytest','scores_timesense','scores_circuit','scores_gimnasia','scores_lights','scores_memorycards','scores_perception','scores_perception2','scores_schulte','scores_pointtopoint','scores_processing','scores_processing2','scores_rallymemory','scores_reactionkarate','scores_reactiontenis','scores_reactiontrial','scores_squares','scores_reaction_10_normal_press_nosound','scores_reaction_10_normal_press_sound'];
 function mkInc(COL,TSF,KEY,STRIP,MASK){
   var HAS_JSON=(STATIC_COLS.indexOf(COL)>=0 || /^scores_reaction_\d+_/.test(COL));   // v56: cualquier combinacion de Reaction (Campeonatos); si no hay JSON, cae a Firestore
-  var WEEK=7*864e5, AGE=HAS_JSON?12*36e5:WEEK, MARGIN=(HAS_JSON?1:6)*36e5, c={docs:{},full:0,ts:0}, loaded=false;
+  var WEEK=7*864e5, AGE=HAS_JSON?12*36e5:WEEK, MARGIN=(HAS_JSON?1:6)*36e5, c={docs:{},full:0,ts:0}, loaded=false, NEAR=6e5, WIDE=3*36e5;
   function load(){ if(loaded) return; loaded=true; try{ var o=JSON.parse(localStorage.getItem(KEY)||'null'); if(o&&o.docs&&typeof o.docs==='object') c=o; }catch(e){} }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(c)); }catch(e){} }
   function strip(r){ if(STRIP&&r&&r[STRIP]!==undefined) delete r[STRIP]; return r; }
   function put(id,r){ c.docs[id]=r; var t=r&&r[TSF]; if(typeof t==='number'&&t>c.ts&&t<=Date.now()+36e5) c.ts=t; }
   function rows(f){ var out=[],id,r; for(id in c.docs){ r=c.docs[id]; if(!f||f(r)) out.push(r); } return out; }
   function need(){ return !c.full||Date.now()-c.full>AGE||!Object.keys(c.docs).length; }
-  function tailQ(){ return query(collection(db,COL), where(TSF,'>=',Math.max(0,c.ts-MARGIN))); }
-  function sdkFull(){ return getDocs(collection(db,COL)).then(function(snap){ c.docs={}; c.ts=0; snap.forEach(function(d){ put(d.id,strip(d.data())); }); c.full=Date.now(); save(); }); }
+  /* 22-dic-2026 (ahorro de lecturas): cada vez que se abria el ranking se volvia a leer la ultima hora entera (MARGIN). Ahora esa pasada ancha se hace como mucho
+     cada 3 h (WIDE); entre medias solo se piden las marcas desde 10 min (NEAR) antes de la ultima vez que contesto el servidor. Una marca que suba con mas retraso
+     (movil sin red u hora mal puesta) sale en la siguiente pasada ancha o en la recarga completa. c.sync / c.wide = ultima respuesta / ultima pasada ancha. */
+  function tail(){ var now=Date.now(), b=Math.min(c.ts,now), w=!(c.sync>0 && c.sync<=now && c.wide>now-WIDE && c.wide<=now);
+    return {w:w, q:query(collection(db,COL), where(TSF,'>=',Math.max(0, w?c.ts-MARGIN:Math.min(b,c.sync)-NEAR)))}; }
+  /* c.pw = marcas propias aun sin confirmar por el servidor (no cuentan como subidas) */
+  function synced(snap,w){ if(snap.metadata.fromCache) return; c.sync=Date.now(); if(w) c.wide=c.sync; var p=c.pw||(c.pw={}); snap.forEach(function(d){ if(d.metadata.hasPendingWrites) p[d.id]=1; else delete p[d.id]; }); }
+  function sdkFull(){ return getDocs(collection(db,COL)).then(function(snap){ c.docs={}; c.ts=0; c.sync=0; c.wide=0; c.pw={}; snap.forEach(function(d){ put(d.id,strip(d.data())); }); c.full=Date.now(); save(); }); }
   /* REST con mascara de campos (MASK): baja solo esos campos (Tenis: sin el detalle bola a bola, ~4,5 MB). Si falla, vuelve al SDK. */
   function rv(v){ if('stringValue' in v) return v.stringValue; if('integerValue' in v) return Number(v.integerValue); if('doubleValue' in v) return Number(v.doubleValue); if('booleanValue' in v) return v.booleanValue; if('timestampValue' in v) return v.timestampValue;
     if('arrayValue' in v) return (v.arrayValue.values||[]).map(rv); if('mapValue' in v){ var o={},fl=v.mapValue.fields||{},k; for(k in fl) o[k]=rv(fl[k]); return o; } return null; }
   function restFull(){
     var base='https://firestore.googleapis.com/v1/projects/'+db.app.options.projectId+'/databases/(default)/documents/'+COL+'?pageSize=300'+MASK.map(function(m){ return '&mask.fieldPaths='+encodeURIComponent(m); }).join(''), out=[];
     function page(tok){ return fetch(base+(tok?'&pageToken='+encodeURIComponent(tok):'')).then(function(r){ if(!r.ok) throw new Error('rest'); return r.json(); }).then(function(j){ (j.documents||[]).forEach(function(d){ out.push(d); }); return j.nextPageToken?page(j.nextPageToken):out; }); }
-    return page('').then(function(docs){ c.docs={}; c.ts=0; docs.forEach(function(d){ var o={},fl=d.fields||{},k; for(k in fl) o[k]=rv(fl[k]); put(d.name.split('/').pop(),strip(o)); }); c.full=Date.now(); save(); });
+    return page('').then(function(docs){ c.docs={}; c.ts=0; c.sync=0; c.wide=0; c.pw={}; docs.forEach(function(d){ var o={},fl=d.fields||{},k; for(k in fl) o[k]=rv(fl[k]); put(d.name.split('/').pop(),strip(o)); }); c.full=Date.now(); save(); });
   }
   function seed(){
     return fetch(STATIC_BASE+COL+'.json', {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('json'); return r.json(); }).then(function(j){
       if(!j || j.v!==1 || !Array.isArray(j.docs) || !j.docs.length) throw new Error('json');
-      c.docs={}; c.ts=0;
+      c.docs={}; c.ts=0; c.sync=0; c.wide=0; c.pw={};
       j.docs.forEach(function(d){ var id=d.id; delete d.id; put(id,strip(d)); });
       c.full=Date.now(); save();
     });
@@ -687,10 +693,10 @@ function mkInc(COL,TSF,KEY,STRIP,MASK){
       function listen(){
         if(dead) return;
         try{
-          unsub=onSnapshot(tailQ(), { includeMetadataChanges:true }, function(snap){
+          var tq=tail(); unsub=onSnapshot(tq.q, { includeMetadataChanges:true }, function(snap){
             if(snap.metadata.fromCache) return;   // sin servidor no hay datos reales: no pisar la copia guardada
             snap.docChanges().forEach(function(ch){ if(ch.type==='removed') delete c.docs[ch.doc.id]; else put(ch.doc.id,strip(ch.doc.data())); });
-            save(); cb(rows(f));
+            synced(snap,tq.w); save(); cb(rows(f));
           }, function(){});
         }catch(e){}
       }
@@ -702,7 +708,7 @@ function mkInc(COL,TSF,KEY,STRIP,MASK){
       if(!db) return null; load();
       try{
         if(need()) await fullLoad();
-        else { var snap=await getDocs(tailQ()); snap.forEach(function(d){ put(d.id,strip(d.data())); }); save(); }
+        else { var tq=tail(), snap=await getDocs(tq.q); snap.forEach(function(d){ put(d.id,strip(d.data())); }); synced(snap,tq.w); save(); }
         return rows(f);
       }catch(e){ return null; }
     }
