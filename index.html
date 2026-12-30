@@ -502,7 +502,7 @@ if('serviceWorker' in navigator){
 
   <footer>
     SuiteRDS
-    <div class="app-ver">v107</div>
+    <div class="app-ver">v108</div>
   </footer>
 
 </div>
@@ -643,7 +643,7 @@ window.hubLoadChamps=async function(){
    de su ultima marca se piden a Firestore solo las nuevas (margen 1 h) + escucha en directo. Si el JSON falla y ya hay copia local, no se gastan lecturas
    completas (se reintenta en 30 min); si no hay copia, se cae a la lectura completa de siempre. Colecciones sin JSON: comportamiento anterior. */
 var STATIC_BASE=(location.hostname==='localhost'||location.hostname==='127.0.0.1') ? '/rds-rankings-data/data/' : 'https://rdsk27.github.io/rds-rankings-data/data/';
-var STATIC_COLS=['scores_ballcoordination','scores_900coordination','scores_memorytouch','scores_memorytest','scores_timesense','scores_circuit','scores_gimnasia','scores_lights','scores_memorycards','scores_perception','scores_perception2','scores_schulte','scores_pointtopoint','scores_processing','scores_processing2','scores_rallymemory','scores_reactionkarate','scores_reactiontenis','scores_reactiontrial','scores_squares','scores_reaction_10_normal_press_nosound','scores_reaction_10_normal_press_sound'];
+var STATIC_COLS=['scores_ballcoordination','scores_900coordination','scores_memorytouch','scores_memorytest','scores_timesense','scores_levelcircles','scores_levelchrono','scores_circuit','scores_gimnasia','scores_lights','scores_memorycards','scores_perception','scores_perception2','scores_schulte','scores_pointtopoint','scores_processing','scores_processing2','scores_rallymemory','scores_reactionkarate','scores_reactiontenis','scores_reactiontrial','scores_squares','scores_reaction_10_normal_press_nosound','scores_reaction_10_normal_press_sound'];
 function mkInc(COL,TSF,KEY,STRIP,MASK){
   var HAS_JSON=(STATIC_COLS.indexOf(COL)>=0 || /^scores_reaction_\d+_/.test(COL));   // v56: cualquier combinacion de Reaction (Campeonatos); si no hay JSON, cae a Firestore
   var WEEK=7*864e5, AGE=HAS_JSON?12*36e5:WEEK, MARGIN=(HAS_JSON?1:6)*36e5, c={docs:{},full:0,ts:0}, loaded=false, NEAR=6e5, WIDE=3*36e5;
@@ -759,6 +759,8 @@ var APPS=[
   { slug:'rds-ballcoordination-test', name:'Ball Coordination', icon:'icons/rds-ballcoordination-test.png' },
   { slug:'rds-900coordination-test',  name:'900 Coordination',  icon:'icons/rds-900coordination-test.png' },
   { slug:'rds-timesense-test',        name:'Time Sense',        icon:'icons/rds-timesense-test.png' },
+  { slug:'rds-levelcircles-test', name:'Level Circles', icon:'icons/rds-levelcircles-test.png' },
+  { slug:'rds-levelchrono-test', name:'Level Chrono', icon:'icons/rds-levelchrono-test.png' },
   { slug:'rds-lightsreaction-test',   name:'Lights Speed',      icon:'icons/rds-lightsreaction-test.png' },
   { slug:'rds-squares-test',          name:'Squares Reaction',  icon:'icons/rds-squares-test.png' },
   { slug:'rds-memorycards-test',      name:'Memory Cards',      icon:'icons/rds-memorycards-test.png' },
@@ -792,7 +794,7 @@ var PENDING_KEYS={
   'rds-ballcoordination-test':'coord1_pending', 'rds-900coordination-test':'rds_900c_pending', 'rds-lightsreaction-test':'rds_lst_pending', 'rds-perception-test':'rds_pst_pending', 'rds-perception2-test':'rds_pc2_pending', 'rds-schulte-test':'rds_sch_pending', 'rds-pointtopoint-test':'rds_p2p_pending',
   'rds-processing-test':'rds_prst_pending', 'rds-processing2-test':'rds_prst2_pending', 'rds-processing3-test':'rds_prst3_pending', 'rds-squares-test':'rds_sqr_pending', 'rds-rallymemory-test':'rds_rallymemory_pending', 'rds-reaction-test':'rds_rank_pending',
   'rds-reactiontenis-test':'rtenis_pending', 'rds-circuit-test':'rds_circ_pending', 'rds-gimnasia-test':'rds_gimnasia_pending',
-  'rds-memorycards-test':'rds_mc_pending', 'rds-reactionkarate-test':'rds_rkarate_pending', 'rds-reactiontrial-test':'rds_rtrial_pending', 'rds-memorytouch-test':'rds_mt_pending', 'rds-memorytest-test':'rds_mtest_pending', 'rds-timesense-test':'rds_tsense_pending'
+  'rds-memorycards-test':'rds_mc_pending', 'rds-reactionkarate-test':'rds_rkarate_pending', 'rds-reactiontrial-test':'rds_rtrial_pending', 'rds-memorytouch-test':'rds_mt_pending', 'rds-memorytest-test':'rds_mtest_pending', 'rds-timesense-test':'rds_tsense_pending', 'rds-levelcircles-test':'rds_levelcircles_pending', 'rds-levelchrono-test':'rds_levelchrono_pending'
 };
 function renderPendBanner(){
   var parts=[], tot=0;
@@ -921,7 +923,7 @@ else window.addEventListener('load', function(){ setTimeout(warmAllApps, 3000); 
 var PREP_TS='suiterds_prep_ts';
 /* Orden de preparacion (pedido 2026-10-05): Karate antes que Tenis (la de Tenis es la mas pesada, va al final);
    Rally Memory y Gimnasia no se preparan. */
-var PREP_SLUGS=['rds-reaction-test','rds-processing-test','rds-processing2-test','rds-processing3-test','rds-perception-test','rds-perception2-test','rds-schulte-test','rds-pointtopoint-test','rds-ballcoordination-test','rds-900coordination-test','rds-timesense-test',
+var PREP_SLUGS=['rds-reaction-test','rds-processing-test','rds-processing2-test','rds-processing3-test','rds-perception-test','rds-perception2-test','rds-schulte-test','rds-pointtopoint-test','rds-ballcoordination-test','rds-900coordination-test','rds-timesense-test','rds-levelcircles-test','rds-levelchrono-test',
   'rds-lightsreaction-test','rds-memorycards-test','rds-memorytest-test','rds-reactiontrial-test','rds-circuit-test','rds-squares-test','rds-reactionkarate-test','rds-memorytouch-test','rds-reactiontenis-test'];
 function prepareApp(slug){
   return new Promise(function(resolve){
@@ -1427,6 +1429,26 @@ var APP_ADAPTERS=[
     ],
     dimLabel:function(v){ return {normal:'Normal',extremo:'Extremo',limite:'Límite'}[v.mode||'normal']; },
     buildMatch:function(v){ return { mode:v.mode||'normal', stim:'a', total:'a' }; } },
+  { slug:'rds-levelcircles-test', name:'Level Circles',
+    collection:'scores_levelcircles', match:{mode:'normal', stim:'std', total:'150'},
+    metric:nivelVal, better:'higher', unidad:'nivel', inClasif:true,   /* niveles: avg = nivel en el que termina, tt = fallos (desempate) */
+    clasifMetric:nivelVal, clasifFmt:nivelFmt,
+    dims:[
+      { key:'mode', label:'Modo', def:'normal', options:[ {value:'normal',label:'Normal'},{value:'extremo',label:'Extremo'},{value:'limite',label:'Límite'} ] },
+      { key:'total', label:'Tiempo', def:'150', options:[ {value:'150',label:'2:30'},{value:'300',label:'5 min'},{value:'600',label:'10 min'} ] }
+    ],
+    dimLabel:function(v){ return ({normal:'Normal',extremo:'Extremo',limite:'Límite'}[v.mode||'normal'])+', '+({'150':'2:30','300':'5 min','600':'10 min'}[v.total||'150']); },
+    buildMatch:function(v){ return { mode:v.mode||'normal', stim:'std', total:String(v.total||'150') }; } },
+  { slug:'rds-levelchrono-test', name:'Level Chrono',
+    collection:'scores_levelchrono', match:{mode:'normal', stim:'std', total:'150'},
+    metric:nivelVal, better:'higher', unidad:'nivel', inClasif:true,   /* niveles: avg = nivel en el que termina, tt = fallos (desempate) */
+    clasifMetric:nivelVal, clasifFmt:nivelFmt,
+    dims:[
+      { key:'mode', label:'Modo', def:'normal', options:[ {value:'normal',label:'Normal'},{value:'extremo',label:'Extremo'},{value:'limite',label:'Límite'} ] },
+      { key:'total', label:'Tiempo', def:'150', options:[ {value:'150',label:'2:30'},{value:'300',label:'5 min'},{value:'600',label:'10 min'} ] }
+    ],
+    dimLabel:function(v){ return ({normal:'Normal',extremo:'Extremo',limite:'Límite'}[v.mode||'normal'])+', '+({'150':'2:30','300':'5 min','600':'10 min'}[v.total||'150']); },
+    buildMatch:function(v){ return { mode:v.mode||'normal', stim:'std', total:String(v.total||'150') }; } },
   { slug:'rds-timesense-test', name:'Time Sense',
     collection:'scores_timesense', match:{mode:'normal', stim:'std', total:'15'},
     metric:tsenseVal, better:'lower', unidad:'seg3', inClasif:true,
@@ -1550,6 +1572,8 @@ var CLASIF_MODES={
   'rds-memorycards-test':{ extremo:clMode({modo:'extremo'}), limite:clMode({modo:'limite'}) },
   'rds-reactiontrial-test':{ extremo:clMode({s1:'limite',s2:'15',s3:'nonstop'}), limite:clMode({s1:'extremo',s2:'15',s3:'nonstop'}) },
   'rds-900coordination-test':{ extremo:clMode({mode:'extremo',stim:'a',total:'a'}), limite:clMode({mode:'limite',stim:'a',total:'a'}) },
+  'rds-levelcircles-test':{ extremo:clMode({mode:'extremo',stim:'std',total:'150'}), limite:clMode({mode:'limite',stim:'std',total:'150'}) },
+  'rds-levelchrono-test':{ extremo:clMode({mode:'extremo',stim:'std',total:'150'}), limite:clMode({mode:'limite',stim:'std',total:'150'}) },
   'rds-timesense-test':{ extremo:clMode({mode:'extremo',stim:'std',total:'15'}), limite:clMode({mode:'limite',stim:'std',total:'5'},{ metric:function(d){ return (d.ensayos||0)-Math.min(d.jmp||99999,99999)/1e5; }, better:'higher', unidad:'segundos',
     fmt:function(d){ return ((d.ensayos||0)/1000).toFixed(1).replace('.',',')+' s aguantados'; } }) },   /* v100: Limite = tiempo aguantado con 5 s de credito */
   'rds-memorytouch-test':{ extremo:clMode({mode:'extremo',stim:'a',total:'a'}), limite:clMode({mode:'limite',stim:'a',total:'a'}) },
@@ -1572,6 +1596,9 @@ function clasifLista(mo){
    -- INI o INI-DEPORTE) dentro de un ranking, sin repetidos. */
 /* Time Sense: desfase medio en ms; el salto medio va en los decimales y solo desempata */
 /* Memory Test: ronda*100+aciertos (Limite: cuadrados); la media por toque desempata */
+/* Level Circles y Level Chrono: nivel final y, a igualdad, menos fallos */
+function nivelVal(d){ return d.avg==null?null:d.avg*1000-Math.min(d.tt||0,999); }
+function nivelFmt(d){ return 'nivel '+(d.avg||0)+' \u00b7 '+(d.tt||0)+((d.tt||0)===1?' fallo':' fallos'); }
 function mtestE(d){ var e=d.ensayos||0; return d.mode==='limite'||e>=100||!e?e:(e+1)*100; }
 function mtestVal(d){ return mtestE(d)*100000-(d.avg||0); }
 function mtestRd(e){ return e<100?(e+1)+',–':Math.floor(e/100)+','+e%100; }
@@ -2015,7 +2042,7 @@ function paintPerfil(name){
     var tot=a.items.length, det=a.items.map(function(it){
       var nm=perfilAppName(it.slug), w=it.w<1 ? ' <span style="color:#999">(peso '+it.w+')</span>' : '';
       if(!it.done) return '<div class="l no"><span>'+esc(nm)+w+'</span><span>sin hacer</span></div>';
-      var mt=it.cfg.clasifMetric||it.cfg.metric, val=(typeof mt==='string' || it.cfg.unidad==='seg3' || it.cfg.unidad==='ronda') ? (' · '+fmtVal(it.val,it.cfg)) : '';
+      var mt=it.cfg.clasifMetric||it.cfg.metric, val=(typeof mt==='string' || it.cfg.unidad==='seg3' || it.cfg.unidad==='nivel' || it.cfg.unidad==='ronda') ? (' · '+fmtVal(it.val,it.cfg)) : '';
       return '<div class="l"><span>'+esc(nm)+w+'</span><span>percentil '+Math.round(it.p)+val+' · de '+it.N+(it.N<PERFIL_MIN_N?' (pocos datos)':'')+'</span></div>';
     }).join('');
     html+='<div class="pf-area"><div class="pf-area-top"><div class="pf-name">'+esc(a.ar.label)+'<small>'+(a.done?a.done+' de '+tot+' apps':'ninguna app hecha todavía')+'</small></div>'
@@ -2187,6 +2214,7 @@ async function loadChamps(){
    comparar aunque se mezclen columnas de posicion y de valor. */
 function fmtVal(val, adapter){
   if(adapter.unidad==='ronda'){ var rd=Math.ceil(val/1e5); return rd>=300?mtestRd(rd):rd+' pts'; }
+  if(adapter.unidad==='nivel') return 'nivel '+Math.round(Math.ceil(val/100)/10);
   if(adapter.unidad==='seg3') return seg3(Math.floor(val))+' s';
   if(adapter.unidad==='puntos') return Math.round(val)+' pts';
   if(adapter.unidad==='ms') return Math.round(val)+' ms';
@@ -3526,6 +3554,12 @@ var LAB_APPS=[
            {k:'n',label:'Saltos',def:'15',items:[['15','15 saltos'],['25','25 saltos'],['50','50 saltos']]} ],
     fix:function(c){ if(c.mo==='limite') c.n='15'; return c; },
     blocked:function(c,k,v){ return k==='n' && c.mo==='limite' && v!=='15'; } },
+  { slug:'rds-levelcircles-test', name:'Level Circles', ready:true, metric:{ err:true, title:'Desviación', more:'más impreciso', less:'más preciso', worst:'menos precisa', best:'más precisa', what:'la desviación' },   /* por ensayo, ms hasta el centro; la marca es el nivel final */
+    opts:[ {k:'mo',label:'Modo',def:'normal',items:[['normal','Normal'],['extremo','Extremo'],['limite','Límite']]},
+           {k:'t',label:'Tiempo',def:'150',items:[['150','2:30'],['300','5 min'],['600','10 min']]} ] },
+  { slug:'rds-levelchrono-test', name:'Level Chrono', ready:true, metric:{ err:true, title:'Desviación', more:'más impreciso', less:'más preciso', worst:'menos precisa', best:'más precisa', what:'la desviación' },   /* por ensayo, ms hasta el centro; la marca es el nivel final */
+    opts:[ {k:'mo',label:'Modo',def:'normal',items:[['normal','Normal'],['extremo','Extremo'],['limite','Límite']]},
+           {k:'n',label:'Tiempo',def:'150',items:[['150','2:30'],['300','5 min'],['600','10 min']]} ] },
   { slug:'rds-memorycards-test', name:'Memory Cards', ready:true,
     opts:[ {k:'mo',label:'Modo',def:'normal',items:[['normal','Normal'],['extremo','Extremo'],['limite','Límite']]},
            {k:'ba',label:'Baraja',def:'francesa',items:[['francesa','Baraja francesa'],['espanola','Baraja española']]},
@@ -3573,6 +3607,8 @@ function queMide(e){
     case 'rds-schulte-test': return ['Capacidad perceptiva: atención y campo visual',c.ord==='ran'&&!lim?'Localizar en la tabla los números que se van pidiendo.':'Localizar en la tabla todos los números en orden.'];
     case 'rds-pointtopoint-test': return ['Planificación y coordinación óculo-manual','Unir los puntos de un recorrido sin levantar el dedo.'];
     case 'rds-ballcoordination-test': return ['Coordinación espacio-temporal','Interceptar una bola en movimiento, rápido y en el centro.'];
+    case 'rds-levelcircles-test': return ['Precisión y cálculo espacio-temporal','Pasar un punto por los huecos de anillos que giran, esquivando muros. La dificultad sube por niveles; la marca es el nivel final.'];
+    case 'rds-levelchrono-test': return ['Precisión y anticipación temporal','Tocar justo cuando la aguja pasa por cada marca. La dificultad sube por niveles; la marca es el nivel final.'];
     case 'rds-timesense-test': return ['Percepción y coordinación temporal','Soltar justo cuando se completa un aro'+(c.mo==='normal'?'.':', que desaparece a la mitad: hay que calcular el resto.')+(lim?' Termina al acumular 5 s de desfase; la marca son los segundos que aguanta.':'')+' Mide el desfase, no la rapidez.'];
     case 'rds-900coordination-test': return ['Coordinación espacio-temporal: anticipación','Parar un movimiento justo en el objetivo. Mide el error, no la rapidez.'];
     case 'rds-lightsreaction-test': return ['Velocidad de reacción y localización visual','Localizar la luz que se enciende y tocarla cuanto antes.'];
@@ -3603,6 +3639,8 @@ function queMideE(e){
     case 'rds-schulte-test': return ['Perceptual ability: attention and visual field',c.ord==='ran'&&!lim?'Find the requested numbers in the table, one after another.':'Find all the numbers in the table in order.'];
     case 'rds-pointtopoint-test': return ['Planning and hand-eye coordination','Join the points of a route without lifting the finger.'];
     case 'rds-ballcoordination-test': return ['Spatial and temporal coordination','Intercept a moving ball, quickly and in its centre.'];
+    case 'rds-levelcircles-test': return ['Accuracy and spatio-temporal judgement','Move a dot through the gaps of rotating rings while avoiding walls. Difficulty rises by levels; the score is the final level.'];
+    case 'rds-levelchrono-test': return ['Accuracy and temporal anticipation','Tap exactly when the hand passes each mark. Difficulty rises by levels; the score is the final level.'];
     case 'rds-timesense-test': return ['Time perception and timing coordination','Release exactly when a ring closes'+(c.mo==='normal'?'.':', which disappears halfway: the rest must be estimated.')+(lim?' It ends after 5 s of accumulated error; the score is the seconds lasted.':'')+' It measures timing error, not speed.'];
     case 'rds-900coordination-test': return ['Spatial and temporal coordination: anticipation','Stop a movement exactly on the target. It measures error, not speed.'];
     case 'rds-lightsreaction-test': return ['Reaction speed and visual localisation','Find the light that turns on and touch it as quickly as possible.'];
@@ -3634,6 +3672,8 @@ function rankRule(e){
     case 'rds-schulte-test': return o(lim?M:A,'schulte',{mode:c.mo,stim:lim?'B':c.ord,total:lim?'10x10':c.g});
     case 'rds-pointtopoint-test': return o(lim?M:A,'pointtopoint',{mode:c.mo,stim:'std',total:lim?'30':'15'});
     case 'rds-ballcoordination-test': return lim?o(M,'ballcoordination',{mode:'limite',count:0,penaliza:false},'trials'):o(A,'ballcoordination',{mode:c.mo,count:+c.n,penaliza:true},'avgRT');
+    case 'rds-levelcircles-test': return o(M,'levelcircles',{mode:c.mo,stim:'std',total:String(c.t)},'avg');   /* avg = nivel */
+    case 'rds-levelchrono-test': return o(M,'levelchrono',{mode:c.mo,stim:'std',total:String(c.n)},'avg');   /* avg = nivel */
     case 'rds-timesense-test': return lim?{col:'scores_timesense',match:{mode:'limite',stim:'std',total:'5'},f:'ensayos',better:'higher',by:'mark',k:1000}:o(A,'timesense',{mode:c.mo,stim:'std',total:String(c.n)});   /* k: la app guarda ms y la marca de Lab va en segundos */
     case 'rds-900coordination-test': return o(M,'900coordination',{mode:c.mo,stim:'a',total:'a'});
     case 'rds-lightsreaction-test': return o(lim?M:A,'lights',{mode:c.mo,stim:c.st,total:+c.n});
@@ -4266,7 +4306,7 @@ function reportHTML(s, atts, ranks, w, lang){
 }
 /* modos en que el intento nunca sale fallido, o solo por hacer trampa (varias teclas a la vez, toques a ciegas...): sin fallos, no salen en el apartado de fallos del informe */
 function noFail(e){ var mo=(e.cfg||{}).mo, s=e.app;
-  return /^rds-(pointtopoint|900coordination|timesense|memorytouch|memorytest|reactionkarate|schulte)-test$/.test(s) || (s==='rds-memorycards-test' && mo!=='limite') || (mo==='limite' && /^rds-(processing3|perception2|squares|ballcoordination)-test$/.test(s)); }
+  return /^rds-(pointtopoint|900coordination|timesense|levelcircles|levelchrono|memorytouch|memorytest|reactionkarate|schulte)-test$/.test(s) || (s==='rds-memorycards-test' && mo!=='limite') || (mo==='limite' && /^rds-(processing3|perception2|squares|ballcoordination)-test$/.test(s)); }
 function loadReport(id){ return Promise.all([getSes(id), attsOf(id)]).then(function(x){ if(!x[0]) return null; return loadRefs(x[0]).then(function(k){ return { s:x[0], atts:x[1]||[], ranks:k }; }); }); }
 var TXT=null;
 function txtSave(){ var t=TXT; if(!t) return; getSes(t.id).then(function(s){ if(!s) return; s.proto.expl=t.expl.trim(); s.proto.inter=t.inter.trim(); s.obs=t.obs.trim(); return putSes(s).then(function(){ results(t.id); }); }).catch(function(e){ alert('No se han podido guardar los textos: '+(e&&e.message||e)); }); }
